@@ -90,7 +90,8 @@ export const business = {
     // None provided yet. Fill any that exist; empty ones are never output.
     linkedin: "",
     facebook: "",
-    youtube: "",
+    // AGEC YouTube channel (channel ID from the connected YouTube account via Windsor, 29 Nov 2026).
+    youtube: "https://www.youtube.com/channel/UCi7l8bYgqfPVqwM7kHUXSqw",
   },
 } as const;
 

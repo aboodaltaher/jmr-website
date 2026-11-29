@@ -20,7 +20,7 @@ const SITE_URL = business.url;
 const ROUTE = "/ac-duct-cleaning-dubai";
 
 export const metadata = buildMetadata({
-  title: "AC Duct Cleaning Dubai | Villas, Apartments & Offices | AGEC",
+  title: `AC Duct Cleaning Dubai | AED ${prices.ductCleaning[0].from} per Machine | AGEC`,
   description:
     "AC duct cleaning in Dubai: grilles, ducts, coils, blower and drain cleaned and disinfected, with a written report of what we found. Request a quote.",
   path: ROUTE,
@@ -394,8 +394,8 @@ export default function AcDuctCleaningPage() {
         <section id="prices" className="bg-bg-soft py-16 md:py-20">
           <div className="mx-auto max-w-4xl px-6">
             <p className={eyebrow}>Pricing</p>
-            <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Duct cleaning prices by property size</h2>
-            <PriceTable rows={prices.ductCleaning} caption="AC duct cleaning prices by property size" />
+            <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Duct cleaning price</h2>
+            <PriceTable rows={prices.ductCleaning} caption="AC duct cleaning price" />
           </div>
         </section>
       )}
