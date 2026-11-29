@@ -125,7 +125,6 @@ const reportItems = [
   "Recommendations for follow-up work",
 ];
 
-// TODO(owner): typical time per machine for a duct clean. Not stated anywhere on the site, so the FAQ says it is confirmed in the quote.
 // TODO(owner): a sample before/after photo pair to show on this page (none supplied yet, so none is shown).
 // Left out on purpose (conflicts with docs/business-facts.md, no approval or certification claims): the "cleaning certificate" wording, the Dubai Municipality FAQ and the 2 to 3 year frequency (main says once a year) — owner to decide.
 const faqs: { q: string; a: string }[] = [
@@ -135,7 +134,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How long does a villa take?",
-    a: "It depends on the number of units, the number of grilles and the duct layout. We confirm the expected time when we quote, after we know your system — a single apartment is much quicker than a multi-system villa.",
+    a: "A duct clean takes about 1 hour per machine, so the total depends on how many machines you have: a single apartment is much quicker than a multi-system villa. We confirm the expected time when we quote, after we know your system.",
   },
   {
     q: "Is duct cleaning different from AC servicing?",
@@ -435,7 +434,8 @@ export default function AcDuctCleaningPage() {
             How a duct cleaning visit works, step by step
           </h2>
           <p className="mt-4 text-text-muted">
-            The same order on every job, from protecting the floor to the written report.
+            The same order on every job, from protecting the floor to the written report. Allow about 1 hour per
+            machine.
           </p>
           <div className="mt-8 grid gap-8 md:grid-cols-[1fr_16rem] md:items-start">
             <ol className="space-y-4">

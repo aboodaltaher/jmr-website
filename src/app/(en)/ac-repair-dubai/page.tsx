@@ -123,7 +123,6 @@ const steps = [
   "We send a short report with what we measured.",
 ];
 
-// TODO(owner): is there an out-of-hours or emergency surcharge on top of the call-out fee? Not stated anywhere on the site, so the emergency copy and FAQs say nothing about one.
 const callout = money(repairRows.callout.from);
 const calloutWithVat = money(withVat(repairRows.callout.from));
 const faqs: { q: string; a: string }[] = [
@@ -149,7 +148,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Do you do emergency AC repair in Dubai at night?",
-    a: "Yes. We are open 24/7: call or WhatsApp at any time of day and we respond within an hour. Tell us your area, what the unit is doing and send a photo, and an engineer can start on the likely cause before the visit.",
+    a: "Yes. We are open 24/7: call or WhatsApp at any time of day and we respond within an hour. There is no extra charge for emergency or out-of-hours visits. Tell us your area, what the unit is doing and send a photo, and an engineer can start on the likely cause before the visit.",
   },
   {
     q: "What should I do while I wait for an emergency AC repair?",
@@ -288,7 +287,8 @@ export default function AcRepairPage() {
           <p className="mt-4 text-lg leading-relaxed text-text-muted">
             Emergency AC repair in Dubai follows the same steps as any repair: we measure the system to find the
             root cause, tell you the price in writing before any work starts, and the AED {callout} call-out fee
-            is deducted from the repair bill if you go ahead. If the unit is dripping near electrics, grinding or
+            is deducted from the repair bill if you go ahead. There is no extra charge for emergency or
+            out-of-hours visits. If the unit is dripping near electrics, grinding or
             smells of burning, switch it off at the breaker and call us. Not an emergency? A{" "}
             <Link href="/ac-maintenance-dubai" className="font-semibold text-primary hover:underline">
               scheduled AC service in Dubai
