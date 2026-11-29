@@ -38,7 +38,7 @@ const WA = whatsappUrl("/ac-maintenance-dubai");
 const CANONICAL = "/ac-maintenance-dubai";
 
 export const metadata = buildMetadata({
-  title: "AC Maintenance Dubai — Engineer-Led, Same-Day | AGEC",
+  title: `AC Maintenance Dubai | Same-Day Service from AED ${maintenanceRows.apartment1.from} | AGEC`,
   description:
     `AC maintenance in Dubai for villas and apartments: servicing, repair, gas top-up and AMC plans. One-off service from AED ${maintenanceRows.apartment1.from}. Call ${PHONE_DISPLAY}.`,
   path: CANONICAL,

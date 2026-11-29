@@ -18,7 +18,7 @@ const SITE_URL = business.url;
 const ROUTE = "/ac-installation-dubai";
 
 export const metadata = buildMetadata({
-  title: "AC Installation Dubai | Supply & Install | AGEC",
+  title: "AC Installation Dubai | Split & Ducted, Priced per Ton | AGEC",
   description: `AC installation in Dubai, new unit included: split and cassette AED ${money(prices.installation[0].from as number)} per ton. Piping, insulation, drain and wiring included. Get a quote.`,
   path: ROUTE,
   languages: {

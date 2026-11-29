@@ -8,7 +8,7 @@ import { PHONE, PHONE_DISPLAY, EMAIL, ADDRESS_FULL, MAPS_URL, REVIEW_URL } from 
 import { business } from "@/data/business";
 
 export const metadata = buildMetadata({
-  title: "Contact AGEC | HVAC Services in Dubai",
+  title: "Contact AGEC Technical Services | Al Quoz, Dubai | 24/7",
   description:
     `Contact AGEC for HVAC services in Dubai — call or WhatsApp ${PHONE_DISPLAY}, or send a message about AC maintenance, repair, AMC or a new project.`,
   path: "/contact",

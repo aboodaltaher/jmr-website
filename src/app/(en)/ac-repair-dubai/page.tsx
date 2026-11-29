@@ -18,9 +18,9 @@ const SITE_URL = "https://agec.ae";
 const ROUTE = "/ac-repair-dubai";
 
 export const metadata = buildMetadata({
-  title: "AC Repair Dubai — Same-Day Engineer Diagnosis | AGEC",
+  title: `AC Repair Dubai | 24/7, Engineer Diagnosis AED ${repairRows.callout.from} | AGEC`,
   description:
-    "AC repair in Dubai: not cooling, leaking or tripping? AGEC engineers find the root cause, quote in writing first and report every repair. Call or WhatsApp.",
+    `AC repair in Dubai: not cooling, leaking or tripping? AED ${repairRows.callout.from} call-out (excl. VAT), deducted if you go ahead. Written quote before any work.`,
   path: ROUTE,
   languages: {
     "en-AE": `${SITE_URL}${ROUTE}`,

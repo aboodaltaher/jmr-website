@@ -79,7 +79,11 @@ const nextConfig: NextConfig = {
       statusCode: 301 as const,
     }));
 
-    return [...acCleaning, ...merges, ...legal, ...samplePdfs];
+    // Any other URL ending in "/" (e.g. /about/) gets one 301 hop to the canonical no-slash URL.
+    // Listed last so the explicit single-hop rules above win for the retired URLs.
+    const trailingSlash = [{ source: "/:path+/", destination: "/:path+", statusCode: 301 as const }];
+
+    return [...acCleaning, ...merges, ...legal, ...samplePdfs, ...trailingSlash];
   },
 };
 

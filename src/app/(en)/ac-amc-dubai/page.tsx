@@ -18,7 +18,7 @@ const SITE_URL = "https://agec.ae";
 const ROUTE = "/ac-amc-dubai";
 
 export const metadata = buildMetadata({
-  title: "AC AMC Dubai | Annual Maintenance Contracts | AGEC",
+  title: `AC AMC Dubai | Annual Contracts from AED ${prices.amcPlans[0].from}/Unit | AGEC`,
   description:
     "AC AMC in Dubai: annual maintenance contracts for villas, apartments and buildings — scheduled visits, service reports with photos and priority repairs.",
   path: ROUTE,
