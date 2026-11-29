@@ -176,9 +176,9 @@ export function CommunityPage({ community: raw }: { community: Community }) {
             {[
               ...(c.job ? c.job.links : []),
               { href: "/ac-maintenance-dubai", label: "AC maintenance in Dubai" },
-              { href: "/ac-amc-dubai", label: "Annual maintenance contracts (AMC)" },
-              { href: "/ac-repair-dubai", label: "AC repair" },
-              { href: "/ac-duct-cleaning-dubai", label: "AC duct cleaning" },
+              { href: "/ac-amc-dubai", label: "AC maintenance contract in Dubai" },
+              { href: "/ac-repair-dubai", label: "AC repair in Dubai" },
+              { href: "/ac-duct-cleaning-dubai", label: "AC duct cleaning in Dubai" },
             ]
               .filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i)
               .map((l) => (

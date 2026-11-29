@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 
 import { PriceTable } from "@/components/PriceTable";
-import { prices, maintenanceRows, ONE_OFF_SUMMARY, GAS_RANGE, visibleRows, offersFor } from "@/data/prices";
+import { prices, maintenanceRows, ONE_OFF_SUMMARY, GAS_RANGE, orJoin, visibleRows, offersFor } from "@/data/prices";
 import { PHONE, PHONE_DISPLAY } from "@/lib/company";
 import { whatsappUrl } from "@/lib/contact";
 const WA = whatsappUrl("/ac-maintenance-dubai");
@@ -295,6 +295,52 @@ export default async function AcMaintenancePage() {
 
       {/* Mid-page lead block, directly after the first proof section */}
       <MidPageCta service="AC maintenance" path="/ac-maintenance-dubai" />
+
+      {/* AC SERVICE IN DUBAI + MAINTENANCE VS AMC */}
+      <section id="ac-service-dubai" className="py-16 md:py-20">
+        <div className="mx-auto max-w-5xl px-6">
+          <p className={eyebrow}>AC service</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
+            AC service in Dubai: one-off visit or yearly contract
+          </h2>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-text-muted">
+            AGEC is an AC maintenance company in Dubai that services split, ducted, cassette, VRF/VRV, chiller and
+            package units. An AC service in Dubai follows the same checklist on every unit: filters and coils
+            cleaned, the drainage line cleared, refrigerant pressure checked, electrical connections and controls
+            inspected, cooling performance tested, and a service report handed over. We recommend servicing every 3–4
+            months, or at minimum before and during the summer peak. A one-off service is {ONE_OFF_SUMMARY}, excl.
+            VAT.
+          </p>
+          <h3 id="maintenance-vs-amc" className="mt-10 font-heading text-2xl font-bold">Maintenance vs AMC</h3>
+          <div className="mt-5 grid gap-6 md:grid-cols-2">
+            <div className="rounded-xl border border-border bg-white p-7">
+              <h3 className="font-heading text-lg font-bold">Maintenance visit</h3>
+              <p className="mt-3 text-text-muted">
+                You book when you need it. Best for one unit, or a single service before summer. Prices are in the
+                table above; gas top-up is quoted separately at {GAS_RANGE}, excl. VAT.
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-white p-7">
+              <h3 className="font-heading text-lg font-bold">Annual maintenance contract</h3>
+              <p className="mt-3 text-text-muted">
+                The visits are scheduled for the year ({orJoin(prices.amcPlans.map((p) => p.visits))} a year,
+                depending on the plan), with a service report with photos after every visit, a response time set by
+                the plan and a discount on spare parts. From AED {Math.min(...prices.amcPlans.map((p) => p.from))} per
+                machine per visit, excl. VAT.
+              </p>
+              <Link href="/ac-amc-dubai" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
+                AC maintenance contract (AMC) &rarr;
+              </Link>
+            </div>
+          </div>
+          <p className="mt-6 text-text-muted">
+            Already have a fault? Skip the service and go to{" "}
+            <Link href="/ac-repair-dubai" className="font-semibold text-primary hover:underline">AC repair in Dubai</Link>.
+            Smells or dust from the vents? That is{" "}
+            <Link href="/ac-duct-cleaning-dubai" className="font-semibold text-primary hover:underline">AC duct cleaning in Dubai</Link>.
+          </p>
+        </div>
+      </section>
 
       {/* SERVICES */}
       <section id="services" className="bg-bg-soft py-16 md:py-24">
@@ -574,7 +620,7 @@ export default async function AcMaintenancePage() {
                     href={communityPath(a.slug)}
                     className="rounded-full border border-border bg-white px-6 py-3 font-semibold text-text transition-colors hover:border-primary hover:text-primary"
                   >
-                    {a.name}
+                    {a.name}: {a.job ?? "AC maintenance"}
                   </Link>
                 ))}
               </div>

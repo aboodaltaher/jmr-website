@@ -132,7 +132,7 @@ If you currently don't have an AMC, or you have one but you're not seeing servic
 
 ## How AGEC Approaches AMC Contracts
 
-AGEC provides AMC contracts across Dubai, Sharjah, and Abu Dhabi for both residential villas and commercial buildings — from single-family homes to large compounds and multi-tenant commercial properties.
+AGEC provides [AC maintenance contracts](/ac-amc-dubai) (AMC) across Dubai, Sharjah, and Abu Dhabi for both residential villas and commercial buildings — from single-family homes to large compounds and multi-tenant commercial properties.
 
 Our approach focuses on three principles:
 
@@ -145,6 +145,8 @@ To discuss AMC options for your property:
 - **Call us:** {{PHONE}}
 - **Request a quote:** [Get a free assessment](/quote)
 - **Learn more:** [Our Maintenance & AMC services](/ac-amc-dubai)
+
+Only need a single visit rather than a yearly contract? Book a [one-off AC service in Dubai](/ac-maintenance-dubai).
 
 ---
 

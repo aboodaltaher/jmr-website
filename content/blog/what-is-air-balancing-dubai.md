@@ -32,7 +32,7 @@ Balancing is done with calibrated instruments, not guesswork. We measure airflow
 
 ## The report you should insist on
 
-A proper air balancing job ends with a documented report: measured airflow by area, a comparison against design, and the adjustments made. That report is what consultants, facility managers and landlords need for sign-off — and what gives you confidence the job was done to a standard, not by feel. [See our air balancing and airflow testing service](/services/tab-testing-adjusting-balancing-dubai).
+A proper air balancing job ends with a documented report: measured airflow by area, a comparison against design, and the adjustments made. That report is what consultants, facility managers and landlords need for sign-off — and what gives you confidence the job was done to a standard, not by feel. [See our air balancing and airflow testing service](/services/tab-testing-adjusting-balancing-dubai), or [air balancing in Dubai](/air-balancing-dubai).
 
 ## When you need it in Dubai
 

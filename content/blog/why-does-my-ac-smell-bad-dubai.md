@@ -16,7 +16,7 @@ A bad smell from the air conditioning is more than unpleasant — it's usually y
 
 This is the classic one: a damp, mouldy odour that's strongest when the AC first switches on. It comes from mould and bacteria growing on a damp evaporator coil and inside the ductwork — exactly the dark, humid, dusty environment they like. Air-freshener won't touch it, because the source is upstream of the vent.
 
-The fix is to clean the coil, drain and ducts and disinfect them, so there's nothing left to grow. This is the core of a proper [duct cleaning service](/ac-duct-cleaning-dubai), and it's the only thing that removes the smell rather than masking it.
+The fix is to clean the coil, drain and ducts and disinfect them, so there's nothing left to grow. This is the core of a proper [AC duct cleaning in Dubai](/ac-duct-cleaning-dubai) service, and it's the only thing that removes the smell rather than masking it.
 
 ## A sour or "wet" smell
 

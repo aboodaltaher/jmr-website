@@ -77,9 +77,9 @@ export default function VentilationFreshAir() {
                 href="/ac-ducting-installation-dubai"
                 className="text-primary underline underline-offset-2 hover:text-primary-dark"
               >
-                AC ducting installation and duct fabrication
+                ducting installation
               </Link>{" "}
-              in GI and pre-insulated panel.
+              and duct fabrication in GI and pre-insulated panel.
             </p>
           )}
         </>

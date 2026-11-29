@@ -409,7 +409,7 @@ const serviceChecklist = [
 const maintenanceLink = { href: "/ac-maintenance-dubai", label: "AC maintenance in Dubai: prices and what a visit includes" };
 const installLink = { href: "/ac-installation-dubai", label: "AC installation in Dubai" };
 const repairLink = { href: "/ac-repair-dubai", label: "AC repair in Dubai" };
-const amcLink = { href: "/ac-amc-dubai", label: "AC annual maintenance contracts (AMC)" };
+const amcLink = { href: "/ac-amc-dubai", label: "AC maintenance contract in Dubai" };
 
 const villanova: Community = {
   slug: "villanova",

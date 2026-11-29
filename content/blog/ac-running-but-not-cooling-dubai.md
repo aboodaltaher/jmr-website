@@ -42,4 +42,6 @@ We don't quote a repair until we've measured the system — temperatures across 
 
 If your AC is running but not cooling right now, [see our AC repair service in Dubai](/ac-repair-dubai) — or send us a photo of the unit on WhatsApp and we'll tell you the likely cause and the soonest we can reach you.
 
+If the AC has stopped altogether, see [emergency AC repair in Dubai](/ac-repair-dubai#emergency-ac-repair), or browse the [common AC faults in Dubai](/ac-repair-dubai#common-ac-faults).
+
 Weak cooling is also the clearest sign a system is overdue for a service. If it's been more than a few months, a proper [AC maintenance visit](/ac-maintenance-dubai) often restores performance before any repair is even needed.

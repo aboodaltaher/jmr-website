@@ -138,6 +138,10 @@ export const prices = {
   repair: [repairRows.callout] as PriceRow[],
 };
 
+/** ["2", "4", "6"] → "2, 4 or 6". */
+export const orJoin = (items: string[]): string =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`;
+
 /** Rows whose price is confirmed (the only ones ever shown or marked up). */
 export const visibleRows = (rows: PriceRow[]): PriceRow[] => rows.filter((r) => isConfirmed(r.from));
 

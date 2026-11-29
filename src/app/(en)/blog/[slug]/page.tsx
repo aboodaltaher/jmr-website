@@ -15,6 +15,7 @@ import { AuthorBox } from "@/components/AuthorBox";
 import { FOUNDER, PHONE, PHONE_DISPLAY } from "@/lib/company";
 import { whatsappUrl } from "@/lib/contact";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { prices, repairRows, ONE_OFF_SUMMARY, VRF_AMC_LINE, formatPrice, money } from "@/data/prices";
 
 const SITE_URL = business.url;
 
@@ -39,6 +40,64 @@ const ctaBySlug: Record<
     heading: "Get your AC checked before the next heatwave",
     text: "Tell us how many units you have and where they are. An AGEC engineer will send a written proposal.",
     quoteHref: "/ac-amc-dubai#amc-form",
+  },
+};
+
+// One closing "related service" box per post, linking the money page the post is about. Every figure comes from
+// src/data/prices.ts. The coil-cleaning post already ends with its own override box (ctaBySlug), so it has no entry here.
+interface ServiceCta {
+  href: string;
+  /** Keyword anchor: the same text is always used for the same target page. */
+  anchor: string;
+  text: string;
+}
+const AMC_CTA: ServiceCta = {
+  href: "/ac-amc-dubai",
+  anchor: "AC maintenance contract in Dubai",
+  text: `Scheduled visits, a service report with photos after every visit and priority response. Plans start from AED ${Math.min(...prices.amcPlans.map((p) => p.from))} per machine per visit, excl. VAT.`,
+};
+const DUCT_CTA: ServiceCta = {
+  href: "/ac-duct-cleaning-dubai",
+  anchor: "AC duct cleaning in Dubai",
+  text: `Grilles, ducts, coils, blower and drain cleaned and disinfected, with a written completion report. ${formatPrice(prices.ductCleaning[0])}, excl. VAT.`,
+};
+const REPAIR_CTA: ServiceCta = {
+  href: "/ac-repair-dubai",
+  anchor: "AC repair in Dubai",
+  text: `Open 24/7. Call-out and diagnosis is AED ${money(repairRows.callout.from)} excl. VAT, deducted from the repair bill if you go ahead, and you get the repair price in writing before any work starts.`,
+};
+const MAINTENANCE_CTA: ServiceCta = {
+  href: "/ac-maintenance-dubai",
+  anchor: "AC maintenance in Dubai",
+  text: `A one-off service is ${ONE_OFF_SUMMARY}, excl. VAT.`,
+};
+const THERMOSTAT_CTA: ServiceCta = {
+  href: "/smart-thermostat-installation-dubai",
+  anchor: "Smart thermostat installation in Dubai",
+  text: "Book a free compatibility check before you buy.",
+};
+const serviceCtaBySlug: Record<string, ServiceCta> = {
+  "ac-maintenance-contracts-dubai-amc-guide": AMC_CTA,
+  "ac-maintenance-vs-duct-cleaning-dubai": DUCT_CTA,
+  "why-does-my-ac-smell-bad-dubai": DUCT_CTA,
+  "ac-running-but-not-cooling-dubai": REPAIR_CTA,
+  "how-often-service-villa-ac-dubai": MAINTENANCE_CTA,
+  "why-ac-bill-so-high-dubai": MAINTENANCE_CTA,
+  "does-nest-work-with-vrf-dubai": THERMOSTAT_CTA,
+  "google-nest-vs-ecobee-uae": THERMOSTAT_CTA,
+  "smart-thermostat-ac-compatibility-uae": THERMOSTAT_CTA,
+  "smart-thermostat-save-dewa-bill": THERMOSTAT_CTA,
+  "what-is-a-c-wire-dubai": THERMOSTAT_CTA,
+  "when-to-replace-ac-thermostat-dubai": THERMOSTAT_CTA,
+  "vrf-vs-chiller-dubai-villas": {
+    href: "/vrf-maintenance-dubai",
+    anchor: "VRF maintenance in Dubai",
+    text: `${VRF_AMC_LINE}.`,
+  },
+  "what-is-air-balancing-dubai": {
+    href: "/air-balancing-dubai",
+    anchor: "Air balancing and airflow testing in Dubai",
+    text: "Measured airflow by area, compared with the design, in a documented report.",
   },
 };
 
@@ -187,6 +246,7 @@ export default async function ArticlePage({
   };
 
   const cta = ctaBySlug[slug];
+  const serviceCta = serviceCtaBySlug[slug];
 
   return (
     <>
@@ -252,6 +312,24 @@ export default async function ArticlePage({
           </ReactMarkdown>
         </div>
       </article>
+
+      {/* Related service: keyword link to the money page this post is about */}
+      {serviceCta && (
+        <section aria-label="Related service" className="pb-10">
+          <div className="mx-auto max-w-3xl px-6">
+            <div className="rounded-xl border border-border bg-white p-6">
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary">Related service</p>
+              <p className="mt-2 text-text-muted">{serviceCta.text}</p>
+              <Link
+                href={serviceCta.href}
+                className="mt-4 inline-block font-semibold text-primary hover:underline"
+              >
+                {serviceCta.anchor} &rarr;
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Author box */}
       <section className="pb-4">

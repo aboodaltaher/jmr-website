@@ -94,6 +94,26 @@ const symptoms: { id: string; h2: string; paras: string[]; photo?: typeof drainP
   },
 ];
 
+// Index of common faults. Every card links to its section on this page; a guide link is added only where a blog post exists.
+const faultIndex: { title: string; blurb: string; href: string; guide?: { href: string; label: string } }[] = [
+  { title: "AC not cooling", blurb: "Warm air or a room that will not get cold, often a dirty coil, a blocked drain or a leak.", href: "#ac-not-cooling" },
+  {
+    title: "AC running but not cooling",
+    blurb: "The unit runs all day and the room stays warm. Five usual causes, and how we find the real one.",
+    href: "/blog/ac-running-but-not-cooling-dubai",
+  },
+  { title: "AC leaking water", blurb: "Water from the indoor unit is almost always condensate with nowhere to go.", href: "#ac-leaking-water" },
+  {
+    title: "AC with a bad smell",
+    blurb: "Musty or sour smells come from the coil, the drain tray or the ducts. A burning smell is different: switch off.",
+    href: "#ac-bad-smell",
+    guide: { href: "/blog/why-does-my-ac-smell-bad-dubai", label: "Why does my AC smell bad?" },
+  },
+  { title: "AC tripping the breaker", blurb: "A breaker trips to protect the wiring. Leave the unit off and call us.", href: "#ac-tripping-breaker" },
+  { title: "AC making a noise", blurb: "Rattling, squealing, hissing or gurgling: each noise points to a different part.", href: "#ac-making-noise" },
+  { title: "AC showing an error code", blurb: "A code points to a circuit, not a part. Send us a photo of the display.", href: "#ac-error-code" },
+];
+
 const brands = ["Daikin", "Trane", "O General", "Mitsubishi", "LG", "Carrier", "York"];
 
 const steps = [
@@ -103,6 +123,7 @@ const steps = [
   "We send a short report with what we measured.",
 ];
 
+// TODO(owner): is there an out-of-hours or emergency surcharge on top of the call-out fee? Not stated anywhere on the site, so the emergency copy and FAQs say nothing about one.
 const callout = money(repairRows.callout.from);
 const calloutWithVat = money(withVat(repairRows.callout.from));
 const faqs: { q: string; a: string }[] = [
@@ -125,6 +146,18 @@ const faqs: { q: string; a: string }[] = [
   {
     q: "Is a gas top-up enough?",
     a: "Only if the refrigerant is genuinely low and there is no leak. Refrigerant runs in a sealed loop, so if it is low, something is leaking. We find and fix the leak rather than just topping up, so the fault does not come straight back.",
+  },
+  {
+    q: "Do you do emergency AC repair in Dubai at night?",
+    a: "Yes. We are open 24/7: call or WhatsApp at any time of day and we respond within an hour. Tell us your area, what the unit is doing and send a photo, and an engineer can start on the likely cause before the visit.",
+  },
+  {
+    q: "What should I do while I wait for an emergency AC repair?",
+    a: "Switch the unit off at the breaker if it is dripping near electrics, a false ceiling or furniture, if you hear grinding, or if there is a burning smell. If the unit runs but blows warm air, switch it to fan-only, check the filter and make sure nothing blocks the outdoor unit. Please do not keep resetting a tripped breaker.",
+  },
+  {
+    q: "AC repair near me: which areas do you cover?",
+    a: "We serve all 7 emirates: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Call or WhatsApp with your area and the problem, and we will confirm the soonest we can reach you.",
   },
   {
     q: "How fast can you come?",
@@ -191,7 +224,7 @@ export default function AcRepairPage() {
           }}
         />
         <div className="relative mx-auto max-w-7xl px-6 py-16 md:py-24">
-          <p className={eyebrow}>Dubai &amp; the UAE · Response within 1 hour</p>
+          <p className={eyebrow}>Open 24/7 · Dubai &amp; the UAE · Response within 1 hour</p>
           <h1 className="mt-4 max-w-3xl font-heading text-4xl font-bold leading-[1.05] md:text-6xl">
             AC Repair in Dubai: Diagnosed by an Engineer, Quoted Before We Start
           </h1>
@@ -201,6 +234,12 @@ export default function AcRepairPage() {
             tell you the price in writing, then repair it and send a short
             report with what we measured.
           </p>
+          <div className="mt-6 max-w-xl rounded-xl bg-white p-4 text-text">
+            <h2 className="font-heading text-lg font-bold">Call-out price</h2>
+            <div className="[&>div]:mt-3">
+              <PriceTable rows={prices.repair} caption="AC repair call-out price" />
+            </div>
+          </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`tel:${PHONE}`}
@@ -234,17 +273,31 @@ export default function AcRepairPage() {
       </section>
 
       {/* EMERGENCY */}
-      <section className="py-16 md:py-20">
+      <section id="emergency-ac-repair" className="scroll-mt-24 py-16 md:py-20">
         <div className="mx-auto max-w-4xl px-6">
           <p className={eyebrow}>Emergency</p>
           <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
-            Emergency (24/7) AC Repair
+            Emergency AC repair in Dubai, 24/7
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-text-muted">
             When the AC fails in peak summer, call or WhatsApp us any time of
             day. We respond within an hour and tell you the soonest we can reach
             you. Send your area, what the unit is doing and a photo of it, and
             an engineer can start on the likely cause before the visit.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-text-muted">
+            Emergency AC repair in Dubai follows the same steps as any repair: we measure the system to find the
+            root cause, tell you the price in writing before any work starts, and the AED {callout} call-out fee
+            is deducted from the repair bill if you go ahead. If the unit is dripping near electrics, grinding or
+            smells of burning, switch it off at the breaker and call us. Not an emergency? A{" "}
+            <Link href="/ac-maintenance-dubai" className="font-semibold text-primary hover:underline">
+              scheduled AC service in Dubai
+            </Link>{" "}
+            or an{" "}
+            <Link href="/ac-amc-dubai" className="font-semibold text-primary hover:underline">
+              AC maintenance contract
+            </Link>{" "}
+            catches most faults before summer.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
@@ -262,6 +315,34 @@ export default function AcRepairPage() {
               <MessageCircle className="h-4 w-4" /> AC down now? WhatsApp us
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* COMMON AC FAULTS INDEX */}
+      <section id="common-ac-faults" className="scroll-mt-24 py-14 md:py-16">
+        <div className="mx-auto max-w-5xl px-6">
+          <p className={eyebrow}>Common faults</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
+            Common AC faults in Dubai
+          </h2>
+          <p className="mt-4 max-w-3xl text-text-muted">
+            Find your fault, read the likely causes and what to do first. Each one is written up below.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {faultIndex.map((f) => (
+              <li key={f.title} className="flex flex-col rounded-xl border border-border bg-white p-5">
+                <h3 className="font-heading text-base font-semibold">
+                  <Link href={f.href} className="hover:text-primary hover:underline">{f.title}</Link>
+                </h3>
+                <p className="mt-2 flex-1 text-sm text-text-muted">{f.blurb}</p>
+                {f.guide && (
+                  <Link href={f.guide.href} className="mt-3 text-sm font-semibold text-primary hover:underline">
+                    Guide: {f.guide.label} &rarr;
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
