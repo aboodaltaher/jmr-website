@@ -39,8 +39,10 @@ Homes with pets, heavy dust exposure or allergy sufferers benefit from the more 
 
 ## When an annual contract makes sense
 
-If you're managing several units, an Annual Maintenance Contract (AMC) schedules these visits automatically, keeps a documented history for each unit, and puts your repairs first in line during the summer rush — usually at a lower per-visit cost than one-off calls. [See our AC AMC plans](/ac-amc-dubai).
+If you're managing several units, an Annual Maintenance Contract (AMC) schedules these visits automatically, keeps a documented history for each unit, and puts your repairs first in line during the summer rush — usually at a lower per-visit cost than one-off calls. See the plans on our [AC maintenance contract in Dubai](/ac-amc-dubai) page.
 
 Prefer to book as you go? A [one-off AC service](/ac-maintenance-dubai) is AED 199 for 1 split unit, AED 349 for 2 units, and from AED 350 per visit for 3 or more units (minimum charge; written quote by number of units; all excl. VAT), with the price confirmed in writing before we start.
+
+If a unit has already failed, see [AC repair in Dubai](/ac-repair-dubai).
 
 The rule of thumb: in Dubai, an AC that's serviced on schedule is cheaper to run and far less likely to fail when you need it most.

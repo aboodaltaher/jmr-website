@@ -140,7 +140,7 @@ Usually one of a few things: a lower thermostat setting, a poorly maintained or 
 
 ## Get a straight answer on your cooling bill
 
-If your summer bills don't add up, we'll find out why — system check, heat load review where it's needed, and an honest call on whether it's a maintenance fix or an upgrade.
+If your summer bills don't add up, we'll find out why — system check, heat load review where it's needed, and an honest call on whether it's a maintenance fix or an upgrade. A regular [AC service in Dubai](/ac-maintenance-dubai) is usually the first step, and if a unit has already failed, see [AC repair in Dubai](/ac-repair-dubai).
 
 **[Request a quote](https://agec.ae/quote)** or call **[{{PHONE}}](tel:{{PHONE_TEL}})**.
 

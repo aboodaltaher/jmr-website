@@ -50,7 +50,7 @@ If you see two or more of these, book a service before the problem grows.
 
 - **Filter washing** removes dust from the filter. It is quick and should be done often, but it does not clean the coil behind it.
 - **Coil cleaning** cleans the metal fins of the indoor and outdoor coils, where heat is actually exchanged. It has the biggest effect on performance.
-- **Duct cleaning** removes dust from the duct network that carries air to the rooms. It helps air quality and airflow, but it does not replace coil cleaning.
+- **Duct cleaning** removes dust from the duct network that carries air to the rooms. It helps air quality and airflow, but it does not replace coil cleaning. See [AC duct cleaning in Dubai](/ac-duct-cleaning-dubai).
 
 Many problems blamed on "dirty ducts" are really dirty coils, so check the coils first. Coil cleaning is one part of regular [AC maintenance in Dubai](/ac-maintenance-dubai).
 
@@ -95,7 +95,7 @@ We recommend every 3 months, which means 4 visits a year, with a service before 
 
 ## What does an AMC cost?
 
-AGEC AMC pricing starts from AED 250 per machine per visit. The final price depends on the number and type of units and is confirmed in a written proposal. See the plans on our [AC AMC page](/ac-amc-dubai).
+AGEC AMC pricing starts from AED 250 per machine per visit. The final price depends on the number and type of units and is confirmed in a written proposal. See the plans on our [AC maintenance contract in Dubai](/ac-amc-dubai) page.
 
 ## What to ask before you sign an AMC
 

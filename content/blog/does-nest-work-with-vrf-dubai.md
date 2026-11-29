@@ -56,6 +56,6 @@ VRF systems vary by brand and model, so we never promise blind. Before anything,
 
 If you want the wider picture first, our [smart thermostat compatibility guide](/blog/smart-thermostat-ac-compatibility-uae) covers every system type in the UAE.
 
-A VRF system also needs regular servicing to stay efficient, and we maintain VRF systems under [annual maintenance contracts](/ac-amc-dubai).
+A VRF system also needs regular servicing to stay efficient, and we maintain VRF systems: see [VRF maintenance in Dubai](/vrf-maintenance-dubai) and our [AC maintenance contract in Dubai](/ac-amc-dubai).
 
 > **Got a VRF villa and want it smart?** Book a free compatibility check on our [Google Nest installation page](/smart-thermostat-installation-dubai#google-nest), or call / WhatsApp **{{PHONE}}** — tell us your VRF brand and we'll confirm exactly what's needed.

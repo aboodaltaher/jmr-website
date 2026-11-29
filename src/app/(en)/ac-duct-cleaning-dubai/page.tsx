@@ -11,7 +11,8 @@ import { Check, Phone, MessageCircle, Wind, AlertCircle } from "lucide-react";
 import { GoogleReviewsBadge } from "@/components/GoogleReviewsBadge";
 import { PHONE, whatsappUrl } from "@/lib/contact";
 import { PriceTable } from "@/components/PriceTable";
-import { prices, visibleRows, offersFor } from "@/data/prices";
+import { JobPhoto } from "@/components/JobPhoto";
+import { prices, visibleRows, offersFor, formatPrice, withVat, money } from "@/data/prices";
 import { business } from "@/data/business";
 import { isPublished } from "@/data/new-pages";
 
@@ -104,6 +105,18 @@ const packages = [
   },
 ];
 
+// The visit, in order. Every step restates an item already listed under "What is cleaned" or in the report list.
+const visitSteps: { title: string; desc: string }[] = [
+  { title: "Protect the area", desc: "We cover the floor and surroundings with plastic before any work starts." },
+  { title: "Dismantle and clean the grilles", desc: "Supply and return grilles come off and are deep cleaned." },
+  { title: "Clean and disinfect the ducts", desc: "The ducts are cleaned, then disinfected." },
+  { title: "Clean the coils, fan motor and blower", desc: "The parts the air passes through next are deep cleaned." },
+  { title: "Flush the drain", desc: "The drain tray and pipe are cleaned and flushed." },
+  { title: "Clean the cavity", desc: "The cavity area around the unit is cleaned." },
+  { title: "Disinfect", desc: "A professional disinfection treatment finishes the clean." },
+  { title: "Write the report", desc: "You receive the written completion report with before and after photos." },
+];
+
 const reportItems = [
   "What was cleaned: grilles, ducts, coils, blower, drain and cavity",
   "The condition of the system before and after cleaning",
@@ -121,11 +134,27 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How long does a villa take?",
-    a: "It depends on the number of units, the number of grilles and the duct layout. We confirm the expected time when we quote, after we know your system — a single apartment is much quicker than a multi-system villa.",
+    a: "A duct clean takes about 1 hour per machine, so the total depends on how many machines you have: a single apartment is much quicker than a multi-system villa. We confirm the expected time when we quote, after we know your system.",
   },
   {
     q: "Is duct cleaning different from AC servicing?",
     a: "Yes. Servicing keeps the unit running — filters, gas, electrical checks. Duct cleaning targets the air path itself: the grilles, ducts, coils, blower and drain, where dust, mould and smells build up. Many properties need both.",
+  },
+  {
+    q: "How much does AC duct cleaning cost in Dubai?",
+    a: `${formatPrice(prices.ductCleaning[0])}, excl. VAT (AED ${money(withVat(prices.ductCleaning[0].from as number))} including 5% VAT). We confirm the total in a written quote based on the number of machines, and every written quote shows VAT on a separate line.`,
+  },
+  {
+    q: "Will duct cleaning make a mess in my home?",
+    a: "We protect the area before we start: full area protection and plastic covering go down first, and the floors stay protected throughout the work. The supply and return grilles are taken off and deep cleaned.",
+  },
+  {
+    q: "Which package do I need: duct cleaning, full AC cleaning, split AC cleaning or coil cleaning?",
+    a: "Premium Duct Cleaning is the complete package for a full duct system in a villa or office. Full AC Cleaning is the scheduled annual clean for split, ducted and concealed systems. Split AC Cleaning is the targeted clean for wall-mounted splits, and Coil Cleaning is the clean that matters most for cooling performance. If you are not sure, send photos of your vents on WhatsApp for a fast estimate.",
+  },
+  {
+    q: "Can duct cleaning get rid of a musty smell from my AC?",
+    a: "A musty smell usually comes from dust and moisture on the coil, in the drain tray or in the ductwork, and those are the parts a duct clean covers, followed by disinfection. If the unit is also not cooling or is leaking, that is a repair job: see AC repair in Dubai.",
   },
   {
     q: "What does the report show?",
@@ -180,6 +209,15 @@ export default function AcDuctCleaningPage() {
               AC duct cleaning in Dubai means full duct, coil and drain cleaning with disinfection,
               and a written report of what we cleaned and found. For villas, apartments and offices across the UAE.
             </p>
+            {isPublished("ducting") && (
+              <p className="mt-4 max-w-xl text-sm text-white/70">
+                Looking for new ductwork? See our{" "}
+                <Link href="/ac-ducting-installation-dubai" className="font-semibold text-primary hover:underline">
+                  ducting installation
+                </Link>{" "}
+                and fabrication service &rarr;
+              </p>
+            )}
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/quote" className="rounded-md bg-primary px-7 py-4 font-semibold text-white hover:bg-primary-dark transition-colors">
                 Get a Quote
@@ -204,8 +242,32 @@ export default function AcDuctCleaningPage() {
         </div>
       </section>
 
+      {/* WHAT THE SERVICE IS */}
+      <section id="duct-cleaning-dubai" className="py-16 md:py-20">
+        <div className="mx-auto max-w-4xl px-6">
+          <p className={eyebrow}>The service</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
+            Duct cleaning in Dubai: what it is and who needs it
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-text-muted">
+            Duct cleaning in Dubai means cleaning the whole path the air takes through your AC system, not only the
+            part you can see. In a ducted villa or office the air passes through the return grille, the coil and
+            blower, the ducts and the supply grilles before it reaches the room. Dust, moisture and mould can build
+            up at any point along that path, and the dust or smell you notice at the vent is often the last
+            symptom, not the first.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-text-muted">
+            Our duct cleaning covers each part in one visit: grilles, ducts, coils, blower, drain and cavity,
+            followed by disinfection and a written completion report. It suits villas with ducted or concealed
+            units, apartments and offices. For wall-mounted splits there is a smaller package, Split AC Cleaning,
+            described under{" "}
+            <Link href="#packages" className="font-semibold text-primary hover:underline">cleaning packages</Link>.
+          </p>
+        </div>
+      </section>
+
       {/* WHAT IS CLEANED */}
-      <section className="py-16 md:py-20">
+      <section className="pb-16 md:pb-20">
         <div className="mx-auto max-w-4xl px-6">
           <p className={eyebrow}>What is cleaned</p>
           <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
@@ -288,6 +350,44 @@ export default function AcDuctCleaningPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-text-muted">
+            Dust and smells at the vent point to the air path. A smell usually comes from dust and moisture on the
+            coil, in the drain tray or in the ducts: read{" "}
+            <Link href="/blog/why-does-my-ac-smell-bad-dubai" className="font-semibold text-primary hover:underline">
+              why an AC smells bad in Dubai
+            </Link>
+            . If the AC is instead not cooling, leaking or tripping, that is a fault rather than a cleaning job:
+            see{" "}
+            <Link href="/ac-repair-dubai" className="font-semibold text-primary hover:underline">
+              AC repair in Dubai
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      {/* HOW OFTEN */}
+      <section id="how-often" className="py-16 md:py-20">
+        <div className="mx-auto max-w-4xl px-6">
+          <p className={eyebrow}>How often</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
+            How often duct cleaning is needed in Dubai
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-text-muted">
+            For most Dubai villas and offices, once a year keeps airflow and air quality in good shape. AC runs for
+            most of the year in the UAE, so the system moves a large volume of air, and the dust in it, through the
+            same filters, coils and ducts. Between cleans, the filters and coils are looked after by regular{" "}
+            <Link href="/ac-maintenance-dubai" className="font-semibold text-primary hover:underline">
+              AC maintenance in Dubai
+            </Link>
+            , which does not replace a duct clean.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-text-muted">
+            Clean more often if you live near construction or heavy dust, keep pets, or if anyone in the home has
+            allergies or respiratory issues. Clean after a renovation, and before you move into a property. There
+            is no single interval that suits every building, so if you are unsure, send photos of your vents on
+            WhatsApp for a fast estimate.
+          </p>
         </div>
       </section>
 
@@ -326,6 +426,42 @@ export default function AcDuctCleaningPage() {
         </div>
       </section>
 
+      {/* THE PROCESS, STEP BY STEP */}
+      <section id="process" className="bg-bg-soft py-16 md:py-20">
+        <div className="mx-auto max-w-4xl px-6">
+          <p className={eyebrow}>The process</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
+            How a duct cleaning visit works, step by step
+          </h2>
+          <p className="mt-4 text-text-muted">
+            The same order on every job, from protecting the floor to the written report. Allow about 1 hour per
+            machine.
+          </p>
+          <div className="mt-8 grid gap-8 md:grid-cols-[1fr_16rem] md:items-start">
+            <ol className="space-y-4">
+              {visitSteps.map((st, i) => (
+                <li key={st.title} className="flex items-start gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-sm font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <span className="pt-1 text-text">
+                    <span className="font-semibold">{st.title}.</span>{" "}
+                    <span className="text-text-muted">{st.desc}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <JobPhoto
+              src="/images/ac-maintenance-duct-cleaning-dubai.jpg"
+              alt="AGEC technician in a hi-vis vest holding a plastic-wrapped duct cleaning brush beside the duct cleaning machine in a Dubai apartment"
+              width={864}
+              height={1080}
+              caption="AGEC duct cleaning equipment on site in a Dubai apartment."
+            />
+          </div>
+        </div>
+      </section>
+
       {/* WHAT THE REPORT INCLUDES */}
       <section id="cleaning-report" className="py-16 md:py-20">
         <div className="mx-auto max-w-4xl px-6">
@@ -347,28 +483,28 @@ export default function AcDuctCleaningPage() {
           <p className="mt-6 text-text-muted">
             The coil cleaning package adds pre- and post-clean temperature readings and a performance verification report.
           </p>
+          <JobPhoto
+            className="mt-8"
+            src="/photos/gbp/agec-ac-coil-cleaning-before-after.jpg"
+            alt="Before and after photo of an AC coil: on the left a coil covered in orange deposits, on the right a clean coil"
+            width={1372}
+            height={1200}
+            caption="An AC coil before and after cleaning."
+          />
         </div>
       </section>
 
       {/* DUCT CLEANING VS SERVICING */}
       <section className="bg-bg-soft py-16 md:py-20">
         <div className="mx-auto max-w-4xl px-6">
-          <p className={eyebrow}>Duct cleaning vs AC servicing</p>
+          <p className={eyebrow}>Duct cleaning vs AC cleaning vs AC maintenance</p>
           <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
-            They are not the same job
+            Duct cleaning vs AC cleaning vs AC maintenance
           </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-border bg-white p-7">
-              <h3 className="font-heading text-lg font-bold">AC servicing / maintenance</h3>
-              <p className="mt-3 text-text-muted">
-                Keeps the unit running well — filters, refrigerant, electrical and drain
-                checks, and performance. Book this regularly to protect the equipment and
-                your DEWA bill.
-              </p>
-              <Link href="/ac-maintenance-dubai" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
-                See AC Maintenance &rarr;
-              </Link>
-            </div>
+          <p className="mt-4 text-text-muted">
+            They are not the same job. Most properties need more than one of them over a year.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
             <div className="rounded-xl border border-border bg-white p-7">
               <h3 className="font-heading text-lg font-bold">Duct cleaning</h3>
               <p className="mt-3 text-text-muted">
@@ -377,7 +513,44 @@ export default function AcDuctCleaningPage() {
                 dust from the vents.
               </p>
             </div>
+            <div className="rounded-xl border border-border bg-white p-7">
+              <h3 className="font-heading text-lg font-bold">AC cleaning</h3>
+              <p className="mt-3 text-text-muted">
+                A targeted clean of the unit itself. Split AC Cleaning covers the indoor panel and filter, the
+                evaporator coil, the drain line and the outdoor condenser; Coil Cleaning covers the evaporator
+                and condenser coils.
+              </p>
+              <Link href="#packages" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
+                See the cleaning packages &rarr;
+              </Link>
+            </div>
+            <div className="rounded-xl border border-border bg-white p-7">
+              <h3 className="font-heading text-lg font-bold">AC servicing / maintenance</h3>
+              <p className="mt-3 text-text-muted">
+                Keeps the unit running well — filters, refrigerant, electrical and drain
+                checks, and performance. Book this regularly to protect the equipment and
+                your DEWA bill.
+              </p>
+              <Link href="/ac-maintenance-dubai" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
+                AC maintenance in Dubai &rarr;
+              </Link>
+            </div>
           </div>
+          <p className="mt-6 text-text-muted">
+            Not sure which you need? Read{" "}
+            <Link href="/blog/ac-maintenance-vs-duct-cleaning-dubai" className="font-semibold text-primary hover:underline">
+              AC maintenance vs duct cleaning: which one do you actually need?
+            </Link>
+          </p>
+          {isPublished("ducting") && (
+            <p className="mt-4 text-text-muted">
+              Building or changing ductwork instead of cleaning it? That is{" "}
+              <Link href="/ac-ducting-installation-dubai" className="font-semibold text-primary hover:underline">
+                ducting installation
+              </Link>
+              , a separate service.
+            </p>
+          )}
           {isPublished("kitchenExhaust") && (
             <p className="mt-6 text-text-muted">
               Running a commercial kitchen? Hood and grease-duct cleaning is a separate job:{" "}

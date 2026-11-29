@@ -11,7 +11,7 @@ import { GOOGLE_REVIEWS, reviewsAbout } from "@/lib/reviews";
 import { AmcForm } from "@/components/AmcForm";
 import { BreadcrumbBand } from "@/components/Breadcrumbs";
 import { PHONE, whatsappUrl } from "@/lib/contact";
-import { prices, maintenanceRows, GAS_RANGE, visibleTiers, PRICE_FOOTNOTE, isConfirmed, VRF_AMC_LINE } from "@/data/prices";
+import { prices, maintenanceRows, GAS_RANGE, ONE_OFF_SUMMARY, orJoin, visibleTiers, PRICE_FOOTNOTE, isConfirmed, VRF_AMC_LINE } from "@/data/prices";
 
 import { PHONE_DISPLAY } from "@/lib/company";
 const SITE_URL = "https://agec.ae";
@@ -80,6 +80,18 @@ const faqs: { q: string; a: string }[] = [
   {
     q: "What is the difference between an AMC and a one-off service?",
     a: "A one-off service fixes today's problem. An AMC schedules the visits for the year, gives you a named engineer and reports, and puts your repairs first in line.",
+  },
+  {
+    q: "What is an AC annual maintenance contract in Dubai?",
+    a: `An AC annual maintenance contract (AMC) is a 12-month agreement under which AGEC services your air conditioning on a schedule: ${orJoin(prices.amcPlans.map((p) => p.visits))} visits a year depending on the plan, a service report with photos after every visit, and a response time set by the plan. Spare parts, gas top-ups and major component replacement are not part of the visit price; we quote them in writing before any work starts.`,
+  },
+  {
+    q: "How much does an AC maintenance contract cost in Dubai?",
+    a: `AMC visits are priced per machine, per visit, excl. VAT: ${prices.amcPlans.map((p) => `${p.name} (${p.visits} visits a year) AED ${p.from}`).join(", ")}. The final price depends on the number and type of units and is confirmed in a written proposal. VRF systems are priced separately: ${VRF_AMC_LINE}.`,
+  },
+  {
+    q: "Which AMC plan should I choose?",
+    a: `The ${prices.amcPlans[0].name} plan's ${prices.amcPlans[0].visits} visits suit low-use or single-split homes. For year-round villa and office use we recommend every 3 months (4 visits a year), which is the ${prices.amcPlans.find((p) => p.popular)?.name} plan, the most popular. ${prices.amcPlans[2].name} adds 6 visits a year and the fastest response.`,
   },
   ...(amcConfig.partsAndGasAnswer
     ? [{ q: "Are spare parts and gas included?", a: amcConfig.partsAndGasAnswer }]
@@ -229,6 +241,42 @@ export default function AcAmcPage() {
         </div>
       </section>
 
+      {/* THE CONTRACT, IN PLAIN TERMS */}
+      <section id="annual-maintenance-contract" className="py-16 md:py-20">
+        <div className="mx-auto max-w-4xl px-6">
+          <p className={eyebrow}>How it works</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
+            AC annual maintenance contract in Dubai: how it works
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-text-muted">
+            An AC annual maintenance contract is a 12-month agreement. Instead of calling for a service when
+            something goes wrong, you agree the visits for the year, and an engineer services every unit on that
+            schedule. Each visit follows the same checklist, ends with a service report with photos, and the plan
+            sets how fast we respond when a unit fails and what discount you get on spare parts.
+          </p>
+          <ul className="mt-6 space-y-3 text-text-muted">
+            {prices.amcPlans.map((p) => (
+              <li key={p.name} className="flex gap-3">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={2} />
+                <span>
+                  <strong className="text-text">{p.name}:</strong> {p.visits} visits a year, from AED {p.from} per
+                  machine per visit. {p.response}, {p.partsDiscount} off spare parts.
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-text-muted">
+            Prices exclude 5% VAT. The full plan comparison is under{" "}
+            <Link href="#plans" className="font-semibold text-primary hover:underline">AMC plans</Link>
+            , and what the contract does not cover is listed under{" "}
+            <Link href="#not-included" className="font-semibold text-primary hover:underline">what is not included</Link>.
+            Only need one visit? A{" "}
+            <Link href="/ac-maintenance-dubai" className="font-semibold text-primary hover:underline">one-off AC service</Link>{" "}
+            is the simpler choice.
+          </p>
+        </div>
+      </section>
+
       {/* WHO AN AMC SUITS */}
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-4xl px-6">
@@ -272,7 +320,7 @@ export default function AcAmcPage() {
       </section>
 
       {/* WHAT IS NOT INCLUDED */}
-      <section className="py-16 md:py-20">
+      <section id="not-included" className="py-16 md:py-20">
         <div className="mx-auto max-w-4xl px-6">
           <p className={eyebrow}>Transparency</p>
           <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
@@ -287,7 +335,11 @@ export default function AcAmcPage() {
           )}
           <p className="mt-6 text-lg text-text-muted">
             Anything outside the contract is quoted in writing before work
-            starts.
+            starts. Duct cleaning is quoted separately: see{" "}
+            <Link href="/ac-duct-cleaning-dubai" className="font-semibold text-primary hover:underline">
+              AC duct cleaning in Dubai
+            </Link>
+            .
           </p>
         </div>
       </section>
@@ -398,7 +450,7 @@ export default function AcAmcPage() {
       </section>
 
       {/* AMC PLANS */}
-      <section className="bg-bg-soft py-16 md:py-20">
+      <section id="plans" className="bg-bg-soft py-16 md:py-20">
         <div className="mx-auto max-w-4xl px-6">
           <p className={eyebrow}>Plans</p>
           <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
@@ -591,6 +643,55 @@ export default function AcAmcPage() {
               <p className="mt-3 text-sm text-text-muted">{PRICE_FOOTNOTE}</p>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* MAINTENANCE VISIT VS AMC — every figure comes from prices.ts or amcConfig */}
+      <section id="visit-vs-amc" className="py-16 md:py-20">
+        <div className="mx-auto max-w-4xl px-6">
+          <p className={eyebrow}>Which one?</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
+            Maintenance visit vs AMC
+          </h2>
+          <p className="mt-4 text-text-muted">
+            A{" "}
+            <Link href="/ac-maintenance-dubai" className="font-semibold text-primary hover:underline">one-off AC service</Link>{" "}
+            fixes today&apos;s job. An AMC schedules the year.
+          </p>
+          <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="One-off AC service compared with an AMC">
+            <table className="w-full border-collapse text-sm">
+              <caption className="sr-only">One-off AC service compared with an AC annual maintenance contract</caption>
+              <thead className="bg-primary text-left text-white">
+                <tr>
+                  <th scope="col" className="border border-border px-4 py-3 font-semibold"><span className="sr-only">Feature</span></th>
+                  <th scope="col" className="border border-border px-4 py-3 font-semibold">One-off AC service</th>
+                  <th scope="col" className="border border-border px-4 py-3 font-semibold">AMC</th>
+                </tr>
+              </thead>
+              <tbody className="bg-white">
+                {[
+                  ["Price (excl. VAT)", ONE_OFF_SUMMARY, `AED ${Math.min(...prices.amcPlans.map((p) => p.from))}–${Math.max(...prices.amcPlans.map((p) => p.from))} per machine per visit, depending on the plan`],
+                  ["Visits", "When you book", `${orJoin(prices.amcPlans.map((p) => p.visits))} a year, scheduled for the whole year`],
+                  ["Report", "Service report handed over", "Service report with photos after every visit"],
+                  ["Spare parts", "Quoted in writing before work", `${orJoin(prices.amcPlans.map((p) => p.partsDiscount))} discount, depending on the plan`],
+                  ["Response", "Same-day service where possible", prices.amcPlans.map((p) => `${p.name}: ${p.response}`).join(". ") + "."],
+                  ["Best for", "One unit, or a single service before summer", "Villas, landlords, property managers, offices and shops with several units"],
+                ].map(([label, oneOff, amc]) => (
+                  <tr key={label}>
+                    <th scope="row" className="border border-border px-4 py-3 text-left font-semibold">{label}</th>
+                    <td className="border border-border px-4 py-3 text-text-muted">{oneOff}</td>
+                    <td className="border border-border px-4 py-3 text-text-muted">{amc}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-sm text-text-muted">
+            See what a visit includes and the one-off prices on{" "}
+            <Link href="/ac-maintenance-dubai" className="font-semibold text-primary hover:underline">AC maintenance in Dubai</Link>.
+            If a unit has already failed, see{" "}
+            <Link href="/ac-repair-dubai" className="font-semibold text-primary hover:underline">AC repair in Dubai</Link>.
+          </p>
         </div>
       </section>
 

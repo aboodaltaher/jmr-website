@@ -120,11 +120,11 @@ export default function HvacInstallation() {
           </p>
           {isPublished("ducting") && (
             <p>
-              The ductwork is a trade of its own: see how we{" "}
+              The ductwork is a trade of its own: see our{" "}
               <Link href="/ac-ducting-installation-dubai" className={linkClass}>
-                fabricate, install, test and modify AC ductwork
+                ducting installation
               </Link>{" "}
-              for villas and fit-outs.
+              service, where we fabricate, install, test and modify AC ductwork for villas and fit-outs.
             </p>
           )}
         </>
@@ -257,9 +257,11 @@ export default function HvacInstallation() {
                     {isPublished("ducting") && (
                       <>
                         {" "}
+                        See our{" "}
                         <Link href="/ac-ducting-installation-dubai" className={linkClass}>
-                          AC ductwork
+                          ducting installation
                         </Link>
+                        .
                       </>
                     )}
                   </p>

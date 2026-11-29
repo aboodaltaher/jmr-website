@@ -48,4 +48,6 @@ Plenty of homes do — a neglected system often has both a tired unit *and* dirt
 
 Maintenance is scheduled and routine — it keeps the machine healthy. Duct cleaning is occasional and targeted — it keeps the air clean. One is about the equipment; the other is about what you breathe.
 
+In short: for smells or dust from the vents, book [AC duct cleaning in Dubai](/ac-duct-cleaning-dubai); for weak cooling, bills or a unit nobody has serviced, book [AC maintenance in Dubai](/ac-maintenance-dubai); and if the AC has already failed, see [AC repair in Dubai](/ac-repair-dubai).
+
 Not sure which yours needs? Send us a photo of your unit and vents on WhatsApp, or [request a quote](/quote) and we'll recommend the one that actually solves your problem — not both by default.

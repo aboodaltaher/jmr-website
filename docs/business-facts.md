@@ -16,6 +16,9 @@ In code, these facts live in `src/data/business.ts`; this document is the human-
 | Approvals / certifications | **NONE.** No Dubai Municipality, DEWA, Civil Defence, Trakhees or ISO approval/certification claims anywhere |
 | Google rating | **5.0 from 47 reviews** (all-time) — verified 27 Nov 2026 |
 | Hours | Open 24/7, reply within 1 hour — confirmed true (owner, 19 Nov 2026) |
+| Duct cleaning time | About **1 hour per machine** (owner, 29 Nov 2026). Price AED 300 per machine, excl. VAT |
+| Emergency / out-of-hours repair | **No extra charge** for emergency or out-of-hours visits; the AED 100 call-out fee is the same at any time (owner, 29 Nov 2026) |
+| AMC pricing | Based on the **number of machines**, residential and commercial (owner, 29 Nov 2026) |
 | Case studies | 13 exist. No new details: do not invent results, years or photos |
 
 ## Pending from the owner
