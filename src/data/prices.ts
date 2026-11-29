@@ -126,12 +126,9 @@ export const prices = {
     { id: "commercial", label: "Commercial", visitsPerYear: TBC as string, response: TBC as string, includes: [] as string[], from: TBC as Money },
   ],
 
-  /** /ac-duct-cleaning-dubai — by property size. */
+  /** /ac-duct-cleaning-dubai — owner, 29 Nov 2026: AED 300 per machine (excl. VAT, like every price here). */
   ductCleaning: [
-    { label: "Studio or 1-bedroom apartment", from: TBC },
-    { label: "2 to 3-bedroom apartment", from: TBC },
-    { label: "Villa up to 4 bedrooms", from: TBC },
-    { label: "Villa with 5 or more bedrooms", from: TBC },
+    { label: "AC duct cleaning", from: 300, exact: true, unit: "per machine", note: "Written quote by number of machines." },
   ] as PriceRow[],
 
   /**
