@@ -20,7 +20,7 @@ const SITE_URL = business.url;
 const ROUTE = "/ac-duct-cleaning-dubai";
 
 export const metadata = buildMetadata({
-  title: "AC Duct Cleaning Dubai | Villas & Offices | AGEC",
+  title: "AC Duct Cleaning Dubai | Villas, Apartments & Offices | AGEC",
   description:
     "AC duct cleaning in Dubai: grilles, ducts, coils, blower and drain cleaned and disinfected, with a written report of what we found. Request a quote.",
   path: ROUTE,
