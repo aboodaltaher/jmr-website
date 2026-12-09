@@ -591,6 +591,37 @@ export default async function AcMaintenancePage() {
             .
           </p>
         </div>
+        <div className="mx-auto mt-10 grid max-w-4xl gap-8 px-6 sm:grid-cols-2 lg:grid-cols-3">
+          <JobPhoto
+            src="/photos/gbp/agec-ac-coil-cleaning-before-after.jpg"
+            alt="Before and after photo of an AC coil: on the left a coil covered in orange deposits, on the right a clean coil"
+            width={1372}
+            height={1200}
+            caption="An AC coil before and after cleaning."
+          />
+          <JobPhoto
+            src="/photos/agec-ac-grille-cleaning-dubai.jpg"
+            alt="AGEC technician wiping a removed AC supply grille by hand, with the floor covered in plastic sheeting and a vacuum hose beside it"
+            width={1206}
+            height={1310}
+            caption="A supply grille taken down for cleaning, with the floor covered."
+          />
+          <JobPhoto
+            src="/photos/projects/palm-jumeirah-inspection/fahu-rust-failed-duct-sealant-palm-jumeirah.webp"
+            alt="Dusty fresh air handling unit casing with rust at the panel edges and failed sealant at the duct connection"
+            width={675}
+            height={900}
+            caption={
+              <>
+                Rust and failed duct sealant on a fresh air handling unit, from our{" "}
+                <Link href="/projects/hvac-inspection-villa-palm-jumeirah" className="font-semibold text-primary hover:underline">
+                  HVAC condition survey of a villa on Palm Jumeirah
+                </Link>
+                .
+              </>
+            }
+          />
+        </div>
       </section>
 
       {/* AREAS WE COVER — emirates, plus local pages for published communities */}
