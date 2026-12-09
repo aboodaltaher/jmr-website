@@ -12,6 +12,9 @@ test("3 machines on Standard = machines × visits × price per visit", () => {
   assert.equal(e.total, 3 * Number(std.visits) * std.from);
   assert.equal(e.visits, Number(std.visits));
   assert.equal(e.perVisit, std.from);
+  // Owner, 9 Dec 2026: every split-AC plan is AED 250 per machine per visit → 3 × 4 × 250.
+  assert.equal(e.total, 3000);
+  assert.equal(formatAed(e.total), "3,000");
 });
 
 test("every plan prices 1 machine at its visits × from", () => {

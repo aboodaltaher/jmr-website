@@ -27,9 +27,9 @@ export const metadata = buildMetadata({
 const eyebrow = "text-sm font-semibold tracking-widest text-primary";
 
 const plans = [
-  { name: "الأساسية", visits: "زيارتان", price: "250 درهم", response: "استجابة خلال 48 ساعة", parts: "خصم 5% على القطع", popular: false },
-  { name: "القياسية", visits: "4 زيارات", price: "320 درهم", response: "استجابة خلال 24 ساعة", parts: "خصم 10% على القطع", popular: true },
-  { name: "المميّزة", visits: "6 زيارات", price: "400 درهم", response: "استجابة في نفس اليوم", parts: "خصم 15% على القطع", popular: false },
+  { name: "الأساسية", visits: "زيارتان", price: `${prices.amcPlans[0].from} درهم`, response: "استجابة خلال 48 ساعة", parts: "خصم 5% على القطع", popular: false },
+  { name: "القياسية", visits: "4 زيارات", price: `${prices.amcPlans[1].from} درهم`, response: "استجابة خلال 24 ساعة", parts: "خصم 10% على القطع", popular: true },
+  { name: "المميّزة", visits: "6 زيارات", price: `${prices.amcPlans[2].from} درهم`, response: "استجابة في نفس اليوم", parts: "خصم 15% على القطع", popular: false },
 ];
 
 const excluded = [

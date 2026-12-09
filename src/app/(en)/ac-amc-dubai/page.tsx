@@ -537,10 +537,11 @@ export default function AcAmcPage() {
               <p className="mt-3 text-sm text-text-muted">
                 The <strong>Basic</strong> plan&apos;s 2 visits suit low-use or
                 single-split homes; for year-round villa and office use we
-                recommend every 3 months (4 visits a year). AMC visits
-                are AED {Math.min(...prices.amcPlans.map((p) => p.from))}–{Math.max(...prices.amcPlans.map((p) => p.from))} per machine depending on plan,
-                because the visits are scheduled for the year. A one-off service for 3 or more units is from
-                AED {maintenanceRows.oneOff.from} per visit (minimum charge; written quote by number of units).
+                recommend every 3 months (4 visits a year). Every plan is AED {Math.min(...prices.amcPlans.map((p) => p.from))} per
+                machine per visit; the plans differ in visits a year, response time and parts discount. A one-off
+                service for 3 or more units is from AED {maintenanceRows.oneOff.from} per visit (minimum charge;
+                written quote by number of units). What the AMC adds is the schedule: visits booked for the year,
+                priority response, a discount on spare parts and a service report with photos after every visit.
               </p>
             </>
           )}
@@ -673,7 +674,7 @@ export default function AcAmcPage() {
               </thead>
               <tbody className="bg-white">
                 {[
-                  ["Price (excl. VAT)", ONE_OFF_SUMMARY, `AED ${Math.min(...prices.amcPlans.map((p) => p.from))}–${Math.max(...prices.amcPlans.map((p) => p.from))} per machine per visit, depending on the plan`],
+                  ["Price (excl. VAT)", ONE_OFF_SUMMARY, `AED ${Math.min(...prices.amcPlans.map((p) => p.from))} per machine per visit, on every plan`],
                   ["Visits", "When you book", `${orJoin(prices.amcPlans.map((p) => p.visits))} a year, scheduled for the whole year`],
                   ["Report", "Service report handed over", "Service report with photos after every visit"],
                   ["Spare parts", "Quoted in writing before work", `${orJoin(prices.amcPlans.map((p) => p.partsDiscount))} discount, depending on the plan`],

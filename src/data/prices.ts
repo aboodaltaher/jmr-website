@@ -115,8 +115,8 @@ export const prices = {
   /** /ac-amc-dubai — the confirmed visit-frequency plans (per machine, per visit, excl. VAT). */
   amcPlans: [
     { name: "Basic", visits: "2", from: 250, response: "Response within 48 hours", partsDiscount: "5%", reports: "Yes", popular: false },
-    { name: "Standard", visits: "4", from: 320, response: "Response within 24 hours", partsDiscount: "10%", reports: "Yes", popular: true },
-    { name: "Premium", visits: "6", from: 400, response: "Same-day priority response", partsDiscount: "15%", reports: "Yes", popular: false },
+    { name: "Standard", visits: "4", from: 250, response: "Response within 24 hours", partsDiscount: "10%", reports: "Yes", popular: true },
+    { name: "Premium", visits: "6", from: 250, response: "Same-day priority response", partsDiscount: "15%", reports: "Yes", popular: false },
   ],
 
   /** /ac-amc-dubai — comparison by property type. Hidden until each tier's price is confirmed. */
