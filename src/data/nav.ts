@@ -91,13 +91,13 @@ export interface MegaLink {
   arHref?: string;
 }
 
-// Bottom bar of the panel. "Dubai" is the home base (no dedicated location page)
-// so it renders as plain text, not a link — keeping one link per URL.
+// Bottom bar of the panel. "Dubai" is the home base: on English pages it links to the
+// /areas hub (every published Dubai area page); Arabic has no /ar/areas, so it stays plain text.
 export const servicesMenuBottom = {
   allServices: { label: "All services", href: "/services", arLabel: "كل الخدمات", arHref: "/ar/services" } as MegaLink,
   areasLabel: "Areas",
   arAreasLabel: "المناطق",
-  homeBase: { label: "Dubai", arLabel: "دبي" },
+  homeBase: { label: "Dubai", arLabel: "دبي", href: "/areas" },
   areas: [
     { label: "Sharjah", href: "/hvac-contractor-sharjah", arLabel: "الشارقة" },
     { label: "Ajman", href: "/hvac-contractor-ajman", arLabel: "عجمان" },

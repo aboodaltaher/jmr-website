@@ -13,7 +13,7 @@ URLS=(
   /services/dx-units /services/vrf-vrv-systems /services/hvac-design
   /services/tab-testing-adjusting-balancing-dubai /services
   /hvac-contractor-sharjah /hvac-contractor-ajman /hvac-contractor-abu-dhabi
-  /projects/basil-mall-ajman /quote
+  /projects/basil-mall-ajman /quote /areas
   # Arabic
   /ar/ac-installation-dubai /ar/ac-maintenance-dubai /ar/ac-repair-dubai /ar/ac-duct-cleaning-dubai
   /ar/ac-amc-dubai /ar/smart-thermostat-installation-dubai

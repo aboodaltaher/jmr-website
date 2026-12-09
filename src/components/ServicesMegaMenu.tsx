@@ -211,7 +211,20 @@ export function ServicesMegaMenu({ lang }: { lang: "en" | "ar" }) {
               <span className="font-medium">
                 {ar ? bottom.arAreasLabel : bottom.areasLabel}:
               </span>
-              <span>{ar ? bottom.homeBase.arLabel : bottom.homeBase.label}</span>
+              {ar ? (
+                <span>{bottom.homeBase.arLabel}</span>
+              ) : (
+                <Link prefetch={false}
+                  href={bottom.homeBase.href}
+                  onClick={() => {
+                    track("areas", bottom.homeBase.label);
+                    close();
+                  }}
+                  className="transition-colors hover:text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {bottom.homeBase.label}
+                </Link>
+              )}
               {bottom.areas.map((a) => (
                 <Link prefetch={false}
                   key={a.href}

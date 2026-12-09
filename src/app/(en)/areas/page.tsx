@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { BreadcrumbBand } from "@/components/Breadcrumbs";
 import { MessageCircle, Phone } from "lucide-react";
-import { publishedCommunities, communityPath } from "@/data/community-index";
+import { publishedCommunities, communityPath, type CommunityIndexEntry } from "@/data/community-index";
+import { getCommunity } from "@/data/communities";
 import { PHONE, PHONE_DISPLAY, whatsappUrl } from "@/lib/contact";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -20,6 +21,26 @@ const EMIRATE_PAGES = [
   { href: "/hvac-contractor-ajman", label: "HVAC contractor in Ajman" },
   { href: "/hvac-contractor-abu-dhabi", label: "HVAC contractor in Abu Dhabi" },
 ];
+
+// Dubai pages are grouped by the job each page is built around (from community-index `job`).
+const GROUPS = [
+  { id: "maintenance", title: "AC maintenance" },
+  { id: "installation", title: "AC installation and replacement" },
+  { id: "repair", title: "AC repair" },
+] as const;
+
+function groupOf(c: CommunityIndexEntry): (typeof GROUPS)[number]["id"] {
+  const job = (c.job ?? "AC maintenance").toLowerCase();
+  if (job.includes("repair")) return "repair";
+  if (job.includes("install") || job.includes("replace")) return "installation";
+  return "maintenance";
+}
+
+/** One line per area: the page's own meta description, without its closing "Call …" sentence. */
+function summaryOf(slug: string): string {
+  const d = getCommunity(slug)?.metaDescription ?? "";
+  return d.replace(/\s*Call\b[^.]*\.?\s*$/, "").trim();
+}
 
 export default function AreasPage() {
   const dubai = publishedCommunities();
@@ -62,15 +83,25 @@ export default function AreasPage() {
         <section className="py-14 md:py-16">
           <div className="mx-auto max-w-4xl px-6">
             <h2 className="font-heading text-3xl font-bold md:text-4xl">Dubai areas</h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {dubai.map((a) => (
-                <li key={a.slug}>
-                  <Link href={communityPath(a.slug)} className={link}>
-                    {a.name}: {a.job ?? "AC maintenance"} →
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {GROUPS.map((g) => {
+              const items = dubai.filter((a) => groupOf(a) === g.id);
+              if (items.length === 0) return null;
+              return (
+                <div key={g.id} className="mt-8">
+                  <h3 className="font-heading text-xl font-bold">{g.title}</h3>
+                  <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                    {items.map((a) => (
+                      <li key={a.slug} className="rounded-lg border border-border p-4">
+                        <Link href={communityPath(a.slug)} className={link}>
+                          {a.name}: {a.job ?? "AC maintenance"} →
+                        </Link>
+                        <p className="mt-1 text-sm text-text-muted">{summaryOf(a.slug)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </section>
       )}

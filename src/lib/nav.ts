@@ -37,6 +37,10 @@ export const maintenanceLinks: NavLink[] = [
   { href: "/services/chiller-maintenance-dubai", label: "Chiller Maintenance" },
 ];
 
+// Mobile menu only: the desktop bar has no room for it at 1024 px. On desktop /areas is
+// reached from "Dubai" in the Services menu and from the footer.
+export const areasLink: NavLink = { href: "/areas", label: "Areas we serve" };
+
 export const tailLinks: NavLink[] = [
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Insights" },
