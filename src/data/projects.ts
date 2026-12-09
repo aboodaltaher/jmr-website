@@ -36,7 +36,7 @@ export interface CaseStudyFacts {
   /** A measured result, e.g. commissioning figures. Only real measurements. */
   measuredResult?: string;
   /** Owned photos with permission: src under /public and descriptive alt text. */
-  photos?: { src: string; alt: string; /** Shown under the photo. */ caption?: string; /** "contain" shows the whole photo (portrait nameplates, instrument readings). Default "cover". */ fit?: "cover" | "contain" }[];
+  photos?: { src: string; alt: string; /** Shown under the photo. */ caption?: string; /** "contain" shows the whole photo (portrait nameplates, instrument readings). Default "cover". */ fit?: "cover" | "contain"; /** Intrinsic size in px; when given, the img gets width/height attributes. */ width?: number; height?: number }[];
   /** e.g. "Private villa", "Retail mall". */
   clientType?: string;
 
@@ -65,7 +65,13 @@ export interface CaseStudyFacts {
    * Extra narrative sections with their own headings, shown after the challenge: a heading, optional
    * paragraphs, and optional titled groups of bullet points.
    */
-  sections?: { heading: string; paragraphs?: string[]; groups?: { title: string; points: string[] }[] }[];
+  sections?: {
+    heading: string;
+    paragraphs?: string[];
+    groups?: { title: string; points: string[] }[];
+    /** Optional table, e.g. unit-by-unit findings: column headings and rows of cells. */
+    table?: { columns: string[]; rows: string[][] };
+  }[];
   /** Replaces the closing call to action (heading + button) and adds a WhatsApp button. `relatedNote` is the line under "Related services". */
   cta?: { heading: string; label: string; href: string; relatedNote?: string };
 }
@@ -614,6 +620,182 @@ const base: BaseProject[] = [
         label: "Contact AGEC",
         href: "/contact",
         relatedNote: "Faults like these are what our VRF maintenance and AC repair services deal with.",
+      },
+    },
+  },
+  {
+    slug: "hvac-inspection-villa-palm-jumeirah",
+    name: "Villa on Palm Jumeirah",
+    h1: "HVAC Condition Survey – Villa on Palm Jumeirah",
+    category: "Residential",
+    systemSummary: "HVAC condition survey: 8 Trane DX split units and 1 FAHU (2005, R-22)",
+    location: { area: "Palm Jumeirah", emirate: "Dubai", label: "Palm Jumeirah, Dubai" },
+    draft: false,
+    updatedAt: "2026-12-09",
+    publishedAt: "2026-12-09",
+    metaTitle: "HVAC Condition Survey, Villa on Palm Jumeirah | AGEC",
+    metaDescription:
+      "AGEC surveyed 8 Trane R-22 DX units from 2005 and a FAHU at a villa on Palm Jumeirah: only 1 unit fault-free, 3 compressors and 1 outdoor unit to replace.",
+    projectType: "Residential HVAC condition survey",
+    systemType: "Trane DX split units and FAHU",
+    relatedServices: [
+      { name: "AC repair in Dubai", href: "/ac-repair-dubai" },
+      { name: "AC maintenance contract in Dubai", href: "/ac-amc-dubai" },
+      { name: "AC replacement", href: "/ac-installation-dubai" },
+      SVC.vent,
+    ],
+    // Facts below come ONLY from AGEC's site inspection report of 8 December 2026 (owner, 9 Dec 2026). It records a survey
+    // and recommendations: NEVER state that any repair was carried out. PRIVACY: the location is "a villa on Palm Jumeirah"
+    // only. Never add the villa number, the frond, the client's name, any serial number, or any price, and never publish
+    // the report PDF or an image of its text pages. Nameplate photos have the serial number blurred.
+    facts: {
+      clientType: "Villa",
+      systemType: "8 Trane DX split units (2005, R-22) and 1 FAHU with 2 compressors",
+      intro: [
+        "On 8 December 2026 AGEC carried out an HVAC condition survey and fault inspection at a villa on Palm Jumeirah, Dubai. The villa is cooled by 8 Trane DX split units, manufactured in 2005 and running on R-22 refrigerant, and has a Fresh Air Handling Unit (FAHU) with 2 compressors. All the DX outdoor units and the FAHU are installed on the roof.",
+        "This is an inspection case study: it records what we found and recommended, not a completed repair.",
+      ],
+      highlights: [
+        { value: "8 + 1", label: "Trane DX split units and 1 FAHU" },
+        { value: "1 of 8", label: "DX units fault-free (Unit 8)" },
+        { value: "3", label: "Compressors to replace" },
+        { value: "2005 · R-22", label: "Equipment age and refrigerant" },
+      ],
+      challenge:
+        "Only 1 of the 8 DX units was fault-free: Unit 8 was running well and needs routine service only. The other units and the FAHU need electrical, mechanical or refrigerant repairs before they can run reliably. Most outdoor units were found with service panels off, control wiring exposed and heavy dust build-up on coils and casings.",
+      sections: [
+        {
+          heading: "What we found",
+          paragraphs: ["Unit by unit, as recorded in our inspection report. Model numbers are from the nameplates."],
+          table: {
+            columns: ["Unit and area", "Model", "Condition found", "Repair required"],
+            rows: [
+              ["DX 1 · Ground floor, maid's room", "2TTB0524AA000FA", "Faulty capacitor and contactor; isolator damaged", "Replace capacitor and contactor; replace isolator"],
+              ["DX 2 · First floor, bedrooms 1 and 2", "2TTB0536AA000FA", "Compressor failed; faulty capacitor and contactor; isolator damaged", "Replace compressor, capacitor and contactor; vacuum and recharge refrigerant; replace isolator"],
+              ["DX 3 · First floor, master bedroom", "2TTB0524AA000FA", "Outdoor unit dead, not repairable; isolator damaged", "Replace with a new 2 TR outdoor unit matched to the existing indoor unit; nitrogen flush, pressure test, vacuum, charge and commission; replace isolator"],
+              ["DX 4 · First floor, hall and corridor", "2TTB0536AA000FA", "Faulty capacitor and contactor; isolator damaged", "Replace capacitor and contactor; replace isolator"],
+              ["DX 5 · Ground floor, guest room", "TTB520CA00F0", "Faulty capacitor and contactor; isolator damaged", "Replace capacitor and contactor; replace isolator"],
+              ["DX 6 · Ground floor, dining area", "2TTA0040AD000FA", "Compressor failed; condenser fan motor faulty; faulty capacitor and contactor; low refrigerant; isolator damaged", "Replace compressor, condenser fan motor, capacitor and contactor; vacuum and recharge refrigerant; replace isolator"],
+              ["DX 7 · Kitchen area", "2TTA0040AD000FA", "Compressor working; condenser fan motor, capacitor and contactor faulty; low refrigerant; pipework contaminated; indoor fan motor noisy; isolator damaged", "Replace condenser fan motor, capacitor and contactor; replace indoor fan motor; chemical flush of copper pipes with nitrogen purge; pressure test, vacuum and recharge refrigerant; replace isolator"],
+              ["DX 8 · Ground floor, living room and hall", "Odyssey TTA125BD01EA", "Running in good condition", "Routine service only"],
+              ["FAHU · Roof", "—", "Compressor 1 failed; compressor 2 running but has no refrigerant; isolator working", "Replace compressor 1; leak test compressor 2 circuit, repair any leak, vacuum and recharge"],
+              ["Thermostats", "—", "1 thermostat faulty; wiring to 4 thermostats defective", "Replace 1 thermostat; rewire 4 thermostats with new 6-core cable"],
+            ],
+          },
+        },
+        {
+          heading: "Repairs required",
+          groups: [
+            {
+              title: "Summary",
+              points: [
+                "1 outdoor unit not repairable: Unit 3 needs a new outdoor unit.",
+                "3 compressors to replace: Units 2 and 6, and one FAHU compressor.",
+                "Capacitor and contactor replacement on 6 units: Units 1, 2, 4, 5, 6 and 7.",
+                "Refrigerant recharge on Units 6 and 7 and the second FAHU compressor circuit.",
+                "Unit 7: copper pipework chemically flushed with a nitrogen purge.",
+                "Condenser fan motors on Units 6 and 7, and the noisy indoor fan motor on Unit 7.",
+                "7 weatherproof isolators to replace on the roof (DX 1 to DX 7). The FAHU isolator is working.",
+                "Thermostats: replace 1, and rewire 4 with new 6-core cable.",
+                "All units: full indoor and outdoor service, including coil cleaning.",
+              ],
+            },
+          ],
+        },
+        {
+          heading: "Our recommendations",
+          groups: [
+            {
+              title: "From the inspection report",
+              points: [
+                "Approve the repairs so the work can be scheduled. Prioritise the compressor replacements, the Unit 3 outdoor unit and the FAHU, because these units are out of service or running without refrigerant.",
+                "Carry out the full service and coil cleaning on all units at the same visit, to restore cooling capacity and reduce energy use.",
+                "Leak test all circuits before recharging refrigerant, so the new charge is not lost.",
+                "Test and commission every unit after repair, and record operating pressures, amps and air temperatures.",
+                "Put the villa on a preventive maintenance contract with quarterly service, to avoid repeat failures.",
+              ],
+            },
+            {
+              title: "Equipment age and R-22",
+              points: [
+                "All the equipment dates from 2005 and runs on R-22 refrigerant, which is being phased out and is becoming more costly and harder to source.",
+                "For Units 2 and 6, which both need new compressors, compare the repair cost against replacing them with new R-410A or R-32 systems.",
+              ],
+            },
+          ],
+        },
+        {
+          heading: "Next step",
+          paragraphs: [
+            "A detailed quotation for the work follows the report under separate cover. We also recommended a preventive maintenance contract with quarterly service, so the units are looked after once they are repaired.",
+          ],
+        },
+      ],
+      photos: [
+        {
+          src: "/photos/projects/palm-jumeirah-inspection/trane-r22-outdoor-unit-nameplate-palm-jumeirah.webp",
+          alt: "Nameplate of a Trane TTB520CA00F0 outdoor unit made in 09/2005 for R-22, with the serial number blurred",
+          caption: "Unit 5: Trane TTB520CA00F0, manufactured 09/2005, R-22 charge 1.53 kg (serial number blurred)",
+          fit: "contain",
+          width: 895,
+          height: 503,
+        },
+        {
+          src: "/photos/projects/palm-jumeirah-inspection/trane-odyssey-outdoor-unit-nameplate-palm-jumeirah.webp",
+          alt: "Nameplate of a Trane Odyssey TTA125BD01EA unit made in 09/2005 for R-22, with the serial number blurred",
+          caption: "Unit 8: Trane Odyssey TTA125BD01EA, manufactured 09/2005, 2 compressors at 11.3 RLA each, R-22, 380–415 V 3-phase (serial number blurred)",
+          fit: "contain",
+          width: 1600,
+          height: 900,
+        },
+        {
+          src: "/photos/projects/palm-jumeirah-inspection/fresh-air-handling-unit-roof-palm-jumeirah-villa.webp",
+          alt: "Fresh air handling unit on a villa roof on Palm Jumeirah, with corrosion on the base frame and lower panels",
+          caption: "FAHU on the roof, with corrosion on the base frame and lower panels and the isolator box open",
+          width: 506,
+          height: 900,
+        },
+        {
+          src: "/photos/projects/palm-jumeirah-inspection/fahu-rust-failed-duct-sealant-palm-jumeirah.webp",
+          alt: "Dusty fresh air handling unit casing with rust at the panel edges and failed sealant at the duct connection",
+          caption: "FAHU: dust build-up, rust at panel edges and failed sealant at the duct connection",
+          width: 675,
+          height: 900,
+        },
+        {
+          src: "/photos/projects/palm-jumeirah-inspection/outdoor-ac-unit-service-panels-removed-palm-jumeirah.webp",
+          alt: "Trane outdoor AC unit on a roof with its service panel removed and control wiring exposed",
+          caption: "Service panels removed, control wiring exposed, damaged isolator box and loose debris around the units",
+          width: 506,
+          height: 900,
+        },
+        {
+          src: "/photos/projects/palm-jumeirah-inspection/outdoor-ac-unit-exposed-wiring-isolator-palm-jumeirah.webp",
+          alt: "Outdoor AC unit with wiring hanging out of the control compartment and a taped isolator box",
+          caption: "Wiring hanging out of the control compartments; isolator box taped",
+          width: 675,
+          height: 900,
+        },
+        {
+          src: "/photos/projects/palm-jumeirah-inspection/worn-capacitors-contactors-outdoor-ac-unit.webp",
+          alt: "Open control compartment of an outdoor AC unit showing worn, corroded capacitors and contactors",
+          caption: "Control compartment: worn and corroded capacitors and contactors due for replacement",
+          width: 506,
+          height: 900,
+        },
+        {
+          src: "/photos/projects/palm-jumeirah-inspection/outdoor-ac-unit-fan-motor-removed-palm-jumeirah.webp",
+          alt: "Outdoor AC unit with the condenser fan motor and control components removed",
+          caption: "Outdoor unit with the condenser fan motor and control components removed and motor wires cut at the fan guard",
+          width: 481,
+          height: 854,
+        },
+      ],
+      cta: {
+        heading: "Old AC or units in fault? Ask AGEC for a condition survey",
+        label: "Contact AGEC",
+        href: "/contact",
+        relatedNote: "Faults like these are what our AC repair service deals with; quarterly service is what an AC maintenance contract covers, and AC replacement is the alternative for old R-22 units.",
       },
     },
   },

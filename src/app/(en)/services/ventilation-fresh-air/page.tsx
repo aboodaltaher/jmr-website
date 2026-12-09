@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
 import { IaqSection } from "@/components/IaqSection";
+import { JobPhoto } from "@/components/JobPhoto";
 
 export const metadata = buildMetadata({
   title: "Fresh Air, FAHU & Ventilation Systems Dubai | AGEC",
@@ -82,6 +83,25 @@ export default function VentilationFreshAir() {
               and duct fabrication in GI and pre-insulated panel.
             </p>
           )}
+          <JobPhoto
+            src="/photos/projects/palm-jumeirah-inspection/fresh-air-handling-unit-roof-palm-jumeirah-villa.webp"
+            alt="Fresh air handling unit on a villa roof on Palm Jumeirah, with corrosion on the base frame and lower panels"
+            width={506}
+            height={900}
+            className="max-w-xs"
+            caption={
+              <>
+                A FAHU on a villa roof, with corrosion on the base frame and lower panels, found during our{" "}
+                <Link
+                  href="/projects/hvac-inspection-villa-palm-jumeirah"
+                  className="text-primary underline underline-offset-2 hover:text-primary-dark"
+                >
+                  HVAC condition survey of a villa on Palm Jumeirah
+                </Link>
+                .
+              </>
+            }
+          />
         </>
       }
       whenYouNeedIt={[

@@ -43,7 +43,16 @@ export interface LongService {
   /** Optional: named sub-services listed in the Service schema (no prices). */
   offerCatalog?: { name: string; items: string[] };
   /** Optional: real project photos shown after section number `afterSection` (0-based). */
-  figures?: { afterSection: number; src: string; alt: string; caption?: string; fit?: "cover" | "contain" }[];
+  figures?: {
+    afterSection: number;
+    src: string;
+    alt: string;
+    caption?: string;
+    fit?: "cover" | "contain";
+    /** Intrinsic size in px. When given, the photo keeps its own shape (no crop) and the img gets width/height. */
+    width?: number;
+    height?: number;
+  }[];
 }
 
 export const DUCTING: LongService = {
@@ -166,6 +175,15 @@ export const DUCTING: LongService = {
     { href: "/projects/double-twin-villa-sharjah", label: "Case study: ductwork for a double twin villa, Sharjah" },
     { href: "/projects/private-villa-sharjah-flagship", label: "Case study: concealed ductwork, private villa, Sharjah" },
   ],
+  figures: [
+    {
+      afterSection: 0,
+      src: "/photos/rooftop/galvanised-ductwork-outdoor-ac-units-dubai-villa-rooftop.webp",
+      alt: "Galvanised ductwork and outdoor AC units on a Dubai villa rooftop",
+      width: 900,
+      height: 1600,
+    },
+  ],
   ctaHeading: "Get a quote for ductwork",
   ctaText: "Send us the drawings or a few photos of the space and the system.",
 };
@@ -282,6 +300,15 @@ export const MEP: LongService = {
     { href: "/services/tab-testing-adjusting-balancing-dubai", label: "TAB and commissioning" },
     { href: "/ac-amc-dubai", label: "AC maintenance contracts" },
     { href: "/about", label: "About AGEC" },
+  ],
+  figures: [
+    {
+      afterSection: 0,
+      src: "/projects/multiple-ahu-installation-hvac-design-dubai.jpg",
+      alt: "Multiple air handling unit installation showing HVAC design and engineering scale at Dubai commercial project by AGEC",
+      width: 2000,
+      height: 1125,
+    },
   ],
   ctaHeading: "Discuss the HVAC scope of your project",
   ctaText: "Send us the drawings or the scope.",
