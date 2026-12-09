@@ -114,12 +114,12 @@ export interface Project {
 type BaseProject = Omit<Project, "facts" | "relatedServices"> & Partial<Pick<Project, "facts" | "relatedServices">>;
 
 const SVC = {
-  vrf: { name: "VRF / VRV systems", href: "/services/vrf-vrv-systems" },
+  vrf: { name: "VRF system installation", href: "/services/vrf-vrv-systems" },
   dx: { name: "DX units", href: "/services/dx-units" },
-  install: { name: "HVAC installation", href: "/services/hvac-installation-dubai" },
+  install: { name: "HVAC installation for projects", href: "/services/hvac-installation-dubai" },
   design: { name: "HVAC design & consultancy", href: "/services/hvac-design" },
-  tab: { name: "Testing, adjusting & balancing", href: "/services/tab-testing-adjusting-balancing-dubai" },
-  commissioning: { name: "Testing & commissioning", href: "/services/tab-testing-adjusting-balancing-dubai" },
+  tab: { name: "TAB and commissioning", href: "/services/tab-testing-adjusting-balancing-dubai" },
+  commissioning: { name: "TAB and commissioning", href: "/services/tab-testing-adjusting-balancing-dubai" },
   ajman: { name: "HVAC contractor in Ajman", href: "/hvac-contractor-ajman" },
   vent: { name: "Ventilation & fresh air", href: "/services/ventilation-fresh-air" },
   amc: { name: "AC maintenance contracts", href: "/ac-amc-dubai" },
@@ -518,7 +518,7 @@ const base: BaseProject[] = [
     projectType: "Residential VRV fault diagnosis",
     systemType: "Daikin VRV",
     relatedServices: [
-      { name: "VRF maintenance in Dubai", href: "/vrf-maintenance-dubai" },
+      { name: "VRF maintenance", href: "/vrf-maintenance-dubai" },
       { name: "AC repair in Dubai", href: "/ac-repair-dubai" },
     ],
     // Facts below come from AGEC's own site visit of 16 April 2026 (owner, 22 Nov 2026). The visit recorded a diagnosis and

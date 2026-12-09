@@ -31,6 +31,8 @@ export interface LongService {
   /** Short service name for the mid-page "Talk to an engineer about your …" headline (defaults to serviceType). */
   ctaService?: string;
   intro: string[];
+  /** Optional "Looking for X instead?" line under the intro; supports [label](/path) links. */
+  crossLink?: string;
   sections: LongSection[];
   faqs: { q: string; a: string }[];
   related: { href: string; label: string }[];
@@ -156,9 +158,9 @@ export const DUCTING: LongService = {
     },
   ],
   related: [
-    { href: "/services/hvac-installation-dubai", label: "HVAC installation" },
+    { href: "/services/hvac-installation-dubai", label: "HVAC installation for projects" },
     { href: "/services/ventilation-fresh-air", label: "Ventilation & fresh air" },
-    { href: "/services/tab-testing-adjusting-balancing-dubai", label: "Testing, adjusting & balancing" },
+    { href: "/services/tab-testing-adjusting-balancing-dubai", label: "TAB and commissioning" },
     { href: "/ac-duct-cleaning-dubai", label: "AC duct cleaning" },
     ...(isPublished("mep") ? [{ href: "/mep-contractors-dubai", label: "HVAC for MEP projects" }] : []),
     { href: "/projects/double-twin-villa-sharjah", label: "Case study: ductwork for a double twin villa, Sharjah" },
@@ -276,8 +278,8 @@ export const MEP: LongService = {
   ],
   related: [
     { href: "/services/hvac-design", label: "HVAC design & consultancy" },
-    { href: "/services/hvac-installation-dubai", label: "HVAC installation" },
-    { href: "/services/tab-testing-adjusting-balancing-dubai", label: "Testing, adjusting & balancing" },
+    { href: "/services/hvac-installation-dubai", label: "HVAC installation for projects" },
+    { href: "/services/tab-testing-adjusting-balancing-dubai", label: "TAB and commissioning" },
     { href: "/ac-amc-dubai", label: "AC maintenance contracts" },
     { href: "/about", label: "About AGEC" },
   ],
@@ -443,9 +445,10 @@ export const VRF_MAINTENANCE: LongService = {
   "serviceType": "VRF and VRV system maintenance",
   "ctaService": "VRF maintenance",
   "intro": [
-    "A VRF (or VRV) system cools many zones from one refrigerant circuit. That makes it efficient and flexible, but it also means one neglected outdoor unit, one blocked drain or one communication fault can take a whole floor out of comfort. Planned maintenance is how you find those problems before the summer does.",
-    "AGEC Technical Services provides VRF maintenance in Dubai as an engineer-led HVAC contractor. We maintain VRF/VRV systems of all types for commercial and residential buildings in Dubai, Sharjah, Ajman, Abu Dhabi, Umm Al Quwain, Ras Al Khaimah and Fujairah, including Daikin VRV, Trane, O General, Midea and LG Multi V. This page covers maintenance, contracts and breakdown support. Planning a new system? See our [VRF/VRV installation service](/services/vrf-vrv-systems)."
+    "VRF maintenance is for systems that are already installed: preventive servicing, maintenance contracts (AMC), fault diagnosis and repair. A VRF (or VRV) system cools many zones from one refrigerant circuit. That makes it efficient and flexible, but it also means one neglected outdoor unit, one blocked drain or one communication fault can take a whole floor out of comfort. Planned maintenance is how you find those problems before the summer does.",
+    "AGEC Technical Services provides VRF maintenance in Dubai as an engineer-led HVAC contractor. We maintain VRF/VRV systems of all types for commercial and residential buildings in Dubai, Sharjah, Ajman, Abu Dhabi, Umm Al Quwain, Ras Al Khaimah and Fujairah, including Daikin VRV, Trane, O General, Midea and LG Multi V. This page covers maintenance, contracts and breakdown support. Planning a new system? See our [VRF system installation](/services/vrf-vrv-systems) service."
   ],
+  "crossLink": "Looking for a new VRF system instead? See our [VRF system installation](/services/vrf-vrv-systems) service →",
   "sections": [
     {
       "h2": "VRF Maintenance in Dubai: What Our Service Covers",
@@ -594,7 +597,7 @@ export const VRF_MAINTENANCE: LongService = {
         "Engineer-led HVAC contractor, established 2022",
         "33 completed projects across the UAE, including VRF systems such as 224 TR at Basil Mall, Ajman and 109 TR at a villa in Al Mamzar; see our [projects](/projects)",
         "A service report with photos after every visit, so you keep a maintenance history for each unit",
-        "If a repair changes airflow or refrigerant conditions, we can re-test and rebalance through our [testing, adjusting and balancing](/services/tab-testing-adjusting-balancing-dubai) service"
+        "If a repair changes airflow or refrigerant conditions, we can re-test and rebalance through our [TAB and commissioning](/services/tab-testing-adjusting-balancing-dubai) service"
       ]
     }
   ],
@@ -639,7 +642,7 @@ export const VRF_MAINTENANCE: LongService = {
     },
     {
       "href": "/services/tab-testing-adjusting-balancing-dubai",
-      "label": "Testing, commissioning and balancing"
+      "label": "TAB and commissioning"
     },
     {
       "href": "/projects/vrf-villa-al-mamzar-dubai",
@@ -697,15 +700,16 @@ export const AIR_BALANCING: LongService = {
   "key": "air-balancing",
   "path": "/air-balancing-dubai",
   "metaTitle": "Air Balancing Dubai | Airflow Testing & Reports | AGEC",
-  "metaDescription": "Air balancing in Dubai: airflow measured at every diffuser, grille, FCU and AHU, adjusted to design and signed off in a report for consultant approval.",
+  "metaDescription": "Air balancing for villas and apartments in Dubai: we fix hot or cold rooms and uneven airflow by measuring each diffuser and adjusting the system.",
   "h1": "Air Balancing in Dubai: Airflow Testing and Balancing Reports",
   "kicker": "Air Balancing · Airflow Testing",
   "serviceType": "HVAC air balancing and airflow testing",
   "ctaService": "air balancing",
   "intro": [
-    "Air balancing measures how much air each diffuser, grille, coil and fan is actually moving, then adjusts the system until it matches the design airflow on the consultant's drawings. Until that is done, an air conditioning system is only installed, not proven: some rooms stay warm, others run cold and noisy, and the plant works harder than it should.",
-    "AGEC Technical Services provides air balancing in Dubai as a service in its own right, and in Sharjah, Ajman, Abu Dhabi, Umm Al Quwain, Ras Al Khaimah and Fujairah. We are an engineer-led HVAC contractor, established 2022. If you also need water-side balancing, commissioning and functional tests, see our full [testing and commissioning (TAB) service](/services/tab-testing-adjusting-balancing-dubai)."
+    "Air balancing for homes in Dubai: when some rooms in your villa or apartment never cool while others run cold, we measure how much air each diffuser, grille, coil and fan is actually moving, then adjust the system until each room gets the airflow it was designed for. Until that is done, an air conditioning system is only installed, not proven: some rooms stay warm, others run cold and noisy, and the plant works harder than it should.",
+    "AGEC Technical Services provides air balancing in Dubai as a service in its own right, and in Sharjah, Ajman, Abu Dhabi, Umm Al Quwain, Ras Al Khaimah and Fujairah. We are an engineer-led HVAC contractor, established 2022. If you also need water-side balancing, commissioning and functional tests, see our full [TAB and commissioning](/services/tab-testing-adjusting-balancing-dubai) service."
   ],
+  "crossLink": "Testing a commercial building or project for a consultant or contractor? See our [TAB and commissioning](/services/tab-testing-adjusting-balancing-dubai) service →",
   "sections": [
     {
       "h2": "What is air balancing?",
@@ -820,7 +824,7 @@ export const AIR_BALANCING: LongService = {
     {
       "h2": "Air balancing or full TAB?",
       "paragraphs": [
-        "Air balancing covers airflow only. Full testing, adjusting and balancing adds water-side balancing, equipment commissioning, controls verification and functional performance testing. If your project needs more than airflow, our [TAB and commissioning service](/services/tab-testing-adjusting-balancing-dubai) covers it under one team. You can also see our [projects](/projects)."
+        "Air balancing covers airflow only. Full testing, adjusting and balancing adds water-side balancing, equipment commissioning, controls verification and functional performance testing. If your project needs more than airflow, our [TAB and commissioning](/services/tab-testing-adjusting-balancing-dubai) service covers it under one team. You can also see our [projects](/projects)."
       ]
     }
   ],
@@ -861,7 +865,7 @@ export const AIR_BALANCING: LongService = {
   "related": [
     {
       "href": "/services/tab-testing-adjusting-balancing-dubai",
-      "label": "Testing, commissioning and balancing"
+      "label": "TAB and commissioning"
     },
     {
       "href": "/services/ventilation-fresh-air",

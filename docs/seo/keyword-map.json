@@ -84,9 +84,7 @@
     },
     {
       "keyword": "vrf installation dubai",
-      "secondaryKeywords": [
-        "fcu maintenance dubai"
-      ],
+      "secondaryKeywords": [],
       "volumeTier": "L",
       "difficulty": "Medium",
       "intent": "commercial",
@@ -190,14 +188,16 @@
     },
     {
       "keyword": "vrf maintenance dubai",
-      "secondaryKeywords": [],
+      "secondaryKeywords": [
+        "fcu maintenance dubai"
+      ],
       "volumeTier": "M",
       "difficulty": "Medium",
       "intent": "commercial",
       "priority": "High",
       "targetUrl": "/vrf-maintenance-dubai",
       "status": "exists",
-      "notes": "Published 2026-11-15. Maintenance only; /services/vrf-vrv-systems keeps installation."
+      "notes": "Published 2026-11-15. Maintenance only; /services/vrf-vrv-systems keeps installation. 'fcu maintenance dubai' moved here from the VRF installation entry (owner, 2026-12-09); it is answered by the #fcu-maintenance section."
     },
     {
       "keyword": "air balancing dubai",

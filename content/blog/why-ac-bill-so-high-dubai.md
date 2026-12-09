@@ -86,7 +86,7 @@ Not every fix is worth the same. Here's the honest order, from "do it today" to 
 - Add solar film or shading to your worst sun-exposed glass.
 
 **Capital, real payback**
-- Replace old fixed-speed units with inverter equipment if your kit is 10+ years old — typically a two-season payback in Dubai's climate. We [supply and install new units](/ac-installation-dubai), with the unit included in the price.
+- Replace old fixed-speed units with inverter equipment if your kit is 10+ years old — typically a two-season payback in Dubai's climate. We supply and install new units, with the unit included in the price: see [AC installation in Dubai](/ac-installation-dubai).
 - Seal and re-balance leaking ductwork.
 - Add zoning if you're heating and cooling rooms nobody uses.
 
@@ -150,7 +150,7 @@ If your summer bills don't add up, we'll find out why — system check, heat loa
 - [VRF vs Chiller Systems for Dubai Villas →](https://agec.ae/blog/vrf-vs-chiller-dubai-villas)
 - [AC Maintenance Contracts in Dubai: Why Reactive Maintenance Costs You More →](https://agec.ae/blog/ac-maintenance-contracts-dubai-amc-guide)
 - [HVAC Design & Consultancy →](https://agec.ae/services/hvac-design)
-- [VRF / VRV Systems →](https://agec.ae/services/vrf-vrv-systems)
+- [VRF system installation →](https://agec.ae/services/vrf-vrv-systems)
 - [Maintenance & AMC →](https://agec.ae/ac-amc-dubai)
 
 ---

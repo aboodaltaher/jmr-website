@@ -52,10 +52,10 @@ Final pricing is always confirmed after a free compatibility check, so there are
 
 ## How we confirm it for your villa
 
-VRF systems vary by brand and model, so we never promise blind. Before anything, we carry out a **free compatibility check**: we identify your VRF controller, confirm the right drop-air adaptor, and give you a transparent, fixed quote. It's the same engineering approach we bring to our [VRF/VRV systems](/services/vrf-vrv-systems) work across Dubai — including recent villa installations like our [109-ton VRF project in Al Mamzar](/projects/vrf-villa-al-mamzar-dubai).
+VRF systems vary by brand and model, so we never promise blind. Before anything, we carry out a **free compatibility check**: we identify your VRF controller, confirm the right drop-air adaptor, and give you a transparent, fixed quote. It's the same engineering approach we bring to our [VRF system installation](/services/vrf-vrv-systems) work across Dubai — including recent villa installations like our [109-ton VRF project in Al Mamzar](/projects/vrf-villa-al-mamzar-dubai).
 
 If you want the wider picture first, our [smart thermostat compatibility guide](/blog/smart-thermostat-ac-compatibility-uae) covers every system type in the UAE.
 
-A VRF system also needs regular servicing to stay efficient, and we maintain VRF systems: see [VRF maintenance in Dubai](/vrf-maintenance-dubai) and our [AC maintenance contract in Dubai](/ac-amc-dubai).
+A VRF system also needs regular servicing to stay efficient, and we maintain VRF systems: see [VRF maintenance](/vrf-maintenance-dubai) and our [AC maintenance contract in Dubai](/ac-amc-dubai).
 
 > **Got a VRF villa and want it smart?** Book a free compatibility check on our [Google Nest installation page](/smart-thermostat-installation-dubai#google-nest), or call / WhatsApp **{{PHONE}}** — tell us your VRF brand and we'll confirm exactly what's needed.

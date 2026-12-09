@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   FileText,
 } from "lucide-react";
+import Link from "next/link";
 import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
 import { ratingValue, reviewCount } from "@/lib/siteStats";
 
@@ -27,6 +28,15 @@ export default function ArabicHvacInstallation() {
       slug="ar/services/hvac-installation-dubai"
       title="تركيب أنظمة التكييف"
       intro="تركيب كامل لأنظمة التكييف للمباني الجديدة والتجهيزات الداخلية — من قراءة التصميم وحتى تسليم نظام مشغّل ومختبَر وموثّق."
+      crossLink={
+        <>
+          تركّب مكيفات في فيلا أو شقة؟ اطّلع على{" "}
+          <Link href="/ar/ac-installation-dubai" className="font-semibold text-primary hover:underline">
+            تركيب مكيفات في دبي
+          </Link>{" "}
+          ←
+        </>
+      }
       overview={
         <>
           <p>

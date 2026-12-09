@@ -51,6 +51,8 @@ interface ServiceDetailLayoutProps {
   lang?: Lang;
   /** Optional extra section rendered between "Why AGEC" and the FAQ. */
   extraSection?: React.ReactNode;
+  /** Optional "Looking for X instead?" line shown under the intro. */
+  crossLink?: React.ReactNode;
 }
 
 // Localised chrome strings. {t} is replaced with the service title.
@@ -127,6 +129,7 @@ export function ServiceDetailLayout({
   relatedProjectSlugs,
   lang = "en",
   extraSection,
+  crossLink,
 }: ServiceDetailLayoutProps) {
   const s = STRINGS[lang];
   const t = (str: string) => str.replace("{t}", title);
@@ -184,6 +187,7 @@ export function ServiceDetailLayout({
             {h1 ?? title}
           </h1>
           <p className="mt-6 max-w-3xl text-xl text-text-muted">{intro}</p>
+          {crossLink && <p className="mt-4 max-w-3xl text-sm text-text-muted">{crossLink}</p>}
           <Link
             href={s.quoteHref}
             className="mt-8 inline-block rounded-md bg-primary px-8 py-4 font-medium text-white hover:bg-primary-dark transition-colors"

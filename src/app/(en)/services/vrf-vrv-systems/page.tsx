@@ -13,9 +13,9 @@ import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
 import { getProjectBySlug } from "@/data/projects";
 
 export const metadata = buildMetadata({
-  title: "VRF Installation in Dubai | VRV Systems & Maintenance | AGEC",
+  title: "VRF Installation in Dubai | VRV Design & Supply | AGEC",
   description:
-    "VRF installation in Dubai: design, installation and commissioning of VRF/VRV systems for villas, offices and buildings, plus VRF and FCU maintenance.",
+    "VRF installation in Dubai: design, supply and installation of VRF/VRV systems for villas, offices and buildings, commissioned before handover.",
   path: "/services/vrf-vrv-systems",
 });
 
@@ -34,7 +34,16 @@ export default function VrfVrvSystems() {
       h1="VRF Installation in Dubai"
       heroImage="/projects/daikin-vrv-x-business-bay-dubai-rooftop-installation.jpg"
       heroImageAlt="Daikin VRV-X variable refrigerant volume system installation on rooftop in Business Bay Dubai by AGEC"
-      intro="VRF and VRV installation and maintenance — multi-zone climate control with variable refrigerant flow, engineered for Dubai's extreme cooling demands."
+      intro="VRF and VRV installation for new systems — multi-zone climate control with variable refrigerant flow, engineered for Dubai's extreme cooling demands."
+      crossLink={
+        <>
+          Already have a VRF system that needs servicing or repair? See{" "}
+          <Link href="/vrf-maintenance-dubai" className="font-semibold text-primary hover:underline">
+            VRF maintenance
+          </Link>{" "}
+          &rarr;
+        </>
+      }
       overview={
         <>
           <p>

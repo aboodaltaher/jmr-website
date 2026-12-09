@@ -91,12 +91,12 @@ const serviceCtaBySlug: Record<string, ServiceCta> = {
   "when-to-replace-ac-thermostat-dubai": THERMOSTAT_CTA,
   "vrf-vs-chiller-dubai-villas": {
     href: "/vrf-maintenance-dubai",
-    anchor: "VRF maintenance in Dubai",
+    anchor: "VRF maintenance",
     text: `${VRF_AMC_LINE}.`,
   },
   "what-is-air-balancing-dubai": {
     href: "/air-balancing-dubai",
-    anchor: "Air balancing and airflow testing in Dubai",
+    anchor: "Air balancing for homes",
     text: "Measured airflow by area, compared with the design, in a documented report.",
   },
 };

@@ -186,14 +186,14 @@ If you're planning a villa build or major HVAC replacement and want a real engin
 
 ---
 
-Once a VRF system is running, it is serviced under a contract: see [VRF maintenance in Dubai](/vrf-maintenance-dubai) and our [AC maintenance contract in Dubai](/ac-amc-dubai). For any standalone split units on the property, a [one-off AC service in Dubai](/ac-maintenance-dubai) is the simpler option.
+Once a VRF system is running, it is serviced under a contract: see [VRF maintenance](/vrf-maintenance-dubai) and our [AC maintenance contract in Dubai](/ac-amc-dubai). For any standalone split units on the property, a [one-off AC service in Dubai](/ac-maintenance-dubai) is the simpler option.
 
 ## Related reading
 
-- [Our VRF/VRV Systems service →](/services/vrf-vrv-systems)
+- [VRF system installation →](/services/vrf-vrv-systems)
 - [Our Chiller Systems service →](/services/chiller-maintenance-dubai)
 - [HVAC Design & Consultancy →](/services/hvac-design)
-- [Testing & Commissioning →](/services/tab-testing-adjusting-balancing-dubai)
+- [TAB and commissioning →](/services/tab-testing-adjusting-balancing-dubai)
 
 ---
 

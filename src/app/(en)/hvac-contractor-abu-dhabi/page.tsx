@@ -88,7 +88,7 @@ export default function HvacContractorAbuDhabi() {
                       "h2": "What precision cooling asks for",
                       "paragraphs": [
                               "A server room is not cooled like an office. The heat is concentrated in racks, it runs all day and all night, and a temperature drift or an airflow short-circuit shows up as equipment risk, not as discomfort. The design therefore starts from the equipment heat load, separates cold supply air from hot return air, and plans for resilience so that one failed unit does not take the room down.",
-                              "Commissioning is the other half: the system is tested under load and the airflow checked at the equipment, not just at the cooling unit. Our [testing, adjusting and balancing](/services/tab-testing-adjusting-balancing-dubai) work and [air balancing](/air-balancing-dubai) service describe how we measure and document that."
+                              "Commissioning is the other half: the system is tested under load and the airflow checked at the equipment, not just at the cooling unit. Our [TAB and commissioning](/services/tab-testing-adjusting-balancing-dubai) work and [air balancing for homes](/air-balancing-dubai) service describe how we measure and document that."
                       ]
               },
               {

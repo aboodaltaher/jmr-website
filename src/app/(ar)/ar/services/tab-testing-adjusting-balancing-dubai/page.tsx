@@ -8,6 +8,8 @@ import {
   FileText,
 } from "lucide-react";
 import { Download } from "lucide-react";
+import Link from "next/link";
+import { isPublished } from "@/data/new-pages";
 import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
 import { ratingValue, reviewCount } from "@/lib/siteStats";
 
@@ -31,6 +33,17 @@ export default function ArabicTestingCommissioningBalancing() {
       slug="ar/services/tab-testing-adjusting-balancing-dubai"
       title="اختبار وتشغيل وموازنة أنظمة التكييف في دبي"
       intro="قياس تدفّق الهواء والماء وضبطه وإثباته على قيم التصميم، والتحقّق من التحكّم، وتشغيل النظام تجريبياً — مع تقرير موثّق يثبت ذلك."
+      crossLink={
+        isPublished("airBalancing") ? (
+          <>
+            غرف في فيلتك أو شقتك حارّة جداً أو باردة جداً؟ اطّلع على{" "}
+            <Link href="/air-balancing-dubai" className="font-semibold text-primary hover:underline">
+              موازنة الهواء للمنازل
+            </Link>{" "}
+            (بالإنجليزية) ←
+          </>
+        ) : undefined
+      }
       overview={
         <>
           <p>
