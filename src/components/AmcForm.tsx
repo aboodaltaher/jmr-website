@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FormSendError } from "@/components/FormSendError";
 import { useForm } from "react-hook-form";
 import { useSpamGuard } from "@/components/useSpamGuard";
 import { Check, MessageCircle } from "lucide-react";
 import { submitAmcRequest } from "@/app/actions";
+import { AMC_PREFILL_EVENT, type AmcPrefill } from "@/lib/amc-estimate";
 import { trackFormSubmit } from "@/lib/gtag";
 import { FormAssurance } from "@/components/FormAssurance";
 import { type FormOf, defineSchema, resolver, required, optionalText, optionalEmail } from "@/lib/form-schema";
@@ -38,8 +39,23 @@ export function AmcForm({
   const {
     register,
     handleSubmit,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({ resolver: resolver(schema) });
+
+  // "Request this AMC" in the estimator fills in the machines and the plan.
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const { machines, plan, visits } = (e as CustomEvent<AmcPrefill>).detail;
+      setValue("units", String(machines));
+      const line = `Estimator: ${plan} plan (${visits} visits a year), ${machines} machine${machines === 1 ? "" : "s"}.`;
+      const notes = (getValues("notes") ?? "").replace(/^Estimator: .*$/m, "").trim();
+      setValue("notes", notes ? `${line}\n${notes}` : line);
+    };
+    window.addEventListener(AMC_PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(AMC_PREFILL_EVENT, onPrefill);
+  }, [setValue, getValues]);
   const spam = useSpamGuard();
 
   const onSubmit = async (data: FormData) => {

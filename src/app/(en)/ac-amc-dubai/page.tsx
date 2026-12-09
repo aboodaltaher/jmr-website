@@ -9,6 +9,7 @@ import { GoogleReviewsBadge } from "@/components/GoogleReviewsBadge";
 import { ReviewsSection } from "@/components/ReviewCards";
 import { GOOGLE_REVIEWS, reviewsAbout } from "@/lib/reviews";
 import { AmcForm } from "@/components/AmcForm";
+import { AmcEstimator } from "@/components/AmcEstimator";
 import { BreadcrumbBand } from "@/components/Breadcrumbs";
 import { PHONE, whatsappUrl } from "@/lib/contact";
 import { prices, maintenanceRows, GAS_RANGE, ONE_OFF_SUMMARY, orJoin, visibleTiers, PRICE_FOOTNOTE, isConfirmed, VRF_AMC_LINE } from "@/data/prices";
@@ -543,6 +544,8 @@ export default function AcAmcPage() {
               </p>
             </>
           )}
+
+          {amcConfig.plans.length > 0 && <AmcEstimator />}
 
           {/* WHAT EACH PLAN COVERS — every figure comes from prices.ts or amcConfig */}
           {amcConfig.plans.length > 0 && (
