@@ -700,7 +700,7 @@ export const AIR_BALANCING: LongService = {
   "key": "air-balancing",
   "path": "/air-balancing-dubai",
   "metaTitle": "Air Balancing Dubai | Airflow Testing & Reports | AGEC",
-  "metaDescription": "Air balancing in Dubai: airflow measured at every diffuser, grille, FCU and AHU, adjusted to design and signed off in a report for consultant approval.",
+  "metaDescription": "Air balancing for villas and apartments in Dubai: we fix hot or cold rooms and uneven airflow by measuring each diffuser and adjusting the system.",
   "h1": "Air Balancing in Dubai: Airflow Testing and Balancing Reports",
   "kicker": "Air Balancing · Airflow Testing",
   "serviceType": "HVAC air balancing and airflow testing",

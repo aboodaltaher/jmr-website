@@ -13,9 +13,9 @@ import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
 import { getProjectBySlug } from "@/data/projects";
 
 export const metadata = buildMetadata({
-  title: "VRF Installation in Dubai | VRV Systems & Maintenance | AGEC",
+  title: "VRF Installation in Dubai | VRV Design & Supply | AGEC",
   description:
-    "VRF installation in Dubai: design, installation and commissioning of VRF/VRV systems for villas, offices and buildings, plus VRF and FCU maintenance.",
+    "VRF installation in Dubai: design, supply and installation of VRF/VRV systems for villas, offices and buildings, commissioned before handover.",
   path: "/services/vrf-vrv-systems",
 });
 

@@ -328,11 +328,12 @@ const arabianRanches: Community = {
       ],
     },
     {
-      h2: "Why annual maintenance contracts suit Ranches villas",
+      h2: "AC maintenance in Arabian Ranches",
       paragraphs: [
         "With several units per house, the arithmetic of separate callouts stops making sense. An annual maintenance contract fixes the price, schedules the visits so each unit is serviced before and during the summer, and gives you priority response if something fails in July.",
         "It also gives the villa a record: what was cleaned, what was measured, what was replaced. That matters when you sell, hand the property to a tenant, or need to show a landlord that the system has been looked after. Our AMC page sets out the plans and what each includes.",
       ],
+      link: { href: "/ac-amc-dubai", label: "AC maintenance contract in Dubai" },
     },
     {
       h2: "Duct cleaning before you move in",
@@ -691,10 +692,10 @@ const dubaiHills: Community = {
 const alWasl: Community = {
   slug: "al-wasl",
   name: "Al Wasl",
-  updatedAt: "2026-11-15",
-  metaTitle: "AC Maintenance Contract Al Wasl Dubai | AMC | AGEC",
-  metaDescription: `AC maintenance contracts in Al Wasl, Dubai: 2, 4 or 6 visits a year from AED ${amcFrom} per machine per visit, plus drain repairs. Call or WhatsApp AGEC.`,
-  h1: "AC Maintenance Contracts (AMC) in Al Wasl, Dubai",
+  updatedAt: "2026-12-09",
+  metaTitle: "AC Maintenance in Al Wasl, Dubai | Service & Repairs | AGEC",
+  metaDescription: `AC maintenance in Al Wasl, Dubai: 2, 4 or 6 scheduled visits a year from AED ${amcFrom} per machine per visit, plus drain repairs. Call or WhatsApp AGEC.`,
+  h1: "AC Maintenance in Al Wasl, Dubai",
   job: { name: "AC maintenance", links: [amcLink, repairLink] },
   photos: [
     {
