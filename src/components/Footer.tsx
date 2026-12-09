@@ -11,6 +11,7 @@ import {
   ADDRESS_FULL,
   INSTAGRAM_URL,
   YOUTUBE_URL,
+  LINKEDIN_URL,
   MAPS_URL,
 } from "@/lib/company";
 
@@ -47,6 +48,24 @@ function YouTubeIcon({ className }: { className?: string }) {
     >
       <rect x="2" y="5" width="20" height="14" rx="4" />
       <path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="3" />
+      <path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.5V17" />
     </svg>
   );
 }
@@ -100,6 +119,17 @@ export function Footer() {
               >
                 <InstagramIcon className="h-5 w-5" />
               </a>
+              {LINKEDIN_URL && (
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="AGEC on LinkedIn"
+                  className="text-text-muted hover:text-primary transition-colors"
+                >
+                  <LinkedInIcon className="h-5 w-5" />
+                </a>
+              )}
               {YOUTUBE_URL && (
                 <a
                   href={YOUTUBE_URL}

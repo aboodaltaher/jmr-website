@@ -10,6 +10,7 @@ import {
   mainLinks,
   maintenanceLinks,
   tailLinks,
+  areasLink,
   arEquivalentOf,
 } from "@/lib/nav";
 import { ServicesMegaMenu } from "@/components/ServicesMegaMenu";
@@ -172,7 +173,7 @@ export function Header() {
             ))}
 
             <div className="mt-2 border-t border-border pt-2" />
-            {tailLinks.map((link) => (
+            {[areasLink, ...tailLinks].map((link) => (
               <Link prefetch={false}
                 key={link.href}
                 href={link.href}

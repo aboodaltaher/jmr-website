@@ -40,6 +40,7 @@ export const MAPS_URL = business.links.mapsView;
 export const REVIEW_URL = business.links.reviewLeave;
 export const INSTAGRAM_URL = business.links.instagram;
 export const YOUTUBE_URL = business.links.youtube;
+export const LINKEDIN_URL = business.links.linkedin;
 
 // --- Quote turnaround (reconciled from the old 24h/48h mix; confirmed 24h) ---
 export const QUOTE_TURNAROUND = "within 24 hours";

@@ -7,6 +7,7 @@ import { useSpamGuard } from "@/components/useSpamGuard";
 import { Check } from "lucide-react";
 import { submitContactForm } from "@/app/actions";
 import { trackFormSubmit } from "@/lib/gtag";
+import { REVIEW_URL } from "@/lib/company";
 import { FormAssurance } from "@/components/FormAssurance";
 import { type FormOf, defineSchema, resolver, required, optionalText, optionalEmail } from "@/lib/form-schema";
 
@@ -18,7 +19,7 @@ const T: Record<Lang, {
   name: string; email: string; phone: string; subject: string; message: string;
   optional: string; required: string;
   errName: string; errEmail: string; errPhone: string; errMessage: string;
-  submit: string; submitting: string; sentTitle: string; sentBody: string;
+  submit: string; submitting: string; sentTitle: string; sentBody: string; reviewAsk: string; reviewLink: string;
 }> = {
   en: {
     name: "Name", email: "Email", phone: "Phone", subject: "Subject", message: "Message",
@@ -27,6 +28,7 @@ const T: Record<Lang, {
     errPhone: "Phone number is required", errMessage: "Message is required",
     submit: "Send Message", submitting: "Sending...",
     sentTitle: "Message sent", sentBody: "We'll get back to you shortly.",
+    reviewAsk: "Happy with our work?", reviewLink: "Leave a review on Google",
   },
   ar: {
     name: "الاسم", email: "البريد الإلكتروني", phone: "الهاتف", subject: "الموضوع", message: "الرسالة",
@@ -35,6 +37,7 @@ const T: Record<Lang, {
     errPhone: "رقم الهاتف مطلوب", errMessage: "الرسالة مطلوبة",
     submit: "إرسال الرسالة", submitting: "جارٍ الإرسال...",
     sentTitle: "تم إرسال الرسالة", sentBody: "سنعاود التواصل معك قريباً.",
+    reviewAsk: "هل أنت راضٍ عن عملنا؟", reviewLink: "اترك تقييماً على Google",
   },
 };
 
@@ -82,6 +85,12 @@ export function ContactForm({ lang = "en" }: { lang?: Lang }) {
         </div>
         <h3 className="mt-4 font-heading text-2xl font-bold">{t.sentTitle}</h3>
         <p className="mt-2 text-text-muted">{t.sentBody}</p>
+        <p className="mt-6 text-sm text-text-muted">
+          {t.reviewAsk}{" "}
+          <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+            {t.reviewLink}
+          </a>
+        </p>
       </div>
     );
   }
