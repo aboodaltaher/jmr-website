@@ -77,7 +77,7 @@ const systems: { name: string; text: string; price: string; href?: string; linkT
     text: "One outdoor unit serving several indoor units, each with its own temperature control. Suited to larger villas.",
     price: `from AED ${vrfPrice} per ton`,
     href: "/services/vrf-vrv-systems",
-    linkText: "VRF / VRV systems",
+    linkText: "VRF system installation",
   },
 ];
 
@@ -176,6 +176,13 @@ export default function AcInstallationPage() {
             AC installation in Dubai from AED {splitPrice} per ton for a split or cassette unit. The
             price includes the new unit, copper piping, insulation, drain and electrical connection.
             One split unit takes about 3 hours.
+          </p>
+          <p className="mt-4 max-w-xl text-sm text-white/70">
+            Installing HVAC for a building, fit-out or commercial project instead? See{" "}
+            <Link href="/services/hvac-installation-dubai" className="font-semibold text-primary hover:underline">
+              HVAC installation for projects
+            </Link>{" "}
+            &rarr;
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -372,7 +379,7 @@ export default function AcInstallationPage() {
             Installing a whole villa or a building? See the typical duration of each stage, and the approvals and NOCs
             that may apply, on{" "}
             <Link href="/services/hvac-installation-dubai#process-timeline" className="font-semibold text-primary hover:underline">
-              HVAC installation in Dubai
+              HVAC installation for projects
             </Link>
             .
           </p>

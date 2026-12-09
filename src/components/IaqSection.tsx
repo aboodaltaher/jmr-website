@@ -22,7 +22,7 @@ const COPY = {
       "Cleaning ducts, coils and drain pans that are feeding dust, odour or microbial growth",
     ],
     outro: "You receive the measurements, the likely cause and the recommended fix, so the remedy is documented. Related: ",
-    link: { href: "/services/tab-testing-adjusting-balancing-dubai", label: "airflow testing and balancing" },
+    link: { href: "/services/tab-testing-adjusting-balancing-dubai", label: "TAB and commissioning" },
     dir: "ltr" as const,
   },
   ar: {

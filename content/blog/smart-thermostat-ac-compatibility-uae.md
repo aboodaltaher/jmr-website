@@ -39,7 +39,7 @@ These aren't "plug-and-play" for an off-the-shelf smart thermostat — and this 
 
 Here's the important part: **even if your system isn't natively compatible, we can still make it smart.** For 220V/240V and other non-standard systems, our engineers fit a **safe interface module** that lets your Google Nest or ecobee control the AC **without modifying or damaging your machine, and without depending on or cutting into its internal PCB control board.** Your unit keeps working exactly as the manufacturer designed it — it simply gains smart control on top.
 
-For advanced VRF/VRV and chiller systems, we assess the controller and recommend the correct interface or thermostat type — the same engineering approach we bring to our [DX unit](/services/dx-units) and [VRF/VRV](/services/vrf-vrv-systems) work.
+For advanced VRF/VRV and chiller systems, we assess the controller and recommend the correct interface or thermostat type — the same engineering approach we bring to our [DX unit](/services/dx-units) and [VRF system installation](/services/vrf-vrv-systems) work.
 
 ## How to know for sure: a free compatibility check
 

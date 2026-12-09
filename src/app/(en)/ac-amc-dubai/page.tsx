@@ -397,11 +397,11 @@ export default function AcAmcPage() {
             </table>
           </div>
           <p className="mt-3 text-text-muted">
-            VRF visits follow the{" "}
+            VRF visits follow the checklist on our{" "}
             <Link href="/vrf-maintenance-dubai" className="font-semibold text-primary hover:underline">
-              VRF maintenance checklist
-            </Link>
-            ; chillers have a dedicated schedule on{" "}
+              VRF maintenance
+            </Link>{" "}
+            page; chillers have a dedicated schedule on{" "}
             <Link href="/services/chiller-maintenance-dubai" className="font-semibold text-primary hover:underline">
               chiller installation &amp; maintenance
             </Link>
@@ -598,7 +598,7 @@ export default function AcAmcPage() {
               </div>
               <p className="mt-3 text-sm text-text-muted">
                 For VRF systems see{" "}
-                <Link href="/vrf-maintenance-dubai" className="font-semibold text-primary hover:underline">VRF maintenance in Dubai</Link>,
+                <Link href="/vrf-maintenance-dubai" className="font-semibold text-primary hover:underline">VRF maintenance</Link>,
                 for chillers see{" "}
                 <Link href="/services/chiller-maintenance-dubai" className="font-semibold text-primary hover:underline">chiller maintenance</Link>,
                 and for restaurant kitchens see{" "}

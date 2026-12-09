@@ -186,6 +186,7 @@ export function LongServicePage({
               <p key={i}><Text>{p}</Text></p>
             ))}
           </div>
+          {c.crossLink && <p className="mt-4 max-w-3xl text-sm text-text-muted"><Inline>{c.crossLink}</Inline></p>}
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={wa}

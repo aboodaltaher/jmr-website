@@ -154,4 +154,4 @@ Only need a single visit rather than a yearly contract? Book a [one-off AC servi
 
 - [Maintenance & AMC Services →](/ac-amc-dubai)
 - [VRF vs Chiller Systems for Dubai Villas →](/blog/vrf-vs-chiller-dubai-villas)
-- [Testing & Commissioning →](/services/tab-testing-adjusting-balancing-dubai)
+- [TAB and commissioning →](/services/tab-testing-adjusting-balancing-dubai)

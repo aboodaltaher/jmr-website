@@ -695,7 +695,7 @@ const alWasl: Community = {
   metaTitle: "AC Maintenance Contract Al Wasl Dubai | AMC | AGEC",
   metaDescription: `AC maintenance contracts in Al Wasl, Dubai: 2, 4 or 6 visits a year from AED ${amcFrom} per machine per visit, plus drain repairs. Call or WhatsApp AGEC.`,
   h1: "AC Maintenance Contracts (AMC) in Al Wasl, Dubai",
-  job: { name: "AC maintenance contract", links: [amcLink, repairLink] },
+  job: { name: "AC maintenance", links: [amcLink, repairLink] },
   photos: [
     {
       src: "/projects/al-wasl-ac-maintenance-coil-cleaning.jpg",
@@ -717,7 +717,7 @@ const alWasl: Community = {
   ],
   sections: [
     {
-      h2: "What an AC maintenance contract gives you",
+      h2: "What regular AC maintenance gives you",
       paragraphs: [
         "Without a contract, AC servicing tends to happen after something goes wrong. A contract turns it into a schedule: we visit, service every machine, and send a report each time.",
       ],
@@ -761,7 +761,7 @@ const alWasl: Community = {
   projectSlugs: [],
   faqs: [
     {
-      q: "How much is an AC maintenance contract in Al Wasl?",
+      q: "How much is AC maintenance in Al Wasl?",
       a: `Plans are from AED ${amcFrom} per machine per visit, excluding VAT, depending on how many visits you choose.`,
     },
     {

@@ -567,3 +567,24 @@ Same softening as the TAB page, written with the approved phrasing «نعمل و
 
 - **Testing and commissioning paragraph:** «…وتُسجَّل النتائج. نعمل وفق مواصفات المشروع أولاً، وحيثما تشير إليها نتّبع إرشادات ASHRAE 111 وSMACNA وCIBSE ونسلّم القيم المقاسة، لا شهادة إنجاز فقط.» (was «…وتُسجَّل النتائج. نتّبع إرشادات ASHRAE 111 وSMACNA وCIBSE ونسلّم…»)
 - **FAQ «هل تقدّمون وثائق التشغيل التجريبي والتسليم؟» (commissioning and handover), answer:** «نعم. تُختبر أنظمة التكييف وتُوازن وتُشغَّل تجريبياً، وتُسجَّل قيم التدفّق والإعدادات المقاسة وتُسلَّم. نعمل وفق مواصفات المشروع أولاً، وحيثما تشير إليها نتّبع إرشادات ASHRAE 111 وSMACNA وCIBSE.» (was «…وتُسلَّم، وفق إرشادات ASHRAE 111 وSMACNA وCIBSE.»)
+
+---
+
+## T-08 phase 2: cross-link lines on the paired pages (`seo/t08-intent-pairs`, 9 Dec 2026) — AWAITING REVIEW
+
+Each Arabic twin now has a "Looking for X instead?" line under its opening paragraph, mirroring the new English lines. The linked words are the anchor. Two targets have no Arabic page yet, so those lines link to the English page and say «(بالإنجليزية)».
+
+- **`/ar/ac-installation-dubai`** (`src/app/(ar)/ar/ac-installation-dubai/page.tsx`) → `/ar/services/hvac-installation-dubai`
+  «تركّب أنظمة تكييف لمبنى أو تجهيزات داخلية أو مشروع تجاري؟ اطّلع على **تركيب أنظمة التكييف للمشاريع** ←»
+  English: "Installing HVAC for a building, fit-out or commercial project instead? See HVAC installation for projects →"
+- **`/ar/services/hvac-installation-dubai`** → `/ar/ac-installation-dubai`
+  «تركّب مكيفات في فيلا أو شقة؟ اطّلع على **تركيب مكيفات في دبي** ←»
+  English: "Installing AC in a villa or apartment instead? See AC installation in Dubai →"
+- **`/ar/services/vrf-vrv-systems`** → `/vrf-maintenance-dubai` (English page)
+  «لديك نظام VRF قائم يحتاج إلى صيانة أو إصلاح؟ اطّلع على **صيانة أنظمة VRF** (بالإنجليزية) ←»
+  English: "Already have a VRF system that needs servicing or repair? See VRF maintenance →"
+- **`/ar/services/tab-testing-adjusting-balancing-dubai`** → `/air-balancing-dubai` (English page)
+  «غرف في فيلتك أو شقتك حارّة جداً أو باردة جداً؟ اطّلع على **موازنة الهواء للمنازل** (بالإنجليزية) ←»
+  English: "Rooms in your villa or apartment too hot or too cold? See air balancing for homes →"
+
+The Arabic opening paragraphs were not changed.

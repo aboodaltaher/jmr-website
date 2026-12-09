@@ -9,6 +9,8 @@ import {
   ClipboardCheck,
   Shield,
 } from "lucide-react";
+import Link from "next/link";
+import { isPublished } from "@/data/new-pages";
 import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
 
 // Arabic translation of /services/vrf-vrv-systems. TODO(owner): native Arabic
@@ -30,6 +32,17 @@ export default function ArabicVrfVrvSystems() {
       heroImage="/projects/daikin-vrv-x-business-bay-dubai-rooftop-installation.jpg"
       heroImageAlt="تركيب نظام Daikin VRV-X على سطح مبنى في الخليج التجاري بدبي من AGEC"
       intro="تحكّم مناخي متعدد المناطق بتقنية تدفّق غاز التبريد المتغيّر — مصمَّم لأحمال التبريد القاسية في دبي."
+      crossLink={
+        isPublished("vrfMaintenance") ? (
+          <>
+            لديك نظام VRF قائم يحتاج إلى صيانة أو إصلاح؟ اطّلع على{" "}
+            <Link href="/vrf-maintenance-dubai" className="font-semibold text-primary hover:underline">
+              صيانة أنظمة VRF
+            </Link>{" "}
+            (بالإنجليزية) ←
+          </>
+        ) : undefined
+      }
       overview={
         <>
           <p>

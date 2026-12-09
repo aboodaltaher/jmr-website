@@ -11,7 +11,7 @@ const SERVICES = [
   { href: "/ac-duct-cleaning-dubai", label: "AC duct cleaning in Dubai" },
   { href: "/kitchen-exhaust-cleaning-dubai", label: "Kitchen exhaust and hood cleaning in Dubai" },
   { href: "/vrf-maintenance-dubai", label: "VRF maintenance" },
-  { href: "/air-balancing-dubai", label: "Air balancing and airflow testing in Dubai" },
+  { href: "/air-balancing-dubai", label: "Air balancing for homes" },
   { href: "/services/chiller-maintenance-dubai", label: "Chiller installation and maintenance" },
   { href: "/smart-thermostat-installation-dubai", label: "Smart thermostat installation in Dubai" },
 ];

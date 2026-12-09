@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Check, MessageCircle, Phone } from "lucide-react";
 import { BreadcrumbBand } from "@/components/Breadcrumbs";
 import { FaqJsonLd } from "@/components/FaqJsonLd";
@@ -139,6 +140,13 @@ export default function ArabicAcInstallation() {
             تركيب مكيفات في دبي ابتداءً من {splitPrice} درهم للطن لمكيف السبليت أو الكاسيت. يشمل السعر
             الوحدة الجديدة ومواسير النحاس والعزل والتصريف والتوصيل الكهربائي. وحدة السبليت الواحدة
             تستغرق نحو 3 ساعات.
+          </p>
+          <p className="mt-4 max-w-xl text-sm text-white/70">
+            تركّب أنظمة تكييف لمبنى أو تجهيزات داخلية أو مشروع تجاري؟ اطّلع على{" "}
+            <Link href="/ar/services/hvac-installation-dubai" className="font-semibold text-primary hover:underline">
+              تركيب أنظمة التكييف للمشاريع
+            </Link>{" "}
+            ←
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 rounded-md bg-primary px-7 py-4 font-semibold text-white transition-colors hover:bg-primary-dark">

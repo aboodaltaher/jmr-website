@@ -209,7 +209,18 @@ export default function TestingCommissioningBalancing() {
       ctaBar
       title="HVAC Testing and Commissioning in Dubai"
       h1="HVAC Testing and Commissioning in Dubai: TAB for New and Existing Buildings"
-      intro="Measured airflow and water flow set and proven to their design figures, controls verified, and the whole system commissioned, with a documented report to prove it."
+      intro="TAB and commissioning for projects, for consultants and contractors: measured airflow and water flow set and proven to their design figures, controls verified, and the whole system commissioned, with a documented report to prove it."
+      crossLink={
+        isPublished("airBalancing") ? (
+          <>
+            Rooms in your villa or apartment too hot or too cold? See{" "}
+            <Link href="/air-balancing-dubai" className="font-semibold text-primary hover:underline">
+              air balancing for homes
+            </Link>{" "}
+            &rarr;
+          </>
+        ) : undefined
+      }
       overview={
         <>
           <p>
@@ -316,8 +327,8 @@ export default function TestingCommissioningBalancing() {
                   grille and unit, and adjusts dampers and fan speeds until each space matches the design.
                   {isPublished("airBalancing") ? (
                     <>
-                      {" "}This page covers it in summary; our dedicated{" "}
-                      <Link href="/air-balancing-dubai" className={linkClass}>air balancing service</Link>{" "}
+                      {" "}This page covers it in summary; our dedicated page on{" "}
+                      <Link href="/air-balancing-dubai" className={linkClass}>air balancing for homes</Link>{" "}
                       explains the method, instruments and report in full.
                     </>
                   ) : null}
@@ -445,8 +456,8 @@ export default function TestingCommissioningBalancing() {
                 </ul>
                 <p>
                   We scope the job after a look at the drawings or a site visit, and give you a clear timeline
-                  before starting. If you are installing a system, see our{" "}
-                  <Link href="/services/hvac-installation-dubai" className={linkClass}>HVAC installation service</Link>;
+                  before starting. If you are installing a system, see{" "}
+                  <Link href="/services/hvac-installation-dubai" className={linkClass}>HVAC installation for projects</Link>;
                   we can commission what we install or independently verify another contractor&apos;s work.
                 </p>
               </div>

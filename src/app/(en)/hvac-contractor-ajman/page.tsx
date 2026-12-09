@@ -81,7 +81,7 @@ export default function HvacContractorAjman() {
                       "h2": "Why VRF suits multi-zone buildings, and what it asks of the installer",
                       "paragraphs": [
                               "A VRF system connects many indoor units to a shared outdoor system and varies the refrigerant flow to each, so every zone can run at its own temperature. For a building with many tenants or rooms that is efficient, but it is also more demanding to install: the refrigerant pipework has to be designed and sized carefully, the controls set up zone by zone, and the whole system commissioned and balanced before handover.",
-                              "That is the work on the 224-ton Basil Mall system. Once the system is live, it needs maintenance that understands VRF: error-code history, filter and coil cleaning, and refrigerant checks. See [VRF and VRV systems](/services/vrf-vrv-systems) for installation and [VRF maintenance](/vrf-maintenance-dubai) for service."
+                              "That is the work on the 224-ton Basil Mall system. Once the system is live, it needs maintenance that understands VRF: error-code history, filter and coil cleaning, and refrigerant checks. See [VRF system installation](/services/vrf-vrv-systems) for installation and [VRF maintenance](/vrf-maintenance-dubai) for service."
                       ]
               },
               {

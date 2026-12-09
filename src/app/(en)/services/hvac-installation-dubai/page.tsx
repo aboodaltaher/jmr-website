@@ -87,7 +87,16 @@ export default function HvacInstallation() {
       ctaBar
       title="HVAC Installation"
       h1="HVAC and AC Installation in Dubai"
-      intro="HVAC and AC installation in Dubai for new builds and fit-outs — from reading the design through to a commissioned, documented handover."
+      intro="HVAC installation in Dubai for projects: new builds and fit-outs, from reading the design through to a commissioned, documented handover."
+      crossLink={
+        <>
+          Installing AC in a villa or apartment instead? See{" "}
+          <Link href="/ac-installation-dubai" className="font-semibold text-primary hover:underline">
+            AC installation in Dubai
+          </Link>{" "}
+          &rarr;
+        </>
+      }
       overview={
         <>
           <p>
@@ -272,7 +281,7 @@ export default function HvacInstallation() {
                     Multi-zone VRF and VRV systems, from the piping layout
                     through commissioning.{" "}
                     <Link href="/services/vrf-vrv-systems" className={linkClass}>
-                      VRF installation
+                      VRF system installation
                     </Link>
                   </p>
                 </div>
