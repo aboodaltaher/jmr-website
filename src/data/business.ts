@@ -87,8 +87,11 @@ export const business = {
     // Google Place ID ChIJM6xf7KBDXz4RMGY2zrFlQc8 (owner-supplied, 19 Nov 2026).
     reviewLeave: "https://search.google.com/local/writereview?placeid=ChIJM6xf7KBDXz4RMGY2zrFlQc8",
     instagram: "https://www.instagram.com/agec_contracting",
-    // None provided yet. Fill any that exist; empty ones are never output.
-    linkedin: "",
+    // Empty links are never output.
+    // LinkedIn company page (owner-confirmed 9 Dec 2026; its Website field is https://agec.ae).
+    linkedin: "https://www.linkedin.com/company/agec-technical-services",
+    // Keep EMPTY: the Facebook page is still named "JMR Technical Services". Add it only after it is
+    // renamed to AGEC Technical Services (owner, 9 Dec 2026).
     facebook: "",
     // AGEC YouTube channel (channel ID from the connected YouTube account via Windsor, 29 Nov 2026).
     youtube: "https://www.youtube.com/channel/UCi7l8bYgqfPVqwM7kHUXSqw",
