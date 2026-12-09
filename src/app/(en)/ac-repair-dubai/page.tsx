@@ -39,7 +39,24 @@ const drainPhoto = {
   caption: "A condensate drain connection being corrected after a previous contractor's installation, in Al Wasl.",
 };
 
-const symptoms: { id: string; h2: string; paras: string[]; photo?: typeof drainPhoto }[] = [
+// From AGEC's HVAC condition survey of a villa on Palm Jumeirah (8 Dec 2026). An inspection, not a repair.
+const capacitorPhoto = {
+  src: "/photos/projects/palm-jumeirah-inspection/worn-capacitors-contactors-outdoor-ac-unit.webp",
+  alt: "Open control compartment of an outdoor AC unit showing worn, corroded capacitors and contactors",
+  width: 506,
+  height: 900,
+  caption: (
+    <>
+      Worn and corroded capacitors and contactors due for replacement, found during a{" "}
+      <Link href="/projects/hvac-inspection-villa-palm-jumeirah" className="font-semibold text-primary hover:underline">
+        condition survey of a villa on Palm Jumeirah
+      </Link>
+      .
+    </>
+  ),
+};
+
+const symptoms: { id: string; h2: string; paras: string[]; photo?: Omit<React.ComponentProps<typeof JobPhoto>, "className"> }[] = [
   {
     id: "ac-not-cooling",
     h2: "AC not cooling in Dubai",
@@ -61,6 +78,7 @@ const symptoms: { id: string; h2: string; paras: string[]; photo?: typeof drainP
   },
   {
     id: "ac-tripping-breaker",
+    photo: capacitorPhoto,
     h2: "AC tripping the breaker",
     paras: [
       "A breaker trips to protect the wiring from a fault, so resetting it again and again is the wrong response. The usual causes are a compressor or fan motor drawing too much current, a failed start or run capacitor, a loose or burnt terminal, water in an electrical connection, or a breaker that is too small for the unit.",

@@ -10,6 +10,7 @@ import {
   FileText,
 } from "lucide-react";
 import { BrandStrip } from "@/components/BrandStrip";
+import { JobPhoto } from "@/components/JobPhoto";
 import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
 import { ratingValue, reviewCount } from "@/lib/siteStats";
 import { PROJECTS_DELIVERED, LARGEST_PROJECT_TR } from "@/lib/company";
@@ -127,6 +128,12 @@ export default function HvacInstallation() {
               service, where we fabricate, install, test and modify AC ductwork for villas and fit-outs.
             </p>
           )}
+          <JobPhoto
+            src="/projects/indoor-ahu-installation-refrigerant-piping-dubai.jpg"
+            alt="Indoor air handling unit installation with insulated refrigerant piping at Dubai commercial HVAC project by AGEC"
+            width={2000}
+            height={1125}
+          />
         </>
       }
       whenYouNeedIt={[

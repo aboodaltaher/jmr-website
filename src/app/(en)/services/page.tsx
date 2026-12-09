@@ -1,5 +1,6 @@
 import { buildMetadata } from "@/lib/metadata";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JobPhoto } from "@/components/JobPhoto";
 import Link from "next/link";
 import { isPublished } from "@/data/new-pages";
 import {
@@ -277,6 +278,13 @@ export default function Services() {
               </Link>
             ))}
           </div>
+          <JobPhoto
+            src="/photos/rooftop/inverter-outdoor-ac-units-dubai-villa-rooftop.webp"
+            alt="Inverter outdoor AC units on a Dubai villa rooftop"
+            width={900}
+            height={1600}
+            className="mt-8 max-w-xs"
+          />
         </div>
       </section>
 

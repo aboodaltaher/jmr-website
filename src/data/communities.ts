@@ -155,6 +155,14 @@ const businessBay: Community = {
   metaDescription:
     "AC and FCU maintenance in Business Bay, Dubai for offices and restaurants on district cooling: leaks, weak cooling, rebalancing and AMC. Call or WhatsApp.",
   h1: "AC Maintenance in Business Bay, Dubai",
+  photos: [
+    {
+      src: "/projects/daikin-vrv-x-business-bay-dubai-rooftop-installation.jpg",
+      alt: "Two Daikin VRV X outdoor units on a rooftop in Business Bay, Dubai, with insulated refrigerant pipework",
+      width: 2000,
+      height: 1125,
+    },
+  ],
   intro: [
     "Business Bay is a district of towers, and almost everything about AC maintenance there follows from one fact: the cold usually arrives as chilled water from a district cooling provider, and the equipment inside your unit is what turns it into comfortable air. If your office is warm, your meeting room is noisy, or the unit below yours is complaining about a stain, the problem is nearly always in that in-unit equipment.",
     "AGEC Technical Services maintains and repairs that equipment for offices, shops and restaurants in Business Bay, and we have delivered HVAC work for a restaurant in the district.",

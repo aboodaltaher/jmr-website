@@ -256,6 +256,20 @@ export function LongServicePage({
                     {f.src}
                   </div>
                 ) : (
+                f.width && f.height ? (
+                <figure key={f.src} className={f.height > f.width ? "mt-8 max-w-md" : "mt-8"}>
+                  <Image
+                    src={f.src}
+                    alt={f.alt}
+                    width={f.width}
+                    height={f.height}
+                    loading="lazy"
+                    sizes={f.height > f.width ? "(min-width: 768px) 448px, 100vw" : "(max-width: 896px) 100vw, 896px"}
+                    className="h-auto w-full rounded-xl border border-border"
+                  />
+                  {f.caption && <figcaption className="mt-2 text-sm text-text-muted">{f.caption}</figcaption>}
+                </figure>
+                ) : (
                 <figure key={f.src} className="mt-8">
                   <div
                     className={
@@ -274,6 +288,7 @@ export function LongServicePage({
                   </div>
                   {f.caption && <figcaption className="mt-2 text-sm text-text-muted">{f.caption}</figcaption>}
                 </figure>
+                )
                 ),
               )}
           </div>

@@ -156,6 +156,32 @@ export default async function ProjectCaseStudy({
           {sec.paragraphs?.map((para) => (
             <p key={para} className="mt-4 leading-relaxed text-text-muted">{para}</p>
           ))}
+          {sec.table && (
+            <div className="mt-5 overflow-x-auto rounded-xl border border-border">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead className="bg-bg-soft">
+                  <tr>
+                    {sec.table.columns.map((c) => (
+                      <th key={c} scope="col" className="px-4 py-3 font-semibold text-text">{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sec.table.rows.map((row) => (
+                    <tr key={row[0]} className="border-t border-border align-top">
+                      {row.map((cell, j) =>
+                        j === 0 ? (
+                          <th key={j} scope="row" className="px-4 py-3 font-semibold text-text">{cell}</th>
+                        ) : (
+                          <td key={j} className="px-4 py-3 text-text-muted">{cell}</td>
+                        ),
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {sec.groups?.map((g) => (
             <div key={g.title} className="mt-5">
               <h3 className="font-heading text-lg font-bold">{g.title}</h3>
