@@ -187,9 +187,18 @@ export default async function ProjectCaseStudy({
               <h3 className="font-heading text-lg font-bold">{g.title}</h3>
               <ul className="mt-3 space-y-3">
                 {g.points.map((pt) => (
-                  <li key={pt} className="flex gap-3 text-text-muted">
+                  <li key={typeof pt === "string" ? pt : pt.text} className="flex gap-3 text-text-muted">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                    {pt}
+                    {typeof pt === "string" ? (
+                      pt
+                    ) : (
+                      <span>
+                        {pt.text}{" "}
+                        <Link href={pt.link.href} className="font-semibold text-primary hover:underline">
+                          {pt.link.label}
+                        </Link>
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

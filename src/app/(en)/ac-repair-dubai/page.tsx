@@ -345,6 +345,11 @@ export default function AcRepairPage() {
           </h2>
           <p className="mt-4 max-w-3xl text-text-muted">
             Find your fault, read the likely causes and what to do first. Each one is written up below.
+            For a real example of what a unit-by-unit check turns up, see our{" "}
+            <Link href="/projects/hvac-condition-survey-villa-emirates-hills" className="font-semibold text-primary hover:underline">
+              villa HVAC condition survey in Emirates Hills
+            </Link>
+            .
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {faultIndex.map((f) => (

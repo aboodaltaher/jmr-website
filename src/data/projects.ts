@@ -68,7 +68,8 @@ export interface CaseStudyFacts {
   sections?: {
     heading: string;
     paragraphs?: string[];
-    groups?: { title: string; points: string[] }[];
+    /** A point is plain text, or text followed by one inline link (e.g. to a service page). */
+    groups?: { title: string; points: (string | { text: string; link: { label: string; href: string } })[] }[];
     /** Optional table, e.g. unit-by-unit findings: column headings and rows of cells. */
     table?: { columns: string[]; rows: string[][] };
   }[];
@@ -796,6 +797,306 @@ const base: BaseProject[] = [
         label: "Contact AGEC",
         href: "/contact",
         relatedNote: "Faults like these are what our AC repair service deals with; quarterly service is what an AC maintenance contract covers, and AC replacement is the alternative for old R-22 units.",
+      },
+    },
+  },
+  {
+    slug: "hvac-condition-survey-villa-emirates-hills",
+    name: "Villa in Emirates Hills",
+    h1: "HVAC Condition Survey – Villa in Emirates Hills",
+    category: "Residential",
+    systemSummary: "HVAC condition survey: 17 AC units, ventilation and ceiling-void services",
+    location: { area: "Emirates Hills", emirate: "Dubai", label: "Emirates Hills, Dubai" },
+    draft: false,
+    updatedAt: "2026-12-10",
+    publishedAt: "2026-12-10",
+    metaTitle: "HVAC Condition Survey, Villa in Emirates Hills | AGEC",
+    metaDescription:
+      "AGEC surveyed 17 AC units at a villa in Emirates Hills: 7 working on test, 5 with no incoming supply, and exposed electrical terminations flagged as a risk.",
+    projectType: "Residential HVAC condition survey",
+    systemType: "Outdoor condensing units with ducted FCUs",
+    relatedServices: [
+      { name: "AC repair in Dubai", href: "/ac-repair-dubai" },
+      { name: "AC maintenance contract in Dubai", href: "/ac-amc-dubai" },
+      { name: "AC duct cleaning", href: "/ac-duct-cleaning-dubai" },
+      SVC.vent,
+      SVC.tab,
+    ],
+    // Facts below come ONLY from AGEC's HVAC condition survey and rectification report (survey date 4 September 2026,
+    // owner, 10 Dec 2026). It records a survey and recommendations: NEVER state that any repair was carried out.
+    // PRIVACY: the location is "a villa in Emirates Hills" only. Never add the plot or villa number, the report reference,
+    // the client's name, the engineers' names or any price, and never publish the report PDF or an image of its text
+    // pages. Photos 10 (survey sheet), 14 (supplier invoice) and 50–52 (façade) are not used. Unit references are
+    // equipment tags. The unit-status summary uses the report's own wording; its figures are not meant to add up
+    // (FF-11-22 is both working and due a re-gas), so do not total them.
+    facts: {
+      clientType: "Villa",
+      systemType: "17 AC units (outdoor condensing units with ducted FCUs), exhaust and fresh air ventilation",
+      intro: [
+        "On 4 September 2026 AGEC carried out an HVAC condition survey at a villa in Emirates Hills, Dubai. Each of the 17 AC units serving the main villa was individually inspected and functionally tested where power was available. The survey also covered the roof plant area, the driver's room, the ground-floor hall and the accessible ceiling voids.",
+        "Voltage was checked at the unit isolators with a calibrated digital clamp meter. The survey was visual and functional: closed ceilings, walls and finishes were not opened, and services concealed behind them were not inspected.",
+        "This is a survey case study: it records what we found and recommended, not a completed repair.",
+      ],
+      highlights: [
+        { value: "17", label: "AC units surveyed and tested" },
+        { value: "7 of 17", label: "Units working on test" },
+        { value: "0.00 V", label: "At 4 roof isolators: the fault is upstream, at the distribution board" },
+        { value: "3", label: "Findings flagged P1 – Immediate" },
+      ],
+      challenge:
+        "The installation was in generally poor condition and not performing as designed. The defects fell into four groups: units with no electrical supply, units with failed or missing electrical components, concealed services installed below good practice, and a general lack of cleaning and maintenance across the coils, ductwork and air terminals.",
+      sections: [
+        {
+          heading: "What we found",
+          paragraphs: ["Unit by unit, as tested on site. Unit references are the tags marked on the equipment."],
+          table: {
+            columns: ["Unit ref", "Condition found", "Status", "Action required"],
+            rows: [
+              ["GF-1 (3 Ph)", "Contactor and fan capacitor not fitted; 5 µF fan capacitor required. Compressor to be re-checked once energised.", "Not operational", "Supply and fit contactor and capacitor, then re-test"],
+              ["GF-9", "Compressor and fan serviceable. Common control power not reaching the unit.", "Not operational", "Trace the control supply and rectify"],
+              ["FF-13", "No incoming power. Breaker or isolator to be checked.", "No supply", "Upstream electrical investigation"],
+              ["GF-3", "No incoming power. Breaker or isolator to be checked.", "No supply", "Upstream electrical investigation"],
+              ["FF-14", "Unit operating correctly on test.", "Working", "Service and clean only"],
+              ["FF-12", "Unit operating correctly on test.", "Working", "Service and clean only"],
+              ["FF-14 / RYB-30", "Compressor, fan and contactor present; unit powered off at source.", "Not operational", "Restore supply and re-test"],
+              ["FF-17-Y-34", "Unit operating correctly on test.", "Working", "Service and clean only"],
+              ["GF-7-RYB", "Compressor not running.", "Faulty", "Compressor and starting circuit investigation"],
+              ["GF-6-RYB", "Condenser fan not running; compressor running hot.", "Faulty", "Fan motor and capacitor; verify head pressure"],
+              ["GF-5", "Unit operating correctly on test.", "Working", "Service and clean only"],
+              ["FF-11-22", "Unit operating; refrigerant charge suspect.", "Working – monitor", "Leak test and re-gas as required"],
+              ["FF-16-32", "No incoming power.", "No supply", "Upstream electrical investigation"],
+              ["GF-4", "Unit operating correctly on test.", "Working", "Service and clean only"],
+              ["GF-2-RYB-4", "Fan and compressor both serviceable.", "Working", "Service and clean only"],
+              ["GF-1 (control)", "Contactor present; control power not reaching the unit. Fan and compressor serviceable. Refrigerant charge required.", "Not operational", "Restore control supply; leak test and re-gas"],
+              ["FF-10", "Unit operating correctly on test.", "Working", "Service and clean only"],
+            ],
+          },
+        },
+        {
+          heading: "Unit status in summary",
+          paragraphs: [
+            "In the report's own summary: 7 units confirmed working, 5 units with no incoming supply, 4 units needing contactor, capacitor, fan motor or compressor attention, and 2 units needing refrigerant charging after leak testing. In addition, 2 outdoor condensing units were assessed as beyond economic repair and recommended for replacement.",
+            "These figures overlap and are not meant to be added up: FF-11-22, for example, was working on test but is due a leak test and re-gas. The units with no supply could not be tested, so their internal condition remains to be confirmed once power is restored.",
+          ],
+        },
+        {
+          heading: "Safety risks we flagged first",
+          paragraphs: ["Three findings were rated P1 – Immediate, to be dealt with before any other work."],
+          groups: [
+            {
+              title: "Exposed electrical terminations",
+              points: [
+                "Roof isolator enclosures open, unsealed and without proper glanding, with the terminals accessible.",
+                "FCU electrical boxes open, with unterminated earth and control conductors.",
+                "A concealed junction box in a slab recess with taped cores, no cover and no access for maintenance.",
+              ],
+            },
+            {
+              title: "Water heaters above finished ceilings",
+              points: [
+                "Ceiling-void water heaters installed with no drip tray or safety drain, seated directly on the ceiling framing.",
+                "A single leak or pressure-relief discharge would bring down the ceiling below. The report rates this as the highest water-damage risk on site.",
+              ],
+            },
+            {
+              title: "No incoming supply to the roof units",
+              points: [
+                "0.00 V at the isolator terminals of 4 roof-level units, confirmed with a second reading.",
+                "The fault is upstream, at the distribution board or in the sub-main, not within the units.",
+              ],
+            },
+          ],
+        },
+        {
+          heading: "Installation and hygiene defects",
+          groups: [
+            {
+              title: "Condensing units",
+              points: [
+                "Condenser coils heavily fouled on all 17 units.",
+                "GF-6-RYB: condenser fan not running and compressor running hot. GF-7-RYB: compressor not running.",
+                "Loose, untied control wiring and hanging labels in the control compartments.",
+                "2 outdoor units beyond economic repair.",
+              ],
+            },
+            {
+              title: "Controls and thermostats",
+              points: [
+                "One room at 31.0 °C while its unit was calling for cooling.",
+                "3 thermostats not working and 2 Honeywell thermostats with failed displays.",
+                "Kitchen thermostat faulty, with defective wiring.",
+                "Thermostat wiring of mixed type, unlabelled and in poor condition throughout.",
+              ],
+            },
+            {
+              title: "Indoor units and condensate drains",
+              points: [
+                "All 17 FCUs need full internal cleaning: coil, blower wheel, drain pan and filters.",
+                "The split unit serving the driver's room was leaking water.",
+                "Drain lines taped at the joints, unsupported and running into open slab penetrations.",
+                "Drain lines uninsulated or with damaged insulation, hung on tie wire and over-spanned threaded rod.",
+                "Staining at several ceiling locations from past leaks.",
+              ],
+            },
+            {
+              title: "Refrigerant pipework",
+              points: [
+                "Insulation torn, gapped and patched with tape, with no canvas cloth finish.",
+                "Copper pipes unsupported over long runs and resting on other services.",
+              ],
+            },
+            {
+              title: "Ductwork, ventilation and air terminals",
+              points: [
+                "Flexible ducts crushed and kinked at the take-offs from the main ducts.",
+                "Flexible ducts sagging between hangers and joined with tape instead of clamps.",
+                "Inline exhaust fans hung on the flexible duct itself and connected with foil tape only.",
+                "Exhaust droppers lying loose on the ceiling board with no dropper boxes, and no non-return dampers on the exhaust terminals.",
+                "Fresh air ductwork inadequate or incomplete throughout.",
+                "Diffusers and grilles heavily soiled, with dust build-up and biological staining; kitchen diffusers grease-laden.",
+              ],
+            },
+            {
+              title: "Openings and louvres",
+              points: [
+                "Many unsealed slab and blockwork penetrations around ducts, drains, copper pipes and conduits, some with broken sleeves and spalled concrete.",
+                "External exhaust louvres soiled, blocked and weathered.",
+              ],
+            },
+          ],
+        },
+        {
+          heading: "Rectification plan and priorities",
+          paragraphs: ["The report sets out the works in this order."],
+          groups: [
+            {
+              title: "P1 – Immediate: within 7 days",
+              points: [
+                "Restore supply to the 4 roof units and investigate the distribution board fault.",
+                "Enclose and re-terminate every exposed connection, and renew the isolator flexible conduits.",
+                "Fit drip trays and safety drains to the ceiling-void water heaters.",
+              ],
+            },
+            {
+              title: "P2 – Urgent: within 4 weeks",
+              points: [
+                "Return the system to full operation: contactors and capacitors, the 2 replacement condensing units, new condensate drainage and the driver's room leak.",
+                "Replace the faulty thermostats and renew the control wiring; replace or repair the water heaters.",
+              ],
+            },
+            {
+              title: "P3 – Planned: within 8–12 weeks",
+              points: [
+                "Performance and hygiene: full FCU and condenser cleaning, ductwork and air terminal renewal and cleaning, refrigerant pipe insulation and finish.",
+                "New fresh air ductwork, louvre replacement, new diffusers for the ground-floor hall and sealing of penetrations.",
+              ],
+            },
+            {
+              title: "On completion",
+              points: [
+                "Full testing, air balancing and commissioning with documented results, then handover of the records.",
+              ],
+            },
+          ],
+        },
+        {
+          heading: "Our recommendations",
+          groups: [
+            {
+              title: "From the survey report",
+              points: [
+                "Deal with the P1 electrical and water-damage risks before any other work goes ahead.",
+                "Fix the upstream electrical fault first: 5 units cannot be assessed until they are energised, and their condition may change the scope of the works.",
+                "Clean the coils and correct the refrigerant charge before balancing. Balancing a system with fouled coils and the wrong charge does not give meaningful results.",
+                "Record before and after readings (running currents, supply and return air temperatures, refrigerant pressures) so the improvement can be shown.",
+                {
+                  text: "After the works, put the villa on a planned preventive maintenance contract with quarterly coil and filter attention and an annual full service. The report puts much of the condition found down to a long period without maintenance.",
+                  link: { label: "AC maintenance contracts", href: "/ac-amc-dubai" },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      photos: [
+        {
+          src: "/photos/projects/emirates-hills-survey/clamp-meter-0v-no-supply-roof-ac-isolator.webp",
+          alt: "Technician testing a roof AC isolator with a digital clamp meter that reads 0.00 V",
+          caption: "Meter reading 0.00 V at the isolator terminals: no incoming supply at the unit",
+          fit: "contain",
+          width: 429,
+          height: 572,
+        },
+        {
+          src: "/photos/projects/emirates-hills-survey/roof-ac-isolator-open-enclosure-emirates-hills.webp",
+          alt: "Open isolator enclosure on a villa roof wall with exposed terminals and flexible conduits below",
+          caption: "Isolator enclosure opened for testing: terminals accessible; enclosure not sealed or glanded",
+          width: 429,
+          height: 572,
+        },
+        {
+          src: "/photos/projects/emirates-hills-survey/condensing-unit-loose-control-wiring-emirates-hills.webp",
+          alt: "Outdoor condensing unit with its control panel removed and loose, untied control wiring",
+          caption: "Condensing unit control wiring loose and untied; several conductors unterminated",
+          width: 429,
+          height: 572,
+        },
+        {
+          src: "/photos/projects/emirates-hills-survey/thermostat-31c-room-not-reaching-setpoint.webp",
+          alt: "Wall thermostat display showing a room temperature of 31.0 °C",
+          caption: "Room thermostat showing 31.0 °C: the served area is not reaching setpoint",
+          fit: "contain",
+          width: 322,
+          height: 572,
+        },
+        {
+          src: "/photos/projects/emirates-hills-survey/crushed-flexible-duct-take-off-ceiling-void.webp",
+          alt: "Flexible duct crushed and kinked between an insulated supply duct and the slab in a ceiling void",
+          caption: "Flexible connection at the take-off from the insulated duct, crushed and kinked, restricting airflow",
+          width: 264,
+          height: 352,
+        },
+        {
+          src: "/photos/projects/emirates-hills-survey/inline-exhaust-fan-foil-tape-no-support.webp",
+          alt: "Inline exhaust fan in a ceiling void joined to flexible ducting with foil tape and no support",
+          caption: "Inline exhaust fan connected with foil tape only: no rigid collar, no anti-vibration mounting, no support",
+          width: 322,
+          height: 572,
+        },
+        {
+          src: "/photos/projects/emirates-hills-survey/ceiling-void-water-heater-no-drip-tray.webp",
+          alt: "Electric water heater in a ceiling void with flexible hoses and no drip tray underneath",
+          caption: "Ceiling-void water heater installed without a drip tray or safety drain, seated on the ceiling framing",
+          width: 429,
+          height: 572,
+        },
+        {
+          src: "/photos/projects/emirates-hills-survey/open-fcu-electrical-box-loose-conductors.webp",
+          alt: "Open fan coil unit electrical box with loose earth and control conductors hanging free",
+          caption: "FCU electrical box open, with unterminated earth and control conductors hanging free",
+          width: 322,
+          height: 572,
+        },
+        {
+          src: "/photos/projects/emirates-hills-survey/condensate-drain-taped-open-slab-penetration.webp",
+          alt: "uPVC condensate drain pipe with a taped joint running into an open hole in the concrete slab",
+          caption: "uPVC drain running into an open slab penetration, with the joint wrapped in tape",
+          width: 322,
+          height: 572,
+        },
+        {
+          src: "/photos/projects/emirates-hills-survey/soiled-supply-diffuser-biological-staining.webp",
+          alt: "Square ceiling supply diffuser with heavy dirt and dark staining on its face and blades",
+          caption: "Supply diffuser with heavy soiling and biological staining on the face and blades",
+          width: 429,
+          height: 572,
+        },
+      ],
+      cta: {
+        heading: "Villa AC not cooling or never maintained? Book an HVAC condition survey",
+        label: "Contact AGEC",
+        href: "/contact",
+        relatedNote: "Faults like these are what our AC repair service deals with; regular coil, filter and drain care is what an AC maintenance contract covers, and soiled ducts and diffusers are a job for AC duct cleaning.",
       },
     },
   },
