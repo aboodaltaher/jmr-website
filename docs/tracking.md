@@ -1,8 +1,10 @@
 # Lead tracking: events, parameters and where they fire
 
 GA4 property `G-H7HNVQGSYM`, Google Ads `AW-18332305339`. All events go through the single gtag.js
-instance: `src/components/RootDocument.tsx` (shared by both root layouts) queues `config` for both IDs in an inline snippet and `src/components/GoogleTag.tsx`
-loads gtag.js once, right after hydration (events fired earlier are queued, not lost). Everything also goes into the `dataLayer`, for GTM if it is ever enabled.
+instance: `src/components/RootDocument.tsx` (shared by both root layouts) queues the GA4 `config` in an inline snippet and `src/components/GoogleTag.tsx`
+loads gtag.js once, right after hydration (events fired earlier are queued, not lost).
+
+**Google Ads config is deferred (owner decision, Dec 2026).** `gtag('config', 'AW-…')` makes gtag.js fetch a second ~170 KB container, which pushed the home page over the 600 KB Lighthouse budget. It is now queued: on load when the URL has `gclid`/`gbraid`/`wbraid` (ad clicks are recorded on landing); otherwise on the first scroll, tap or key press (`GoogleTag.tsx`); and always before any conversion (`configureAds()` in `src/lib/gtag.ts`). Conversion tracking is unchanged; Google Ads remarketing misses only visitors who leave without any interaction. Everything also goes into the `dataLayer`, for GTM if it is ever enabled.
 No new third-party scripts. No personal data is sent to GA4. Google Ads receives hashed email/phone only if enhanced conversions is switched on (off by default, see below).
 
 Code: `src/lib/gtag.ts` (helpers) and `src/components/ConversionTracking.tsx` (click listener).
@@ -86,7 +88,7 @@ Code is in place behind `NEXT_PUBLIC_GADS_ENHANCED_CONVERSIONS=true`: before the
 ## Consent mode
 
 The site has no cookie banner and no Google consent mode. If one is added, call
-`gtag('consent','default', …)` in the inline snippet in `RootDocument.tsx` before the two `config` lines.
+`gtag('consent','default', …)` in the inline snippet in `RootDocument.tsx` before the `config` lines (and before `configureAds()` can run).
 
 ## Development logging
 

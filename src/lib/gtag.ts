@@ -1,7 +1,10 @@
 // Google Ads + GA4 (gtag.js) configuration and the lead-tracking helpers.
 // One gtag.js instance serves both IDs: the inline snippet in src/components/RootDocument.tsx
-// queues gtag('config') for GA4_ID and GA_ADS_ID, and src/components/GoogleTag.tsx loads
-// gtag.js once. Nothing here loads a second tag. See docs/tracking.md.
+// queues gtag('config') for GA4_ID, and src/components/GoogleTag.tsx loads gtag.js once.
+// The Google Ads config (which makes gtag.js fetch the separate ~170 KB Ads container) is
+// deferred: it runs on the visitor's first scroll/tap/key (GoogleTag.tsx), straight away when
+// the URL carries an ad click ID (inline snippet), and always before a conversion
+// (configureAds below). See docs/tracking.md.
 import { waPageFor } from "@/lib/contact";
 import { normaliseEmail, normalisePhone } from "@/lib/user-data";
 
@@ -45,12 +48,25 @@ declare global {
   interface Window {
     gtag?: GtagFn;
     dataLayer?: unknown[];
+    /** Set once gtag('config', GA_ADS_ID) has been queued (inline snippet or configureAds). */
+    __agecAdsConfigured?: boolean;
   }
 }
 
 /** Development-only console trace of every tracking call (never in production builds). */
 function debug(kind: string, name: string, params: Record<string, unknown> = {}): void {
   if (process.env.NODE_ENV !== "production") console.debug(`[tracking] ${kind}: ${name}`, params);
+}
+
+/**
+ * Queue gtag('config', GA_ADS_ID) once. Deferred to the first interaction to keep the Google Ads
+ * container off the initial page load; every conversion calls it first, so none is sent unconfigured.
+ */
+export function configureAds(): void {
+  if (typeof window === "undefined" || typeof window.gtag !== "function" || window.__agecAdsConfigured) return;
+  window.__agecAdsConfigured = true;
+  debug("ads config", GA_ADS_ID);
+  window.gtag("config", GA_ADS_ID);
 }
 
 /**
@@ -68,6 +84,7 @@ export function trackConversion(
     onSent?.();
     return;
   }
+  configureAds();
   const payload = { send_to: sendTo, transport_type: "beacon", ...params, ...(onSent ? { event_callback: onSent } : {}) };
   debug("ads conversion", sendTo, payload);
   window.gtag("event", "conversion", payload);
