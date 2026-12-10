@@ -28,14 +28,16 @@ export function RootDocument({
         <SiteSchema />
         {/* Google tag: gtag.js is loaded ONCE (with the GA4 ID) and both Google Ads (AW-) and GA4 (G-) are configured from it. This inline snippet
             runs immediately and only creates the queue and the config calls; the library itself is
-            loaded after hydration by <GoogleTag /> (see that file for why). */}
+            loaded after hydration by <GoogleTag /> (see that file for why). The Google Ads config is
+            queued here only when the URL carries an ad click ID, so the click is recorded on landing;
+            otherwise it waits for the first interaction (GoogleTag) or a conversion (configureAds). */}
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA4_ID}');
-gtag('config', '${GA_ADS_ID}');`,
+if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) { window.__agecAdsConfigured = true; gtag('config', '${GA_ADS_ID}'); }`,
           }}
         />
         <GoogleTag />
