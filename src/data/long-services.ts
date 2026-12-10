@@ -796,7 +796,7 @@ export const AIR_BALANCING: LongService = {
         {
           "h3": "4. Measure at FCUs, AHUs and FAHUs",
           "paragraphs": [
-            "Airflow at fan coil units, air handling units and fresh air handling units is measured and compared with the design duty, including the outdoor-air quantity on fresh-air units."
+            "Airflow at fan coil units, air handling units and fresh air handling units is measured and compared with the design duty, including the outdoor-air quantity on fresh-air units. For a real example, see our [restaurant airflow survey: rated vs measured CFM](/projects/hvac-airflow-survey-restaurant-dubai)."
           ]
         },
         {

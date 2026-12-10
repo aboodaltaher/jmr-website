@@ -68,8 +68,8 @@ export interface CaseStudyFacts {
   sections?: {
     heading: string;
     paragraphs?: string[];
-    /** A point is plain text, or text followed by one inline link (e.g. to a service page). */
-    groups?: { title: string; points: (string | { text: string; link: { label: string; href: string } })[] }[];
+    /** A point is plain text, or text followed by one inline link (e.g. to a service page) and optional text after it. */
+    groups?: { title: string; points: (string | { text: string; link: { label: string; href: string }; after?: string })[] }[];
     /** Optional table, e.g. unit-by-unit findings: column headings and rows of cells. */
     table?: { columns: string[]; rows: string[][] };
   }[];
@@ -1095,6 +1095,264 @@ const base: BaseProject[] = [
         label: "Contact AGEC",
         href: "/contact",
         relatedNote: "Faults like these are what our AC repair service deals with; regular coil, filter and drain care is what an AC maintenance contract covers, and soiled ducts and diffusers are a job for AC duct cleaning.",
+      },
+    },
+  },
+  {
+    slug: "hvac-airflow-survey-restaurant-dubai",
+    name: "Restaurant in Dubai",
+    h1: "HVAC Airflow & Condition Survey – Restaurant in Dubai",
+    category: "Commercial",
+    systemSummary: "HVAC airflow and condition survey: 130 TR SKM system, 14 compressors",
+    location: { emirate: "Dubai", label: "Dubai" },
+    draft: false,
+    updatedAt: "2026-12-10",
+    publishedAt: "2026-12-10",
+    metaTitle: "HVAC Airflow Survey, 130 TR Restaurant in Dubai | AGEC",
+    metaDescription:
+      "AGEC surveyed a 130 TR SKM system at a restaurant in Dubai: every unit below its rated airflow, the AHU at about 8% of rated and most coils ~60% damaged.",
+    projectType: "Commercial HVAC airflow and condition survey",
+    systemType: "SKM split units, AHU and FAHU",
+    relatedServices: [
+      SVC.tab,
+      SVC.vent,
+      { name: "AC duct cleaning", href: "/ac-duct-cleaning-dubai" },
+      SVC.amc,
+      { name: "AC repair in Dubai", href: "/ac-repair-dubai" },
+    ],
+    // Facts below come ONLY from AGEC's HVAC system report (inspection 22 October 2026, report 27 October 2026; owner,
+    // 10 Dec 2026). It records a survey, measurements and recommendations: NEVER state that AGEC carried out any repair,
+    // cleaning or balancing, and do not attribute the FAHU replacement to AGEC. PRIVACY: the location is "a restaurant
+    // in Dubai" only. Never name the restaurant (text, alt, captions, file names, metadata or schema), never add people's
+    // names or prices, and refer to the earlier installer only as "a previous contractor". Never publish the report PDF,
+    // its cover or text pages, or the Appendix B duct drawings (their title blocks carry the client name): the duct
+    // survey is described in words only. Photos were checked for signage, logos, menus and faces. The report's own
+    // "six of them are below 40%" is wrong against its table (7 of 8 are): do not use it. AC-1 and the AHU both read
+    // 1,186 CFM on site, as written in the report (owner confirming with the engineer, Dec 2026).
+    facts: {
+      clientType: "Commercial — restaurant",
+      systemType: "SKM: 7 split units, 1 air handling unit (MAH 0507 HR) and 1 FAHU condensing unit, 130 TR, 14 compressors",
+      intro: [
+        "On 22 October 2026 AGEC inspected the HVAC installation at a restaurant in Dubai: a 130 TR SKM system with 14 compressors, made up of 7 split units, an air handling unit (SKM MAH 0507 HR) and a FAHU condensing unit.",
+        "We measured the airflow at each unit and compared it with SKM's rated airflow. We also measured and recorded the supply duct routes and section sizes, as a baseline for the duct repair and balancing works.",
+        "This is a survey case study: it records what we measured and recommended, not a completed repair.",
+      ],
+      highlights: [
+        { value: "130 TR", label: "SKM system, 14 compressors" },
+        { value: "8%", label: "AHU airflow: 1,186 of 14,250 CFM" },
+        { value: "18–73%", label: "Of rated airflow across the 7 split units" },
+        { value: "~60%", label: "Condenser coil damage on most units" },
+      ],
+      challenge:
+        "Every unit measured delivered well below its SKM rated airflow: 18% to 73% on the 7 split units and about 8% on the air handler. 7 of the 8 units measured were below 40% of their rated airflow.",
+      sections: [
+        {
+          heading: "Equipment schedule",
+          paragraphs: ["Models and capacities as recorded on site and in the project equipment schedule. The FAHU condensing unit serves the air handler."],
+          table: {
+            columns: ["Ref", "Indoor unit", "Outdoor / SKM model", "TR", "Compressors"],
+            rows: [
+              ["AC-1", "CADX-100A", "AUMR-100Y", "8.0", "1"],
+              ["AC-2", "DCYP-21", "RXV-070-P", "5.5", "1"],
+              ["AC-3", "DCYP-21", "RXV-070-P", "5.5", "1"],
+              ["AC-4", "CADX-150AYRO", "AUMR-160Y", "12.0", "2"],
+              ["AC-5", "CADX-085AYRO", "AUMR-085Y", "7.0", "1"],
+              ["AC-6", "CADX-085AYRO", "AUMR-085Y", "7.0", "1"],
+              ["AC-7", "CADX-085AYRO", "AUMR-085Y", "7.0", "1"],
+              ["AHU", "MAH 0507 HR", "MAH 0507 HR", "42.0", "4"],
+              ["FAHU", "—", "AUMR-52036 AY", "36.0", "2"],
+              ["Total", "", "", "130.0", "14"],
+            ],
+          },
+        },
+        {
+          heading: "Rated vs measured airflow",
+          paragraphs: [
+            "Airflow measured at each unit on 22 October 2026, against SKM's rated airflow. Supplier CFM is SKM's nominal airflow from the manufacturer's catalogues. The AC-4 rating is for the CADX-150A paired with the AUMR-160 condensing unit (4,800 CFM).",
+          ],
+          table: {
+            columns: ["Ref", "Indoor model", "Supplier CFM", "Site CFM", "Shortfall CFM", "% of rated"],
+            rows: [
+              ["AC-1", "CADX-100A", "3,000", "1,186", "1,814", "39.5%"],
+              ["AC-2", "DCYP-21", "2,100", "794", "1,306", "37.8%"],
+              ["AC-3", "DCYP-21", "2,100", "385", "1,715", "18.3%"],
+              ["AC-4", "CADX-150A", "4,800", "3,500", "1,300", "72.9%"],
+              ["AC-5", "CADX-085A", "2,800", "935", "1,865", "33.4%"],
+              ["AC-6", "CADX-085A", "2,800", "810", "1,990", "28.9%"],
+              ["AC-7", "CADX-085A", "2,800", "820", "1,980", "29.3%"],
+              ["AHU", "MAH 0507 HR", "14,250", "1,186", "13,064", "8.3%"],
+            ],
+          },
+        },
+        {
+          heading: "What we found",
+          groups: [
+            {
+              title: "Outdoor side",
+              points: [
+                "Condenser coils on most units about 60% damaged, up to 70% on some: crushed and flattened fins plus dust and scale.",
+                "Insulation on the roof copper pipework damaged, missing or patched with tape, leaving bare, corroded copper in full sun.",
+                "Control wiring damaged and unsupported.",
+                "Roof ductwork with open, leaking flange joints and cracked, peeling insulation coating.",
+                "All units need proper servicing, including chemical cleaning.",
+              ],
+            },
+            {
+              title: "Air side",
+              points: [
+                "About 70% of the AHU and MAU filters damaged and due for replacement.",
+                "Dust and dark deposits lining the diffuser slots; all grilles and all ducts need cleaning.",
+                "Duct leaks at joints, collars and open duct ends, with failed tape and sealant.",
+                "Flexible ducts torn, crushed, kinked or poorly supported; all need repair.",
+              ],
+            },
+            {
+              title: "Duct routes recorded",
+              points: [
+                "Supply duct routes and section sizes for AC-1, AC-5, AC-6 and AC-7, the FAHU fresh-air and exhaust trunks, and the twin runs from the air handler.",
+                "Each trunk steps down along its run, for example AC-6: 750×350 → 650×350 → 550×350 → 300×300 mm.",
+                "The record is the measured baseline for the duct repair, sealing and balancing works.",
+              ],
+            },
+            {
+              title: "FAHU",
+              points: ["The FAHU is being replaced with a 25 TR packaged unit; the ducting needs modifying to suit."],
+            },
+          ],
+        },
+        {
+          heading: "The AHU was converted to recirculation",
+          paragraphs: [
+            "The MAH 0507 HR was designed as a heat-recovery fresh-air unit. A previous contractor removed the fresh-air connection and tied it into the return, so the unit now recirculates room air.",
+          ],
+          table: {
+            columns: ["SKM design selection", "Figure"],
+            rows: [
+              ["Airflow", "14,250 CFM"],
+              ["Cooling capacity", "624.7 MBh (about 183 kW)"],
+              ["Outdoor air (design)", "46.0 °C DB, 31.8% RH"],
+              ["Supply air off coil (design)", "19.6 °C DB, 16.2 °C WB"],
+              ["Supply fan / exhaust fan", "15 kW / 11 kW"],
+            ],
+          },
+          groups: [
+            {
+              title: "What the conversion means",
+              points: [
+                "Ventilation: the restaurant no longer receives mechanical outdoor air through this unit, so the space is not ventilated as the original design intended.",
+                "Heat recovery: with no fresh-air stream, the heat wheel and exhaust side no longer do their design job.",
+                "Coil conditions: with return air at about 24 °C on the coil instead of 31.6 °C pre-cooled fresh air, the site supply temperature is expected to be below the 19.6 °C design value.",
+                "Airflow: the measured 1,186 CFM is about 8% of the 14,250 CFM rating, the largest single airflow shortfall in the installation.",
+              ],
+            },
+          ],
+        },
+        {
+          heading: "Our recommendations",
+          groups: [
+            {
+              title: "From the survey report",
+              points: [
+                "Replace all damaged AHU and MAU filters.",
+                {
+                  text: "Repair the duct leaks, repair or replace the flexible ducts, and",
+                  link: { label: "clean all ducts and grilles", href: "/ac-duct-cleaning-dubai" },
+                  after: ".",
+                },
+                "Seal all roof duct flange joints and repair the roof duct insulation and its weatherproof coating or cladding.",
+                {
+                  text: "Chemically clean the condenser coils, replace the damaged roof pipe insulation with UV-resistant insulation and cladding, repair and support the control wiring, and",
+                  link: { label: "service all units", href: "/ac-amc-dubai" },
+                  after: ".",
+                },
+                "Reinstate the fresh-air intake connection on the MAH 0507 HR, to restore outdoor air and heat recovery to the restaurant.",
+                {
+                  text: "After the works are complete,",
+                  link: { label: "test and balance all units", href: SVC.tab.href },
+                  after: " and record the airflows against SKM's rated CFM.",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      photos: [
+        {
+          src: "/photos/projects/restaurant-airflow-survey/linear-slot-diffuser-heavy-dust.webp",
+          alt: "Linear slot diffuser in a restaurant ceiling with heavy dust and debris packed inside the slots",
+          caption: "Linear slot diffuser: heavy dust and debris packed inside the slots",
+          width: 1050,
+          height: 1400,
+        },
+        {
+          src: "/photos/projects/restaurant-airflow-survey/flexible-duct-joint-foil-tape-lifting.webp",
+          alt: "Flexible duct joined to a rectangular duct collar with foil tape lifting away from the joint",
+          caption: "Flexible-to-duct joint: foil tape lifting, leakage at the collar",
+          width: 1050,
+          height: 1400,
+        },
+        {
+          src: "/photos/projects/restaurant-airflow-survey/plenum-joint-tape-torn-open-gap.webp",
+          alt: "Air conditioning unit plenum joint with the tape torn away, insulation exposed and an open gap",
+          caption: "Unit/plenum joint: tape torn away, insulation exposed, open gap",
+          width: 1400,
+          height: 1050,
+        },
+        {
+          src: "/photos/projects/restaurant-airflow-survey/flexible-duct-jacket-torn-insulation-exposed.webp",
+          alt: "Flexible duct in a ceiling void with its foil jacket torn open and the insulation wool hanging out",
+          caption: "Flexible duct jacket torn open, insulation wool exposed",
+          width: 1050,
+          height: 1400,
+        },
+        {
+          src: "/photos/projects/restaurant-airflow-survey/condenser-coil-flattened-fins-dust.webp",
+          alt: "Rooftop SKM condensing unit with condenser coil fins flattened over large areas and dust build-up",
+          caption: "Condenser coil: fins flattened over large areas, dust build-up",
+          width: 1400,
+          height: 632,
+        },
+        {
+          src: "/photos/projects/restaurant-airflow-survey/condenser-coil-fins-crushed-close-up.webp",
+          alt: "Close-up of a condenser coil with the fins crushed flat over much of the face",
+          caption: "Close-up: fins crushed flat over much of the face",
+          width: 1400,
+          height: 630,
+        },
+        {
+          src: "/photos/projects/restaurant-airflow-survey/roof-copper-pipe-bare-corroded-insulation-missing.webp",
+          alt: "Bare, corroded copper refrigerant lines on a roof with the insulation missing and the suction line taped",
+          caption: "Bare, corroded copper lines with insulation missing; suction line patched with tape",
+          width: 1400,
+          height: 632,
+        },
+        {
+          src: "/photos/projects/restaurant-airflow-survey/suction-line-insulation-torn-service-valves.webp",
+          alt: "Condensing unit connections with torn, taped suction line insulation and bare copper at the service valves",
+          caption: "Unit connections: suction line insulation torn and taped, bare copper at the service valves and filter drier, cables unsupported on the roof",
+          width: 1400,
+          height: 631,
+        },
+        {
+          src: "/photos/projects/restaurant-airflow-survey/roof-duct-flange-joint-open-gap.webp",
+          alt: "Rooftop supply duct flange joint with the seam open, a visible gap and failed sealant",
+          caption: "Roof duct flange joint: seam open with a visible gap, sealant failed",
+          width: 1400,
+          height: 630,
+        },
+        {
+          src: "/photos/projects/restaurant-airflow-survey/roof-duct-coating-peeled-insulation-exposed.webp",
+          alt: "Top of an insulated roof duct with the protective coating peeled off in patches",
+          caption: "Duct top: coating peeled off in patches, insulation exposed to sun",
+          width: 1400,
+          height: 630,
+        },
+      ],
+      cta: {
+        heading: "Restaurant AC weak or struggling at peak? Book an airflow survey",
+        label: "Contact AGEC",
+        href: "/contact",
+        relatedNote: "Airflow shortfalls like these are what testing and balancing (TAB) measures and corrects; the fresh-air side is covered by our ventilation service, and dirty ducts and diffusers by AC duct cleaning.",
       },
     },
   },
