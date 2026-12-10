@@ -197,6 +197,7 @@ export default async function ProjectCaseStudy({
                         <Link href={pt.link.href} className="font-semibold text-primary hover:underline">
                           {pt.link.label}
                         </Link>
+                        {pt.after}
                       </span>
                     )}
                   </li>
