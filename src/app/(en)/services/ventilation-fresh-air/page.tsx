@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
 import { IaqSection } from "@/components/IaqSection";
+import { FahuMaintenanceSection } from "@/components/FahuMaintenanceSection";
 import { JobPhoto } from "@/components/JobPhoto";
 
 export const metadata = buildMetadata({
@@ -24,7 +25,12 @@ export const metadata = buildMetadata({
 export default function VentilationFreshAir() {
   return (
     <ServiceDetailLayout
-      extraSection={<IaqSection />}
+      extraSection={
+        <>
+          <FahuMaintenanceSection />
+          <IaqSection />
+        </>
+      }
       slug="services/ventilation-fresh-air"
       title="Fresh Air Ventilation & CO₂ Testing"
       h1="Ventilation in Dubai: Fresh Air, FAHU and Indoor Air Quality Testing"
