@@ -22,8 +22,7 @@ const ROUTE = "/ac-duct-cleaning-dubai";
 
 export const metadata = buildMetadata({
   title: `AC Duct Cleaning Dubai | AED ${prices.ductCleaning[0].from} per Machine | AGEC`,
-  description:
-    "AC duct cleaning in Dubai: grilles, ducts, coils, blower and drain cleaned and disinfected, with a written report of what we found. Request a quote.",
+  description: `AC duct cleaning in Dubai: AED ${prices.ductCleaning[0].from} per machine, excl. VAT. Grilles, ducts, coils, blower and drain cleaned and disinfected, with a written report.`,
   path: ROUTE,
   languages: {
     "en-AE": `${SITE_URL}${ROUTE}`,
@@ -208,6 +207,11 @@ export default function AcDuctCleaningPage() {
             <p className="mt-6 max-w-xl text-lg text-white/70">
               AC duct cleaning in Dubai means full duct, coil and drain cleaning with disinfection,
               and a written report of what we cleaned and found. For villas, apartments and offices across the UAE.
+              The{" "}
+              <Link href="#prices" className="font-semibold text-primary hover:underline">
+                AC duct cleaning price in Dubai
+              </Link>{" "}
+              is {formatPrice(prices.ductCleaning[0])}, excl. VAT.
             </p>
             {isPublished("ducting") && (
               <p className="mt-4 max-w-xl text-sm text-white/70">
@@ -567,8 +571,27 @@ export default function AcDuctCleaningPage() {
         <section id="prices" className="bg-bg-soft py-16 md:py-20">
           <div className="mx-auto max-w-4xl px-6">
             <p className={eyebrow}>Pricing</p>
-            <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Duct cleaning price</h2>
+            <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">AC duct cleaning price in Dubai</h2>
             <PriceTable rows={prices.ductCleaning} caption="AC duct cleaning price" />
+            <h3 className="mt-8 font-heading text-xl font-bold">What the price includes</h3>
+            <p className="mt-3 text-text-muted">
+              The full duct clean described above, per machine: area protection, supply and return grilles
+              dismantled and deep cleaned, ducts cleaned and disinfected, coils, fan motor and blower deep cleaned,
+              drain tray and pipe flushed, the cavity cleaned, a disinfection treatment and the written completion
+              report.
+            </p>
+            <p className="mt-4 text-text-muted">
+              A duct clean takes about 1 hour per machine. The total is confirmed in a written quote based on the
+              number of machines, with VAT on a separate line. Want the units serviced on a schedule as well? See{" "}
+              <Link href="/ac-maintenance-dubai" className="font-semibold text-primary hover:underline">
+                AC maintenance in Dubai
+              </Link>{" "}
+              or an{" "}
+              <Link href="/ac-amc-dubai" className="font-semibold text-primary hover:underline">
+                AC annual maintenance contract
+              </Link>
+              .
+            </p>
           </div>
         </section>
       )}

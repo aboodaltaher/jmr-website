@@ -29,7 +29,7 @@ If your thermostat still works but is a basic dial or an old digital unit, upgra
 - **Eco modes and learning** — trim energy use automatically.
 - **Full app control** — adjust your AC from anywhere.
 
-Over a long UAE cooling season, that typically cuts cooling energy meaningfully. [See our smart thermostat installation service](/smart-thermostat-installation-dubai) for Google Nest and ecobee.
+Over a long UAE cooling season, that typically cuts cooling energy meaningfully. See our [AC thermostat replacement in Dubai](/smart-thermostat-installation-dubai#thermostat-replacement) service for Google Nest and ecobee.
 
 ## Before you buy: check compatibility
 

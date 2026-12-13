@@ -114,7 +114,7 @@ export default function Page() {
           ),
         },
         {
-          h2: "VRF AMC options",
+          h2: "VRF maintenance contract in Dubai (AMC)",
           node: (
             <section id="vrf-amc-price" className="scroll-mt-24 pb-14 md:pb-16">
               <div className="mx-auto max-w-4xl px-6">

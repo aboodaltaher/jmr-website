@@ -50,7 +50,7 @@ const CANONICAL = "/smart-thermostat-installation-dubai";
 export const metadata = buildMetadata({
   title: "Smart Thermostat Installation Dubai – Nest & ecobee | AGEC",
   description:
-    "Google Nest and ecobee smart thermostat installation in Dubai and the UAE. Free compatibility check and C-wire installation by an engineer-led team.",
+    "Google Nest and ecobee smart thermostat installation and AC thermostat replacement in Dubai. Free compatibility check and C-wire installation.",
   path: CANONICAL,
 });
 
@@ -262,6 +262,7 @@ const faqs: { q: string; a: string }[] = [
   { q: "What if my AC isn't compatible or runs on 220V?", a: "No problem — even if your system doesn't use standard 24V control, including 220V/240V split and inverter units, we have a solution. Our engineers fit a safe interface module that lets your Google Nest or ecobee control the AC without modifying or damaging the machine, and without depending on or cutting into its internal PCB control board. Your unit keeps working exactly as the manufacturer designed it, with smart control simply added on top." },
   { q: "Can you install a C-wire if my system doesn't have one?", a: "Yes — C-wire (common wire) installation is one of our core services. If your thermostat needs continuous power, our trained technicians run a proper C-wire or fit a compatible power extender kit safely and cleanly." },
   { q: "How much does smart thermostat installation cost in Dubai?", a: "Standard installation is quoted upfront after your free compatibility check. Final cost depends on your HVAC type, whether a C-wire or wiring modification is needed, and the number of zones. You always receive a transparent, no-obligation quote before any work begins." },
+  { q: "Can you replace my old AC thermostat in Dubai?", a: `Yes. We replace it with a Google Nest or ecobee smart thermostat after a free compatibility check: Google Nest supplied and installed from AED ${PRICE_NEST_SUPPLY_INSTALL}, ecobee from AED ${PRICE_ECOBEE_SUPPLY_INSTALL}, or AED ${PRICE_INSTALLATION} to install a thermostat you already own. A drop-air adaptor (AED ${PRICE_DROP_AIR_ADAPTOR}) is added only where your system, e.g. VRF/VRV, needs one. All prices excl. VAT.` },
   { q: "Can a smart thermostat really save electricity in the UAE?", a: "Yes. Scheduling, geofencing, AI learning and eco modes all cut wasted cooling — ecobee reports up to ~26% annual HVAC savings with its eco+ features. Actual savings depend on your home, usage and settings, but the potential is significant given the UAE's long, hot cooling season and DEWA tariffs." },
   { q: "Which is better — Google Nest or ecobee?", a: "Both are excellent. Nest offers AI auto-scheduling and a premium minimalist design; ecobee Premium adds built-in Alexa, a room sensor and air-quality monitoring. We recommend the best fit after reviewing your home and HVAC setup." },
   { q: "Do you offer same-day installation in Dubai?", a: "In most cases, yes. For standard, compatible systems within Dubai we offer same-day or next-day installation. Message us on WhatsApp for current availability." },
@@ -384,6 +385,7 @@ export default async function SmartThermostatPage() {
               thermostats across Dubai and the UAE. Cut your DEWA cooling bill, control your AC
               from your phone, and let our engineer-led team handle everything — including
               C-wire installation and a <strong className="text-white">free compatibility check</strong>.
+              Replacing an old AC thermostat? We fit and set up the smart replacement.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/quote" className="rounded-md bg-primary px-7 py-4 font-semibold text-white hover:bg-primary-dark transition-colors">
@@ -543,7 +545,7 @@ export default async function SmartThermostatPage() {
       <section id="google-nest" className="scroll-mt-24 bg-bg-soft py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-6">
           <p className={eyebrow}>Brand guide</p>
-          <h2 className="mt-3 font-heading text-3xl font-bold md:text-5xl">Google Nest installation in Dubai</h2>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-5xl">Google Nest thermostat installation in Dubai</h2>
           <div className="mt-8 grid items-start gap-8 sm:grid-cols-2">
             <div className="mx-auto w-full max-w-[280px]">
               <Image
@@ -688,6 +690,33 @@ export default async function SmartThermostatPage() {
               Get My Fixed Quote
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* AC THERMOSTAT REPLACEMENT */}
+      <section id="thermostat-replacement" className="scroll-mt-24 bg-bg-soft py-16 md:py-20">
+        <div className="mx-auto max-w-3xl px-6">
+          <p className={eyebrow}>Replacement</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">AC thermostat replacement in Dubai</h2>
+          <p className="mt-5 text-lg leading-relaxed text-text-muted">
+            If your AC thermostat is failing, or you simply want control from your phone, we replace it with a
+            Google Nest or ecobee smart thermostat. We start with a free compatibility check of your wiring and
+            control system, add a C-wire where the thermostat needs one, then fit, test and set up the new
+            thermostat and its app. The prices are in the table above: from AED {PRICE_NEST_SUPPLY_INSTALL} for
+            Google Nest supplied and installed, from AED {PRICE_ECOBEE_SUPPLY_INSTALL} for ecobee, or AED{" "}
+            {PRICE_INSTALLATION} to install one you already own, all excl. VAT.
+          </p>
+          <p className="mt-4 text-text-muted">
+            Not sure it needs replacing yet? Read{" "}
+            <Link href="/blog/when-to-replace-ac-thermostat-dubai" className="font-semibold text-primary hover:underline">
+              when to replace your AC thermostat
+            </Link>
+            . Booking an{" "}
+            <Link href="/ac-maintenance-dubai" className="font-semibold text-primary hover:underline">
+              AC service in Dubai
+            </Link>{" "}
+            at the same time? We can fit the thermostat during the visit.
+          </p>
         </div>
       </section>
 
