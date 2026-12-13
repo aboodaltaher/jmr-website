@@ -624,3 +624,12 @@ The Arabic opening paragraphs were not changed.
   - A: «{300} درهم لكل جهاز. يشمل السعر حماية المكان، وفك فتحات التغذية والراجع وتنظيفها، وتنظيف المجاري وتعقيمها، وتنظيف الملفات والمروحة، وغسل صينية التصريف وأنبوبها، وتقرير الإنجاز المكتوب. يُؤكَّد الإجمالي في عرض سعر مكتوب بحسب عدد الأجهزة. جميع الأسعار لا تشمل ضريبة القيمة المضافة 5%.»
     English: "AED 300 per machine. The price covers area protection, supply and return grilles dismantled and cleaned, ducts cleaned and disinfected, coils and blower cleaned, drain tray and pipe flushed, and the written completion report. The total is confirmed in a written quote by number of machines. All prices exclude 5% VAT."
     Note: this is the first price shown on the Arabic duct-cleaning page (same AED 300 per machine as the English page).
+
+## FAHU maintenance section (`seo/fahu-maintenance`, 13 Dec 2026)
+
+**Status: PENDING REVIEW.** New section on `/ar/services/ventilation-fresh-air` (`src/components/FahuMaintenanceSection.tsx`). The facts come only from the commercial AMC maintenance table on `/ar/ac-amc-dubai` (AHU/FAHU row: monthly; filters, belts, bearings, coils, dampers, drain). The terms reuse that page's wording.
+
+- H2: «صيانة وحدات الهواء الطازج (FAHU) في دبي» — English: "FAHU maintenance in Dubai"
+- «صيانة وحدات الهواء الطازج (FAHU) جزء من **عقد الصيانة للمباني والمنشآت التجارية**: تحصل الوحدات على زيارة صيانة وقائية مخطّطة شهرياً، تشمل كل زيارة:» (link → `/ar/ac-amc-dubai#commercial-amc`)
+  English: "FAHU maintenance is part of our commercial building AMC: fresh air handling units get a monthly planned preventive maintenance visit. Each visit covers:"
+- List: «الفلاتر» / «السيور» / «المحامل» / «الملفات» / «الدامبرات» / «التصريف» — English: Filters / Belts / Bearings / Coils / Dampers / Drain
