@@ -5,6 +5,8 @@ import { BreadcrumbBand } from "@/components/Breadcrumbs";
 import Image from "next/image";
 import { Phone, MessageCircle, Check, Wind, AlertCircle } from "lucide-react";
 import { PHONE, PHONE_DISPLAY, whatsappUrl } from "@/lib/contact";
+import { prices } from "@/data/prices";
+import { AR_PRICES_VAT_NOTE } from "@/data/prices-ar";
 
 const SITE_URL = "https://agec.ae";
 const ROUTE = "/ar/ac-duct-cleaning-dubai";
@@ -63,6 +65,10 @@ const faqs: { q: string; a: string }[] = [
   {
     q: "هل يختلف تنظيف المجاري عن صيانة المكيف؟",
     a: "نعم. الصيانة تُبقي الوحدة تعمل — الفلاتر والغاز والفحوصات الكهربائية. أما تنظيف المجاري فيستهدف مسار الهواء نفسه: الشبكات والمجاري والمبادلات والمروحة والتصريف، حيث يتراكم الغبار والعفن والروائح.",
+  },
+  {
+    q: "كم سعر تنظيف مجاري المكيف في دبي؟",
+    a: `${prices.ductCleaning[0].from} درهم لكل جهاز. يشمل السعر حماية المكان، وفك فتحات التغذية والراجع وتنظيفها، وتنظيف المجاري وتعقيمها، وتنظيف الملفات والمروحة، وغسل صينية التصريف وأنبوبها، وتقرير الإنجاز المكتوب. يُؤكَّد الإجمالي في عرض سعر مكتوب بحسب عدد الأجهزة. ${AR_PRICES_VAT_NOTE}`,
   },
   {
     q: "ماذا يتضمن التقرير؟",

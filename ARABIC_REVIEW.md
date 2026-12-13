@@ -606,3 +606,21 @@ The Arabic opening paragraphs were not changed.
   English: "Hi {name}, thank you for choosing AGEC today. If you're happy with the work, would you leave us a short Google review? It takes about a minute: {link} Thank you, {technician}, AGEC"
 - Reminder: «مرحباً {اسم العميل}، تذكير بسيط: إذا كان لديك دقيقة، يسعدنا تقييمك لعملنا على Google: {الرابط} شكراً لك، فريق AGEC»
   English: "Hi {name}, a quick reminder: if you have a minute, we'd appreciate your review of our work on Google: {link} Thank you, AGEC"
+
+## Near-page-1 FAQs (`seo/near-page-1`, 13 Dec 2026)
+
+**Status: PENDING REVIEW.** Three new FAQ entries (visible on the page and in the FAQPage schema). Every price comes from the data files (`src/data/prices.ts`, `src/lib/pricing.ts`); facts are the same as the English pages.
+
+- **`src/app/(ar)/ar/ac-amc-dubai/page.tsx`** (`/ar/ac-amc-dubai`)
+  - Q: «ماذا يشمل عقد صيانة المباني في دبي؟» — English: "What does a building AMC in Dubai cover?"
+  - A: «كامل منظومة التكييف والتهوية في المبنى تحت عقد واحد: وحدات السبليت والمخفي (دكت)، وVRF/VRV، والتشيلرات، ووحدات مناولة الهواء (AHU) ووحدات الهواء الطازج (FAHU)، ووحدات ملف المروحة (FCU)، والتهوية. تتبع زيارات الصيانة الوقائية المخطّطة نوع المعدّة، مثلاً كل 3 أشهر لوحدات السبليت والمخفي DX، وشهرياً لوحدات AHU وFAHU، وشهرياً مع صيانة كبرى سنوية للتشيلرات. وتُعالَج الأعطال وفق مستويات الاستجابة (SLA): الطارئ خلال 4 ساعات، والعاجل في نفس اليوم، والاعتيادي خلال 48 ساعة، وتستلمون تقرير خدمة مع صور بعد كل زيارة.»
+    English: "All the HVAC plant in the building under one contract: split and ducted units, VRF/VRV, chillers, AHUs and FAHUs, FCUs and ventilation. Planned preventive maintenance visits follow the plant type, for example quarterly for split and ducted DX units, monthly for AHUs and FAHUs, and monthly plus an annual major service for chillers. Breakdowns follow the SLA tiers (emergency within 4 hours, urgent the same day, routine within 48 hours), and you receive a service report with photos after every visit."
+- **`src/app/(ar)/ar/smart-thermostat-installation-dubai/page.tsx`** (`/ar/smart-thermostat-installation-dubai`)
+  - Q: «هل يمكنكم استبدال ثرموستات المكيّف القديم في دبي؟» — English: "Can you replace my old AC thermostat in Dubai?"
+  - A: «نعم. نبدأ بفحص توافق مجاني، ونمدّ سلك C عند الحاجة، ثم نركّب الثرموستات الذكي الجديد ونختبره ونضبط التطبيق. Google Nest مع التوريد والتركيب من {1,150} درهم، وecobee من {1,020} درهم، والتركيب فقط {300} درهم، ومحوّل Drop-air {750} درهم فقط حيثما يلزم. جميع الأسعار لا تشمل ضريبة القيمة المضافة 5%.»
+    English: "Yes. We start with a free compatibility check, run a C-wire where needed, then fit, test and set up the new smart thermostat and its app. Google Nest supplied and installed from AED 1,150, ecobee from AED 1,020, installation only AED 300, and the Drop-air adaptor AED 750 only where needed. All prices exclude 5% VAT."
+- **`src/app/(ar)/ar/ac-duct-cleaning-dubai/page.tsx`** (`/ar/ac-duct-cleaning-dubai`)
+  - Q: «كم سعر تنظيف مجاري المكيف في دبي؟» — English: "How much is AC duct cleaning in Dubai?"
+  - A: «{300} درهم لكل جهاز. يشمل السعر حماية المكان، وفك فتحات التغذية والراجع وتنظيفها، وتنظيف المجاري وتعقيمها، وتنظيف الملفات والمروحة، وغسل صينية التصريف وأنبوبها، وتقرير الإنجاز المكتوب. يُؤكَّد الإجمالي في عرض سعر مكتوب بحسب عدد الأجهزة. جميع الأسعار لا تشمل ضريبة القيمة المضافة 5%.»
+    English: "AED 300 per machine. The price covers area protection, supply and return grilles dismantled and cleaned, ducts cleaned and disinfected, coils and blower cleaned, drain tray and pipe flushed, and the written completion report. The total is confirmed in a written quote by number of machines. All prices exclude 5% VAT."
+    Note: this is the first price shown on the Arabic duct-cleaning page (same AED 300 per machine as the English page).

@@ -21,7 +21,7 @@ const ROUTE = "/ac-amc-dubai";
 export const metadata = buildMetadata({
   title: `AC AMC Dubai | Annual Contracts from AED ${prices.amcPlans[0].from}/Unit | AGEC`,
   description:
-    "AC AMC in Dubai: annual maintenance contracts for villas, apartments and buildings — scheduled visits, service reports with photos and priority repairs.",
+    "AC AMC in Dubai for villas, apartments and commercial buildings: scheduled visits, planned plant maintenance, photo reports and priority repairs.",
   path: ROUTE,
   languages: {
     "en-AE": `${SITE_URL}${ROUTE}`,
@@ -107,6 +107,10 @@ const faqs: { q: string; a: string }[] = [
   {
     q: "Can you cover a whole building or multiple units under one contract?",
     a: "Yes. For offices, retail, hotels and managed estates we put all your HVAC plant — split and ducted units, VRF/VRV, chillers, AHUs, FCUs and ventilation — under one maintenance contract, with a response SLA and documented reports for the facilities team.",
+  },
+  {
+    q: "What does a building AMC in Dubai cover?",
+    a: "All the HVAC plant in the building under one contract: split and ducted units, VRF/VRV, chillers, AHUs and FAHUs, FCUs and ventilation. Planned preventive maintenance visits follow the plant type, for example quarterly for split and ducted DX units, monthly for AHUs and FAHUs, and monthly plus an annual major service for chillers. Breakdowns follow the SLA tiers (emergency within 4 hours, urgent the same day, routine within 48 hours), and you receive a service report with photos after every visit.",
   },
   {
     q: "How is commercial AMC priced?",
@@ -350,7 +354,7 @@ export default function AcAmcPage() {
         <div className="mx-auto max-w-4xl px-6">
           <p className={eyebrow}>For buildings &amp; facilities</p>
           <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">
-            Commercial &amp; Building AMC (HVAC Maintenance)
+            Commercial building AMC in Dubai
           </h2>
           <p className="mt-6 text-lg text-text-muted">
             The same contract scales from a villa to a whole building. For

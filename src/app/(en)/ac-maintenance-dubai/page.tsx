@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 
 import { PriceTable } from "@/components/PriceTable";
-import { prices, maintenanceRows, ONE_OFF_SUMMARY, GAS_RANGE, orJoin, visibleRows, offersFor } from "@/data/prices";
+import { prices, maintenanceRows, ONE_OFF_SUMMARY, GAS_RANGE, orJoin, visibleRows, offersFor, VRF_AMC_LINE } from "@/data/prices";
 import { PHONE, PHONE_DISPLAY } from "@/lib/company";
 import { whatsappUrl } from "@/lib/contact";
 const WA = whatsappUrl("/ac-maintenance-dubai");
@@ -221,7 +221,7 @@ export default async function AcMaintenancePage() {
             {/* PRICES — first screen on mobile; rows appear only once their price is confirmed in src/data/prices.ts */}
             {visibleRows(prices.maintenance).length > 0 && (
               <div id="prices" className="order-3 mt-5 max-w-xl rounded-xl bg-white p-4 text-text md:order-5 md:mt-6">
-                <h2 className="font-heading text-lg font-bold">Prices</h2>
+                <h2 className="font-heading text-lg font-bold">AC maintenance prices in Dubai</h2>
                 <div className="[&>div]:mt-3">
                   <PriceTable rows={prices.maintenance} caption="AC maintenance prices" />
                 </div>
@@ -310,6 +310,17 @@ export default async function AcMaintenancePage() {
             inspected, cooling performance tested, and a service report handed over. We recommend servicing every 3–4
             months, or at minimum before and during the summer peak. A one-off service is {ONE_OFF_SUMMARY}, excl.
             VAT.
+          </p>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-text-muted">
+            VRF and VRV systems are maintained per indoor unit ({VRF_AMC_LINE}); see{" "}
+            <Link href="/vrf-maintenance-dubai" className="font-semibold text-primary hover:underline">
+              VRF maintenance in Dubai
+            </Link>
+            . Looking after a whole building? A{" "}
+            <Link href="/ac-amc-dubai#commercial-amc" className="font-semibold text-primary hover:underline">
+              commercial building AMC
+            </Link>{" "}
+            puts every unit on one planned maintenance schedule.
           </p>
           <h3 id="maintenance-vs-amc" className="mt-10 font-heading text-2xl font-bold">Maintenance vs AMC</h3>
           <div className="mt-5 grid gap-6 md:grid-cols-2">

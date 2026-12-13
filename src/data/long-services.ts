@@ -465,14 +465,14 @@ export const KITCHEN_EXHAUST: LongService = {
 export const VRF_MAINTENANCE: LongService = {
   "key": "vrf-maintenance",
   "path": "/vrf-maintenance-dubai",
-  "metaTitle": "VRF Maintenance Dubai | VRV Service, AMC, 24/7 | AGEC",
-  "metaDescription": "VRF maintenance in Dubai: preventive service, error-code diagnostics, AMC and 24/7 breakdown support for Daikin, Trane, O General, Midea and LG systems.",
-  "h1": "VRF Maintenance in Dubai: Service, AMC and 24/7 Breakdown Support",
+  "metaTitle": "VRF & VRV Maintenance Dubai | Service & AMC, 24/7 | AGEC",
+  "metaDescription": "VRF & VRV maintenance in Dubai: preventive service, error-code diagnostics, AMC and 24/7 breakdown support for Daikin, Trane, O General, Midea and LG.",
+  "h1": "VRF & VRV Maintenance in Dubai: Service, AMC and 24/7 Breakdown Support",
   "kicker": "VRF Maintenance · Service · AMC",
   "serviceType": "VRF and VRV system maintenance",
   "ctaService": "VRF maintenance",
   "intro": [
-    "VRF maintenance is for systems that are already installed: preventive servicing, maintenance contracts (AMC), fault diagnosis and repair. A VRF (or VRV) system cools many zones from one refrigerant circuit. That makes it efficient and flexible, but it also means one neglected outdoor unit, one blocked drain or one communication fault can take a whole floor out of comfort. Planned maintenance is how you find those problems before the summer does.",
+    "VRF and VRV maintenance in Dubai is for systems that are already installed: preventive servicing, maintenance contracts (AMC), fault diagnosis and repair. A VRF (or VRV) system cools many zones from one refrigerant circuit. That makes it efficient and flexible, but it also means one neglected outdoor unit, one blocked drain or one communication fault can take a whole floor out of comfort. Planned maintenance is how you find those problems before the summer does.",
     "AGEC Technical Services provides VRF maintenance in Dubai as an engineer-led HVAC contractor. We maintain VRF/VRV systems of all types for commercial and residential buildings in Dubai, Sharjah, Ajman, Abu Dhabi, Umm Al Quwain, Ras Al Khaimah and Fujairah, including Daikin VRV, Trane, O General, Midea and LG Multi V. This page covers maintenance, contracts and breakdown support. Planning a new system? See our [VRF system installation](/services/vrf-vrv-systems) service."
   ],
   "crossLink": "Looking for a new VRF system instead? See our [VRF system installation](/services/vrf-vrv-systems) service →",
@@ -587,10 +587,10 @@ export const VRF_MAINTENANCE: LongService = {
       ]
     },
     {
-      "h2": "VRF AMC options",
+      "h2": "VRF maintenance contract in Dubai (AMC)",
       "paragraphs": [
         "A maintenance contract (AMC) puts the visits on a schedule instead of waiting for a breakdown. For VRF and other building plant, our commercial AMC starts with a baseline audit of your units, then agrees the scope, visit frequency and response targets with you in writing.",
-        "VRF visits are priced per indoor unit, per visit, for villas and buildings alike; the price is shown below. Commercial systems are quoted after a site visit, based on the systems, the number of units and the visit frequency. We can also take over from your current contractor with a full audit and baseline report. See the [commercial AMC options](/ac-amc-dubai#commercial-amc)."
+        "VRF visits are priced per indoor unit, per visit, for villas and buildings alike; the price is shown below. Commercial systems are quoted after a site visit, based on the systems, the number of units and the visit frequency. We can also take over from your current contractor with a full audit and baseline report. See the [commercial building AMC](/ac-amc-dubai#commercial-amc) options; split and ducted units in the same building are covered by [AC maintenance in Dubai](/ac-maintenance-dubai)."
       ],
       "bullets": [
         "Response tiers: emergency within 4 hours, urgent same day, routine within 48 hours",
