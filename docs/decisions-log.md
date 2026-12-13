@@ -58,3 +58,15 @@ Branch `seo/t06-money-pages`. Goal: lift the four money pages that sit on Google
 | T06-13 | Anchor rule | Checked every English anchor in `<main>` across the 88 sitemap URLs: the only text used for more than one target is "Read the case study" (project cards), which is unrelated. | "No identical anchor for two different pages." |
 
 Not changed on purpose (pre-existing, out of scope): `/ac-installation-dubai` title is 61 characters (fails `onpage-check`); the maintenance FAQ states "efficiency can drop 20 to 30% within two years", which is not in `src/data`; the blog post "How often should you service your villa AC" says an AMC is "usually at a lower per-visit cost than one-off calls", which sits awkwardly beside AMC from AED 250 and a one-off from AED 199.
+
+## SE Ranking audit follow-up: speed, 13 Dec 2026
+
+Owner decisions after the SE Ranking audit (health 92) and the Lighthouse mobile runs in [#114](https://github.com/aboodaltaher/jmr-website/pull/114). Pages are static and served from the Vercel edge cache (TTFB 30–50 ms); live mobile LCP 2.1–2.4 s, CLS ≈ 0. The largest file on every page is GA4's gtag.js (181 KB).
+
+| # | Area | Decision | Why |
+|---|---|---|---|
+| SR-1 | GA4 | **Not delayed.** GA4's gtag.js keeps loading on page load. (The Google Ads config is already deferred to first interaction, gclid landings and conversions, #112.) | Owner: keep full analytics for Ads and lead tracking. Delaying GA4 would lose visitors who leave without interacting. |
+| SR-2 | Client JS | **Parked, low priority.** Lighthouse reports about 104 KiB unused JS, mostly the Next.js framework chunk. Possible later: move small client bits (e.g. the WhatsApp button's pathname logic) to server components. | Medium effort for a small gain; no measurable problem today. |
+| SR-3 | Fonts | **Parked, low priority.** About 72 KB in 3 woff2 files; the 47 KB file is not preloaded. Possible later: subset it or drop an unused weight. | Saves a few tens of KB; not urgent. |
+| SR-4 | "JS not compressed" | No change. The only uncompressed script is a 224-byte Turbopack loader chunk on /ac-repair-dubai and /ac-amc-dubai; Vercel doesn't compress responses that small. | Nothing to gain. |
+| SR-5 | External links "4XX" | No change. Instagram returns 429 (login redirect) to bots and 200 to browsers; every other external link returns 200. | False positive; the links work for visitors. |
