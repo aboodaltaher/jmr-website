@@ -114,20 +114,20 @@ export function Footer() {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="AGEC on Instagram"
                 className="text-text-muted hover:text-primary transition-colors"
               >
                 <InstagramIcon className="h-5 w-5" />
+                <span className="sr-only">AGEC on Instagram</span>
               </a>
               {LINKEDIN_URL && (
                 <a
                   href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="AGEC on LinkedIn"
                   className="text-text-muted hover:text-primary transition-colors"
                 >
                   <LinkedInIcon className="h-5 w-5" />
+                  <span className="sr-only">AGEC on LinkedIn</span>
                 </a>
               )}
               {YOUTUBE_URL && (
@@ -135,20 +135,20 @@ export function Footer() {
                   href={YOUTUBE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="AGEC on YouTube"
                   className="text-text-muted hover:text-primary transition-colors"
                 >
                   <YouTubeIcon className="h-5 w-5" />
+                  <span className="sr-only">AGEC on YouTube</span>
                 </a>
               )}
               <a
                 href={MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="View AGEC on Google Maps"
                 className="text-text-muted hover:text-primary transition-colors"
               >
-                <MapPin className="h-5 w-5" strokeWidth={1.75} />
+                <MapPin className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                <span className="sr-only">View AGEC on Google Maps</span>
               </a>
             </div>
           </div>
