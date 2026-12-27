@@ -209,7 +209,7 @@ export default function TestingCommissioningBalancing() {
       ctaBar
       title="HVAC Testing and Commissioning in Dubai"
       h1="HVAC Testing and Commissioning in Dubai: TAB for New and Existing Buildings"
-      intro="TAB and commissioning for projects, for consultants and contractors: measured airflow and water flow set and proven to their design figures, controls verified, and the whole system commissioned, with a documented report to prove it."
+      intro="TAB and commissioning for projects, for consultants and contractors: measured airflow and water flow set and proven to their design figures, controls verified, and the whole system commissioned, with a documented report to prove it. Rooms in a single villa or apartment that are too hot or too cold are covered by air balancing for homes."
       crossLink={
         isPublished("airBalancing") ? (
           <>

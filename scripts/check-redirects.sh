@@ -23,6 +23,7 @@ PAIRS=(
   "/book|/quote"
   "/google-nest-thermostat-installation-dubai|/smart-thermostat-installation-dubai#google-nest"
   "/ecobee-thermostat-installation-dubai|/smart-thermostat-installation-dubai#ecobee"
+  "/blog/smart-thermostat-ac-compatibility-uae|/smart-thermostat-installation-dubai"
 )
 
 fail=0

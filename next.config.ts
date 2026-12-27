@@ -57,6 +57,8 @@ const nextConfig: NextConfig = {
       // the matching brand section (#google-nest / #ecobee)
       ["/google-nest-thermostat-installation-dubai", "/smart-thermostat-installation-dubai#google-nest"],
       ["/ecobee-thermostat-installation-dubai", "/smart-thermostat-installation-dubai#ecobee"],
+      // Blog post folded into the service page's compatibility section (owner, 27 Dec 2026)
+      ["/blog/smart-thermostat-ac-compatibility-uae", "/smart-thermostat-installation-dubai"],
     ].flatMap(([source, destination]) => [
       { source, destination, statusCode: 301 as const },
       { source: `${source}/`, destination, statusCode: 301 as const },

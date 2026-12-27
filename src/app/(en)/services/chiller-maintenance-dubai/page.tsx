@@ -12,11 +12,12 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
+import { ProcessSteps, Checklist } from "@/components/ServiceSections";
 import { PROJECTS_DELIVERED } from "@/lib/company";
 import { ratingValue, reviewCount } from "@/lib/siteStats";
 
 export const metadata = buildMetadata({
-  title: "Chiller Installation, Repair & Maintenance Dubai | AGEC",
+  title: "Chiller Maintenance Dubai | Repair & Installation | AGEC",
   description:
     "Chiller maintenance in Dubai for air- and water-cooled plant: planned preventive visits, repair and installation, with logged reports after every visit.",
   path: "/services/chiller-maintenance-dubai",
@@ -68,8 +69,17 @@ export default function ChillerMaintenance() {
       heroImageAlt="Chiller plant installed and maintained by AGEC for a commercial project in Dubai"
       ctaBar
       title="Chiller Installation and Maintenance"
-      h1="Chiller Maintenance in Dubai — Air- and Water-Cooled Plant"
-      intro="Chiller maintenance in Dubai for air- and water-cooled plant — with selection, installation and commissioning when you need them — keeping the plant at its design capacity through planned maintenance and repair."
+      h1="Chiller Maintenance in Dubai: Repair and Installation of Air- and Water-Cooled Plant"
+      intro="Chiller maintenance in Dubai for air- and water-cooled plant — with selection, installation and commissioning when you need them — keeping the plant at its design capacity through planned maintenance and repair. This page covers the chiller plant itself; to put every unit in a building under one contract, see the commercial building AMC."
+      crossLink={
+        <>
+          Want chillers, AHUs, FCUs and split units under one building contract? See{" "}
+          <Link href="/ac-amc-dubai#commercial-amc" className="font-semibold text-primary hover:underline">
+            commercial building AMC
+          </Link>{" "}
+          &rarr;
+        </>
+      }
       overview={
         <>
           <p>
@@ -194,6 +204,10 @@ export default function ChillerMaintenance() {
           a: "Yes. We start with a baseline inspection of the plant so we know its real condition, then agree the scope in writing before taking over the schedule.",
         },
         {
+          q: "Is chiller maintenance the same as a building AMC?",
+          a: "Not quite. Chiller maintenance is the work on the chiller plant itself: compressors, refrigerant and oil, condenser and evaporator, flows, controls and, on water-cooled plant, the condenser-water side. A commercial building AMC puts all the HVAC plant in a building, chillers included, under one contract alongside AHUs, FCUs and split units.",
+        },
+        {
           q: "What do we receive after each visit?",
           a: "A report with the logged readings, the work carried out, and anything that needs attention — the documented record a facilities team or owner can rely on.",
         },
@@ -262,6 +276,40 @@ export default function ChillerMaintenance() {
               {/* TODO(owner): check frequency per item (monthly / quarterly / annual). Only the overall quarterly schedule is stated on the site, so no per-item frequency is shown. */}
             </div>
           </section>
+
+          {/* PROCESS (each step is stated elsewhere on this page) */}
+          <ProcessSteps
+            id="chiller-contract-process"
+            heading="How chiller maintenance starts"
+            steps={[
+              { name: "Baseline inspection", detail: "We inspect the plant first, so its real condition is known." },
+              { name: "Scope agreed in writing", detail: "The visit tasks, the frequency set to the plant, and the fault response route, built into the contract." },
+              { name: "Planned preventive visits", detail: "Each visit follows the PPM checklist above, with extra attention before the summer peak." },
+              { name: "Logged reports", detail: "Readings logged against the plant's design figures and trended visit to visit, with a report after every visit." },
+              { name: "Repairs through the same team", detail: "Faults go through the response line to the team that maintains the plant." },
+            ]}
+          />
+
+          {/* WHAT YOU GET */}
+          <Checklist
+            id="chiller-deliverables"
+            soft
+            heading="What you receive"
+            items={[
+              "After every visit: a report with the logged readings, the work carried out and anything that needs attention",
+              "Performance trended visit to visit against the plant's design figures, for audits and budgeting",
+              "For new plant: complete commissioning with as-built drawings and operating procedures",
+            ]}
+            note={
+              <>
+                Commissioning a new chiller plant is covered on our{" "}
+                <Link href="/services/tab-testing-adjusting-balancing-dubai" className={linkClass}>
+                  HVAC testing and commissioning
+                </Link>{" "}
+                page.
+              </>
+            }
+          />
 
           {/* OVERHAUL */}
           <section className="py-16 md:py-20">

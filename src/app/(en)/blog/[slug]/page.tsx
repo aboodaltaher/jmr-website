@@ -85,7 +85,6 @@ const serviceCtaBySlug: Record<string, ServiceCta> = {
   "why-ac-bill-so-high-dubai": MAINTENANCE_CTA,
   "does-nest-work-with-vrf-dubai": THERMOSTAT_CTA,
   "google-nest-vs-ecobee-uae": THERMOSTAT_CTA,
-  "smart-thermostat-ac-compatibility-uae": THERMOSTAT_CTA,
   "smart-thermostat-save-dewa-bill": THERMOSTAT_CTA,
   "what-is-a-c-wire-dubai": THERMOSTAT_CTA,
   "when-to-replace-ac-thermostat-dubai": THERMOSTAT_CTA,
