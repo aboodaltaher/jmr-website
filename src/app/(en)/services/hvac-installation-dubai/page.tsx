@@ -88,7 +88,7 @@ export default function HvacInstallation() {
       ctaBar
       title="HVAC Installation"
       h1="HVAC and AC Installation in Dubai"
-      intro="HVAC installation in Dubai for projects: new builds and fit-outs, from reading the design through to a commissioned, documented handover."
+      intro="HVAC installation in Dubai for buildings and projects: new builds, fit-outs and multi-villa developments, from reading the design through to a commissioned, documented handover. A single villa or apartment priced per ton is covered by AC installation in Dubai."
       crossLink={
         <>
           Installing AC in a villa or apartment instead? See{" "}

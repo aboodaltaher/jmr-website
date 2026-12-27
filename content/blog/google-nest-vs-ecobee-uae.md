@@ -47,7 +47,7 @@ For most Dubai apartments — a single ducted fan-coil or split system — the *
 
 Both brands work with the **vast majority of 24V ducted and ducted-split systems** used across the Emirates. The deciding factor is never really the brand of your AC — it's your **wiring and control system**. Some inverter or 220V/240V systems need a small interface, and some need a C-wire.
 
-We cover this in detail in our [smart thermostat compatibility guide](/blog/smart-thermostat-ac-compatibility-uae), and even if your system isn't natively compatible, [we have a solution](/smart-thermostat-installation-dubai) that makes it smart without altering your machine.
+We cover this in detail in our [smart thermostat compatibility guide](/smart-thermostat-installation-dubai#compatibility), and even if your system isn't natively compatible, [we have a solution](/smart-thermostat-installation-dubai) that makes it smart without altering your machine.
 
 ## Energy savings in the UAE
 

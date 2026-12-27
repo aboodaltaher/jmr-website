@@ -2,6 +2,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
 import { isPublished } from "@/data/new-pages";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
 import {
   Wind,
   Snowflake,
@@ -61,6 +62,60 @@ const steps = [
   { number: "05", name: "التشغيل والتسليم", description: "مختبَر ومتوازن وموثّق وجاهز" },
 ];
 
+// Pages that look alike but serve different needs (mirrors the English hub). "(بالإنجليزية)" marks English-only pages.
+const chooser: { need: string; options: { label: string; href: string; note: string; en?: boolean }[] }[] = [
+  {
+    need: "تركيب تكييف جديد",
+    options: [
+      { label: "تركيب مكيفات في دبي", href: "/ar/ac-installation-dubai", note: "فيلا أو شقة، بسعر لكل طن" },
+      { label: "تركيب أنظمة التكييف للمشاريع", href: "/ar/services/hvac-installation-dubai", note: "المباني الجديدة والتجهيزات الداخلية ومشاريع الفلل المتعددة" },
+    ],
+  },
+  {
+    need: "أنظمة VRF / VRV",
+    options: [
+      { label: "تركيب أنظمة VRF", href: "/ar/services/vrf-vrv-systems", note: "تصميم وتركيب نظام جديد" },
+      { label: "صيانة أنظمة VRF", href: "/vrf-maintenance-dubai", note: "الصيانة ورموز الأعطال والعقود لنظام مركّب", en: true },
+    ],
+  },
+  {
+    need: "الصيانة",
+    options: [
+      { label: "صيانة المكيفات في دبي", href: "/ar/ac-maintenance-dubai", note: "زيارة صيانة لمرة واحدة" },
+      { label: "عقد صيانة المكيفات السنوي", href: "/ar/ac-amc-dubai", note: "زيارات مجدولة لمدة سنة، بما فيها المباني التجارية" },
+    ],
+  },
+  {
+    need: "محطات التبريد المركزية",
+    options: [
+      { label: "صيانة التشيلر", href: "/ar/services/chiller-maintenance-dubai", note: "محطة التشيلر نفسها" },
+      { label: "عقد صيانة المباني التجارية", href: "/ar/ac-amc-dubai#commercial-amc", note: "كل وحدات المبنى في عقد واحد" },
+    ],
+  },
+  {
+    need: "التصميم الهندسي",
+    options: [
+      { label: "تصميم أنظمة التكييف", href: "/ar/services/hvac-design", note: "الحمل الحراري وأحجام المجاري وجداول المعدّات والمخططات" },
+      { label: "تركيب أنظمة التكييف للمشاريع", href: "/ar/services/hvac-installation-dubai", note: "تنفيذ التصميم وتشغيله تجريبياً في الموقع" },
+    ],
+  },
+];
+
+const hubFaq = [
+  {
+    q: "هل تعملون في المنازل وكذلك في المشاريع التجارية؟",
+    a: "نعم. في الفلل والشقق نركّب المكيفات ونصونها ونصلحها، مع أسعار معروضة في صفحة كل خدمة. وفي المباني والتجهيزات الداخلية ومحطات التشيلر ومراكز البيانات نصمّم أنظمة التكييف ونركّبها ونشغّلها تجريبياً ونصونها، بعرض سعر بعد معاينة الموقع.",
+  },
+  {
+    q: "هل يمكن لـ AGEC تصميم النظام نفسه وتركيبه وصيانته؟",
+    a: "نعم. التصميم والتركيب والاختبار والتشغيل التجريبي والصيانة ينفّذها فريقنا الهندسي، فمن صمّم النظام وركّبه يمكنه صيانته بعد ذلك.",
+  },
+  {
+    q: "ما الإمارات التي تغطّونها؟",
+    a: "مقرّنا في دبي ونعمل في أنحاء الإمارات، ومنها الشارقة وعجمان وأبوظبي.",
+  },
+];
+
 export default function ArabicServices() {
   return (
     <>
@@ -94,6 +149,32 @@ export default function ArabicServices() {
                 <p className="mt-3 text-sm leading-relaxed text-text-muted">{service.description}</p>
                 <span className="mt-5 inline-block text-sm font-medium text-primary">اعرف المزيد ←</span>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Which service do you need? */}
+      <section className="py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">اختر الصفحة المناسبة</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">ما الخدمة التي تحتاجها؟</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-text-muted">
+            بعض خدماتنا متشابهة في الاسم لكنها تلبّي احتياجات مختلفة. يعرض كل صف الخيارين ولمن كلٌّ منهما.
+          </p>
+          <div className="mt-8 grid gap-4">
+            {chooser.map((row) => (
+              <div key={row.need} className="grid gap-3 rounded-xl border border-border p-5 md:grid-cols-[12rem_1fr_1fr] md:items-start">
+                <p className="font-heading font-semibold">{row.need}</p>
+                {row.options.map((o) => (
+                  <p key={o.href} className="text-sm leading-relaxed text-text-muted">
+                    <Link href={o.href} className="font-semibold text-primary hover:underline">
+                      {o.label}
+                    </Link>
+                    {o.en ? " (بالإنجليزية)" : ""}: {o.note}
+                  </p>
+                ))}
+              </div>
             ))}
           </div>
         </div>
@@ -133,6 +214,22 @@ export default function ArabicServices() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-bg-soft py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 className="font-heading text-3xl font-bold md:text-4xl">الأسئلة الشائعة</h2>
+          <dl className="mt-8 max-w-3xl space-y-6">
+            {hubFaq.map((f) => (
+              <div key={f.q}>
+                <dt className="font-semibold">{f.q}</dt>
+                <dd className="mt-2 leading-relaxed text-text-muted">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <FaqJsonLd items={hubFaq} inLanguage="ar" />
       </section>
 
       {/* CTA */}

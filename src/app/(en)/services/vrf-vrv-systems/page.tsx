@@ -11,6 +11,8 @@ import {
 import Link from "next/link";
 import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
 import { getProjectBySlug } from "@/data/projects";
+import { VRF_AMC_LINE } from "@/data/prices";
+import { ProcessSteps, Checklist } from "@/components/ServiceSections";
 
 export const metadata = buildMetadata({
   title: "VRF Installation in Dubai | VRV Design & Supply | AGEC",
@@ -20,6 +22,29 @@ export const metadata = buildMetadata({
 });
 
 const linkClass = "text-primary underline underline-offset-2 hover:text-primary-dark";
+
+const faq = [
+  {
+    q: "Is this page about VRF maintenance?",
+    a: `No. This page covers designing and installing a new VRF or VRV system. For a system that is already installed (servicing, error codes, breakdowns and maintenance contracts) see VRF maintenance in Dubai. VRF maintenance is priced per indoor unit: ${VRF_AMC_LINE}.`,
+  },
+  {
+    q: "How long does a VRF installation take?",
+    a: "A VRF villa typically takes 3 to 6 weeks, excluding approvals, which take 1 to 4 weeks depending on the authority. The first fix (refrigerant piping, drain and cabling before ceilings close) is the longest stage at 2 to 3 weeks.",
+  },
+  {
+    q: "Which VRF brands do you install?",
+    a: "We install VRF and VRV systems from manufacturers including Daikin, Mitsubishi Electric and Carrier, selected for the project's requirements and budget. The 224 TR system at Basil Mall, Ajman is an LG VRF installation.",
+  },
+  {
+    q: "How do you test the refrigerant piping?",
+    a: "The piping is brazed with nitrogen purging, then nitrogen pressure tested and held for 24 hours, and evacuated to below 500 microns before the system is charged to the manufacturer's specification.",
+  },
+  {
+    q: "Can the indoor units add up to more than the outdoor capacity?",
+    a: "Yes, where the manufacturer signs off the combination. At Basil Mall the connected indoor units total 224 TR on approx. 166 TR of outdoor capacity, a 135% combination ratio signed off by LG, because not every zone of a mall needs full cooling at the same time.",
+  },
+];
 
 export default function VrfVrvSystems() {
   // Case studies referenced in the maintenance section. Names and capacities come from the case-study data.
@@ -34,7 +59,7 @@ export default function VrfVrvSystems() {
       h1="VRF Installation in Dubai"
       heroImage="/projects/daikin-vrv-x-business-bay-dubai-rooftop-installation.jpg"
       heroImageAlt="Daikin VRV-X variable refrigerant volume system installation on rooftop in Business Bay Dubai by AGEC"
-      intro="VRF and VRV installation for new systems — multi-zone climate control with variable refrigerant flow, engineered for Dubai's extreme cooling demands."
+      intro="VRF and VRV design and installation for new systems in villas, offices and buildings: refrigerant piping design, equipment selection, installation and a commissioned handover. This page is for new systems; a system that is already installed is covered by VRF maintenance."
       crossLink={
         <>
           Already have a VRF system that needs servicing or repair? See{" "}
@@ -126,8 +151,64 @@ export default function VrfVrvSystems() {
         "ASHRAE 111 and SMACNA compliant installation and commissioning practices",
         "Proper refrigerant piping: nitrogen-purged brazing, standing vacuum tests, and electronic leak detection on every joint",
       ]}
+      faq={faq}
+      relatedProjectSlugs={["basil-mall-ajman", "vrf-villa-al-mamzar-dubai"]}
       extraSection={
         <>
+          {/* PROCESS (stage durations from the owner-confirmed timeline on /services/hvac-installation-dubai) */}
+          <ProcessSteps
+            id="vrf-installation-process"
+            heading="How a VRF installation runs"
+            intro="The same stages on every job, from the heat load to the handover. Durations are typical for a VRF villa."
+            steps={[
+              { name: "Site survey and heat load", detail: "Review the drawings and the room-by-room heat load.", duration: "1–2 days" },
+              { name: "Design, drawings and quotation", detail: "Equipment selection, refrigerant piping and branch layout, and a written quote.", duration: "2–5 working days" },
+              { name: "Approvals and NOCs (where needed)", detail: "We prepare the drawings and submit and follow up on approvals.", duration: "1–4 weeks, depending on the authority" },
+              { name: "First fix", detail: "The concealed work: refrigerant piping, drain and cabling, before ceilings close.", duration: "2–3 weeks for a VRF villa" },
+              { name: "Second fix", detail: "Indoor and outdoor units, grilles and controllers.", duration: "2–5 days" },
+              { name: "Pressure test and vacuum", detail: "Nitrogen pressure test of the refrigerant piping, then vacuum to below 500 microns before charging.", duration: "1–2 days, including the 24-hour hold" },
+              { name: "Commissioning and balancing", detail: "Airflow, temperatures, pressures, amps and controls checked against the design.", duration: "1–2 days" },
+              { name: "Handover", detail: "Walk-through, controller operation, warranty documents and the commissioning sheet.", duration: "Same day" },
+            ]}
+            note="A VRF villa typically takes 3 to 6 weeks in total, excluding approvals."
+          />
+
+          {/* HANDOVER (from the handover FAQ on /services/hvac-installation-dubai) */}
+          <Checklist
+            id="vrf-handover"
+            soft
+            heading="What you receive at handover"
+            items={[
+              "A commissioned system, with airflow, temperatures, pressures, amps and controls checked against the design",
+              "A walk-through with you and how to operate the controllers",
+              "The warranty documents",
+              "The commissioning sheet: supply and return air temperatures, pressures, amps and voltage",
+              "Equipment details and as-built information, so a consultant or a future maintainer knows exactly what was installed",
+            ]}
+          />
+
+          {/* DESIGN EXAMPLE (facts from the Basil Mall case study) */}
+          {basil && !basil.draft && (
+            <Checklist
+              id="vrf-design-example"
+              heading={`VRF design in practice: ${basil.name}`}
+              intro={
+                <>
+                  An example of the design decisions behind a VRF installation, from our{" "}
+                  <Link href={`/projects/${basil.slug}`} className={linkClass}>
+                    {basil.name} case study
+                  </Link>
+                  :
+                </>
+              }
+              items={[
+                "224 TR of connected indoor capacity on approx. 166 TR of outdoor capacity: a 135% combination ratio, coordinated with LG and signed off by them, sized for the diversity of a mall where not every zone needs full cooling at once.",
+                "The electrical supply was the tight point: 200 kW available, against 260 kW at 100% combination. The system was commissioned and operates within the 200 kW allocation.",
+                "The longest refrigerant piping route is 75 m, and Refnet positions were optimised to suit restricted site conditions.",
+              ]}
+            />
+          )}
+
           {/* VRF & FCU MAINTENANCE */}
           <section id="vrf-fcu-maintenance" className="py-16 md:py-20">
             <div className="mx-auto max-w-7xl px-6">

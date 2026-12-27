@@ -7,13 +7,14 @@ import {
   Settings,
   FileText,
 } from "lucide-react";
+import Link from "next/link";
 import { ServiceDetailLayout } from "@/components/ServiceDetailLayout";
 import { ratingValue, reviewCount } from "@/lib/siteStats";
 
 // Arabic translation of /services/chiller-maintenance-dubai. TODO(owner):
 // native Arabic review. No new claims added.
 export const metadata = buildMetadata({
-  title: "صيانة التشيلر في دبي | صيانة محطات التبريد | AGEC",
+  title: "صيانة التشيلر في دبي | الإصلاح والتركيب | AGEC",
   description:
     "صيانة تشيلر في دبي للمحطات المبرّدة بالهواء والماء — صيانة مجدولة وتنظيف الأنابيب وفحص الفريون والأداء، مع تقارير موثّقة بعد كل زيارة.",
   path: "/ar/services/chiller-maintenance-dubai",
@@ -74,7 +75,17 @@ export default function ArabicChillerMaintenance() {
         </section>
       }
       title="صيانة التشيلر"
-      intro="صيانة مخطّطة لمحطات التشيلر المبرّدة بالهواء والماء — تُبقي التبريد المركزي موثوقاً وفعّالاً وموثّقاً طوال موسم التبريد."
+      h1="صيانة التشيلر في دبي: إصلاح وتركيب محطات التبريد بالهواء والماء"
+      intro="صيانة مخطّطة لمحطات التشيلر المبرّدة بالهواء والماء — تُبقي التبريد المركزي موثوقاً وفعّالاً وموثّقاً طوال موسم التبريد. تغطّي هذه الصفحة محطة التشيلر نفسها؛ ولضمّ كل وحدات المبنى في عقد واحد، اطّلع على عقد صيانة المباني التجارية."
+      crossLink={
+        <>
+          تريد التشيلرات ووحدات مناولة الهواء ووحدات FCU والسبليت في عقد واحد للمبنى؟ اطّلع على{" "}
+          <Link href="/ar/ac-amc-dubai#commercial-amc" className="font-semibold text-primary hover:underline">
+            عقد صيانة المباني التجارية
+          </Link>{" "}
+          ←
+        </>
+      }
       overview={
         <>
           <p>
@@ -165,6 +176,10 @@ export default function ArabicChillerMaintenance() {
         {
           q: "هل يمكنكم تولّي عقد صيانة قائم؟",
           a: "نعم. نبدأ بفحص أساسي للمحطة لنعرف حالتها الحقيقية، ثم نتّفق على النطاق كتابةً قبل تولّي الجدول.",
+        },
+        {
+          q: "هل صيانة التشيلر هي نفسها عقد صيانة المبنى؟",
+          a: "ليس تماماً. صيانة التشيلر هي العمل على محطة التشيلر نفسها: الضواغط والفريون والزيت والمكثّف والمبخّر والتدفّقات والتحكّم، وجانب مياه المكثّف في المحطات المائية. أما عقد صيانة المبنى التجاري فيضمّ كل معدّات التكييف في المبنى، ومنها التشيلرات، في عقد واحد مع وحدات مناولة الهواء ووحدات FCU والسبليت.",
         },
         {
           q: "ماذا نستلم بعد كل زيارة؟",

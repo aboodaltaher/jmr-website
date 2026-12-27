@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JobPhoto } from "@/components/JobPhoto";
 import Link from "next/link";
 import { isPublished } from "@/data/new-pages";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
 import {
   Wind,
   Snowflake,
@@ -151,6 +152,55 @@ const steps = [
   { number: "05", name: "Commissioning & Handover", description: "Tested, balanced, documented, and ready" },
 ];
 
+// Pairs of pages that look alike but serve different needs. Each row links both sides.
+const chooser: { need: string; a: { label: string; href: string; note: string }; b: { label: string; href: string; note: string } }[] = [
+  {
+    need: "Installing new AC",
+    a: { label: "AC installation in Dubai", href: "/ac-installation-dubai", note: "a villa or apartment, priced per ton" },
+    b: { label: "HVAC installation for projects", href: "/services/hvac-installation-dubai", note: "new builds, fit-outs and multi-villa developments" },
+  },
+  {
+    need: "VRF / VRV",
+    a: { label: "VRF installation", href: "/services/vrf-vrv-systems", note: "design and installation of a new system" },
+    b: { label: "VRF maintenance", href: "/vrf-maintenance-dubai", note: "servicing, error codes and contracts for an installed system" },
+  },
+  {
+    need: "Maintenance",
+    a: { label: "AC maintenance in Dubai", href: "/ac-maintenance-dubai", note: "a one-off service visit" },
+    b: { label: "AC maintenance contract (AMC)", href: "/ac-amc-dubai", note: "scheduled visits for a year, including commercial buildings" },
+  },
+  {
+    need: "Central plant",
+    a: { label: "Chiller maintenance", href: "/services/chiller-maintenance-dubai", note: "the chiller plant itself" },
+    b: { label: "Commercial building AMC", href: "/ac-amc-dubai#commercial-amc", note: "every unit in a building under one contract" },
+  },
+  {
+    need: "Airflow and balancing",
+    a: { label: "Air balancing for homes", href: "/air-balancing-dubai", note: "rooms in a villa or apartment too hot or too cold" },
+    b: { label: "HVAC testing and commissioning (TAB)", href: "/services/tab-testing-adjusting-balancing-dubai", note: "projects, for consultants and contractors" },
+  },
+  {
+    need: "Engineering on paper",
+    a: { label: "HVAC design", href: "/services/hvac-design", note: "heat load, duct sizing, equipment schedules and drawings" },
+    b: { label: "HVAC installation for projects", href: "/services/hvac-installation-dubai", note: "building and commissioning the design on site" },
+  },
+];
+
+const hubFaq = [
+  {
+    q: "Do you work on homes as well as commercial projects?",
+    a: "Yes. For villas and apartments we install, service, repair and maintain AC, with prices shown on each service page. For buildings, fit-outs, chiller plant and data centres we design, install, commission and maintain the HVAC, quoted after a site survey.",
+  },
+  {
+    q: "Can AGEC design, install and maintain the same system?",
+    a: "Yes. HVAC design, installation, testing and commissioning, and maintenance are all done by our own engineering team, so the people who designed and installed a system can maintain it afterwards.",
+  },
+  {
+    q: "Which emirates do you cover?",
+    a: "We are based in Dubai and work across the Emirates, including Sharjah, Ajman and Abu Dhabi.",
+  },
+];
+
 export default function Services() {
   return (
     <>
@@ -193,6 +243,36 @@ export default function Services() {
                   Learn more &rarr;
                 </span>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Which service do you need? */}
+      <section className="py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Choose the right page</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Which service do you need?</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-text-muted">
+            Several of our services sound alike but answer different needs. Each row shows the two options and who each is for.
+          </p>
+          <div className="mt-8 grid gap-4">
+            {chooser.map((row) => (
+              <div key={row.need} className="grid gap-3 rounded-xl border border-border p-5 md:grid-cols-[12rem_1fr_1fr] md:items-start">
+                <p className="font-heading font-semibold">{row.need}</p>
+                {[row.a, row.b].map((o) =>
+                  o.href === "/air-balancing-dubai" && !isPublished("airBalancing") ? (
+                    <p key={o.href} />
+                  ) : (
+                    <p key={o.href} className="text-sm leading-relaxed text-text-muted">
+                      <Link href={o.href} className="font-semibold text-primary hover:underline">
+                        {o.label}
+                      </Link>
+                      : {o.note}
+                    </p>
+                  ),
+                )}
+              </div>
             ))}
           </div>
         </div>
@@ -286,6 +366,22 @@ export default function Services() {
             className="mt-8 max-w-xs"
           />
         </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-bg-soft py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 className="font-heading text-3xl font-bold md:text-4xl">Frequently asked questions</h2>
+          <dl className="mt-8 max-w-3xl space-y-6">
+            {hubFaq.map((f) => (
+              <div key={f.q}>
+                <dt className="font-semibold">{f.q}</dt>
+                <dd className="mt-2 leading-relaxed text-text-muted">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <FaqJsonLd items={hubFaq} />
       </section>
 
       {/* CTA Band */}

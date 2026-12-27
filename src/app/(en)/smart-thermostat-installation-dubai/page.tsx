@@ -742,6 +742,43 @@ export default async function SmartThermostatPage() {
             ))}
           </div>
 
+          {/* What decides compatibility (moved from the retired compatibility blog post, Dec 2026) */}
+          <div id="what-decides-compatibility" className="mt-12">
+            <h3 className="font-heading text-2xl font-semibold text-white">What decides compatibility: the control system, not the logo</h3>
+            <p className="mt-3 max-w-3xl text-white/75">
+              A &ldquo;Daikin thermostat&rdquo; does not only work with Daikin. Nest and ecobee talk to the
+              low-voltage control side of your system, and most ducted and ducted-split systems in the UAE use a
+              similar 24-volt control interface, whatever the brand. Two things decide whether yours is ready:
+            </p>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+                <h4 className="font-semibold text-white">1. The control wiring and the C-wire</h4>
+                <p className="mt-2 text-sm leading-relaxed text-white/75">
+                  Standard 24V systems are the easy case. The common catch is the C-wire (common wire), which many
+                  smart thermostats need for continuous power. Many UAE homes don&apos;t have one at the thermostat;
+                  we run one or fit a compatible adapter. See{" "}
+                  <Link href="/blog/what-is-a-c-wire-dubai" className="font-semibold text-primary hover:underline">
+                    what a C-wire is and whether you need one
+                  </Link>
+                  .
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+                <h4 className="font-semibold text-white">2. 24V, or 220V, inverter or proprietary control</h4>
+                <p className="mt-2 text-sm leading-relaxed text-white/75">
+                  Some systems don&apos;t use standard 24V control: 220V/240V line-voltage splits, common in
+                  apartments and older setups; inverter units with their own controllers; and VRF/VRV and chiller
+                  fan-coil systems with manufacturer control protocols. For VRF/VRV and chiller systems we assess the
+                  controller and recommend the right interface or thermostat type. See{" "}
+                  <Link href="/blog/does-nest-work-with-vrf-dubai" className="font-semibold text-primary hover:underline">
+                    does Google Nest work with VRF
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* Not natively compatible? We still have a solution */}
           <div className="mt-8 flex items-start gap-4 rounded-xl border border-white/10 bg-white/5 p-7">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/15">
