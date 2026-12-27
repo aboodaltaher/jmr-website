@@ -8,6 +8,7 @@ const SERVICES = [
   { href: "/ac-maintenance-dubai", label: "AC maintenance and servicing in Dubai" },
   { href: "/ac-repair-dubai", label: "AC repair in Dubai" },
   { href: "/ac-installation-dubai", label: "AC installation in Dubai" },
+  { href: "/services/hvac-installation-dubai", label: "HVAC installation for buildings and projects" },
   { href: "/ac-duct-cleaning-dubai", label: "AC duct cleaning in Dubai" },
   { href: "/kitchen-exhaust-cleaning-dubai", label: "Kitchen exhaust and hood cleaning in Dubai" },
   { href: "/vrf-maintenance-dubai", label: "VRF maintenance" },
