@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MidPageCta } from "@/components/MidPageCta";
 import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { buildMetadata } from "@/lib/metadata";
@@ -11,7 +12,7 @@ const SITE_URL = "https://agec.ae";
 const ROUTE = "/ar/ac-maintenance-dubai";
 
 export const metadata = buildMetadata({
-  title: "صيانة مكيفات دبي — بإشراف مهندسين وفي نفس اليوم | AGEC",
+  title: `صيانة مكيفات دبي | الخدمة من ${maintenanceRows.apartment1.from} درهم | AGEC`,
   description: `صيانة المكيفات في دبي للفلل والشقق: خدمة لمرة واحدة من ${maintenanceRows.apartment1.from} درهم، وتعبئة غاز وعقود صيانة سنوية. اتصل على \u200e${PHONE_DISPLAY}.`,
   path: ROUTE,
   locale: "ar_AE",
@@ -68,7 +69,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "هل يمكن أن تخفّض الصيانة الدورية فاتورتي؟",
-    a: "نعم. المكيف النظيف والمشحون جيداً يستهلك طاقة أقل بوضوح من المهمَل — قد تنخفض الكفاءة 20–30% خلال سنتين دون صيانة، وهذا يظهر في فاتورة ديوا.",
+    a: "نعم، المكيف النظيف والمشحون جيداً يستهلك طاقة أقل من المكيف المهمل، ويظهر الفرق في فاتورة الكهرباء.",
   },
 ];
 
@@ -116,9 +117,10 @@ export default function ArabicAcMaintenance() {
             صيانة مكيفات في دبي — خدمة وإصلاح وعقود سنوية
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/70">
-            يتولّى مهندسو AGEC صيانة مكيفات في دبي: الخدمة والإصلاح
-            وتنظيف المبادلات والمجاري وتعبئة الغاز وعقود الصيانة السنوية، ليبقى
-            مكيفك يبرّد بكفاءة ويستهلك كهرباء أقل — في الفلل والشقق والمكاتب.
+            صيانة مكيف سبليت واحد في دبي تكلّف {maintenanceRows.apartment1.from} درهم مع AGEC، ومكيفين{" "}
+            {maintenanceRows.apartment2.from} درهم، دون ضريبة القيمة المضافة. تشمل الزيارة تنظيف الفلاتر والملفات
+            والتصريف، وفحص ضغط الفريون والكهرباء، واختبار التبريد، مع تقرير بعد الزيارة. تعبئة الغاز منفصلة، من{" "}
+            {maintenanceRows.gas.from} إلى {maintenanceRows.gas.to} درهم لكل وحدة سبليت.
           </p>
           <p className="mt-5 inline-flex flex-wrap items-baseline gap-2 rounded-lg bg-white/10 px-4 py-2.5 text-base font-semibold text-white">
             {AR_ONE_OFF_FROM}
@@ -176,6 +178,9 @@ export default function ArabicAcMaintenance() {
               </table>
             </div>
             <p className="mt-3 text-sm text-text-muted">{AR_PRICES_VAT_NOTE}</p>
+            <Link href="/ar/ac-service-prices-dubai" className="mt-4 inline-block font-semibold text-primary hover:underline">
+              أسعار صيانة وتصليح المكيفات في دبي ←
+            </Link>
           </div>
         </section>
       )}

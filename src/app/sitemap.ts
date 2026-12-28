@@ -61,6 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogPosts: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
     url: `${BASE}/blog/${post.slug}`,
     lastModified: post.updated || post.date || fallback,
+    alternates: alternatesFor(`/blog/${post.slug}`),
   }));
 
   // Local community pages — only once published (see src/data/community-index.ts).

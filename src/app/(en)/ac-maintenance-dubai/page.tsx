@@ -38,9 +38,9 @@ const WA = whatsappUrl("/ac-maintenance-dubai");
 const CANONICAL = "/ac-maintenance-dubai";
 
 export const metadata = buildMetadata({
-  title: `AC Maintenance Dubai | Same-Day Service from AED ${maintenanceRows.apartment1.from} | AGEC`,
+  title: `AC Maintenance & AC Service Dubai | From AED ${maintenanceRows.apartment1.from} | AGEC`,
   description:
-    `AC maintenance in Dubai for villas and apartments: servicing, repair, gas top-up and AMC plans. One-off service from AED ${maintenanceRows.apartment1.from}. Call ${PHONE_DISPLAY}.`,
+    `AC service and maintenance in Dubai for villas and apartments. One split unit AED ${maintenanceRows.apartment1.from}, two units AED ${maintenanceRows.apartment2.from}, excl. VAT. Written report after the visit.`,
   path: CANONICAL,
   languages: {
     "en-AE": `https://agec.ae${CANONICAL}`,
@@ -216,7 +216,7 @@ export default async function AcMaintenancePage() {
           <div className="flex flex-col">
             <p className={`${eyebrow} order-1`}>Dubai &amp; UAE · Same-Day &amp; Emergency</p>
             <h1 className="order-2 mt-4 font-heading text-4xl font-bold leading-[1.03] md:text-6xl">
-              AC Maintenance <span className="text-primary">&amp; Servicing in Dubai</span>
+              AC Maintenance <span className="text-primary">&amp; AC Service in Dubai</span>
             </h1>
             {/* PRICES — first screen on mobile; rows appear only once their price is confirmed in src/data/prices.ts */}
             {visibleRows(prices.maintenance).length > 0 && (
@@ -228,9 +228,11 @@ export default async function AcMaintenancePage() {
               </div>
             )}
             <p className="order-4 mt-5 max-w-xl text-lg text-white/70 md:order-3 md:mt-6">
-              Engineer-led AC maintenance in Dubai: servicing, repairs,
-              coil &amp; duct cleaning, gas top-ups and annual maintenance contracts. We keep your air
-              conditioning cooling properly and running efficiently, in villas, apartments and businesses across the UAE.
+              An AC service in Dubai costs AED {maintenanceRows.apartment1.from} for one split unit and
+              AED {maintenanceRows.apartment2.from} for two with AGEC, excl. VAT. The visit covers filters, coils, drain
+              line, refrigerant pressure, electrical checks and a cooling test, and you get a service report. Gas top-up
+              is separate, at AED {maintenanceRows.gas.from} to {maintenanceRows.gas.to} per split unit. We service split,
+              ducted, cassette and VRF systems in villas and apartments.
             </p>
             <div className="order-6 mt-8 flex flex-wrap gap-3">
               <Link href="/quote" className="rounded-md bg-primary px-7 py-4 font-semibold text-white hover:bg-primary-dark transition-colors">Get a Quote</Link>
