@@ -73,6 +73,7 @@ export const LOCALE_PAIRS: { en: string; ar: string }[] = [
   // Ducting / MEP pair up (hreflang + sitemap) only once published — src/data/new-pages.ts
   ...(isPublished("ducting") ? [{ en: "/ac-ducting-installation-dubai", ar: "/ar/ac-ducting-installation-dubai" }] : []),
   ...(isPublished("mep") ? [{ en: "/mep-contractors-dubai", ar: "/ar/mep-contractors-dubai" }] : []),
+  { en: "/blog/ac-service-prices-dubai", ar: "/ar/ac-service-prices-dubai" },
   { en: "/privacy-policy", ar: "/ar/privacy-policy" },
   { en: "/terms", ar: "/ar/terms" },
 ];

@@ -3,6 +3,9 @@ import Link from "next/link";
 import { Phone, MessageCircle, Clock, ShieldCheck, MapPin, Award, Wrench, CalendarCheck } from "lucide-react";
 import { PHONE, PHONE_DISPLAY, whatsappUrl } from "@/lib/contact";
 import { AR_ONE_OFF_FROM } from "@/data/prices-ar";
+import { maintenanceRows } from "@/data/prices";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
+import { PROJECTS_DELIVERED, LARGEST_PROJECT_TR, GOOGLE_RATING, GOOGLE_REVIEW_COUNT, LICENCE_NO } from "@/lib/company";
 
 const SITE_URL = "https://agec.ae";
 
@@ -37,11 +40,43 @@ const services = [
   },
 ];
 
+const glance = [
+  { label: "ماذا نعمل", text: "تصميم وتركيب وتصليح وصيانة أنظمة التكييف والتهوية" },
+  { label: "أين", text: "مقرّنا في القوز بدبي، ونخدم الإمارات السبع" },
+  { label: "التأسيس", text: "عام 2022" },
+  { label: "المشاريع", text: `${PROJECTS_DELIVERED} مشروعاً منجزاً، أكبرها بقدرة ${LARGEST_PROJECT_TR} طن تبريد` },
+  { label: "تقييم Google", text: `${GOOGLE_RATING} من ${GOOGLE_REVIEW_COUNT} تقييماً` },
+  { label: "العلامات التي نعمل عليها", text: "دايكن، تراين، أوجنرال، ميديا، إل جي" },
+  { label: "ساعات العمل", text: "24 ساعة كل يوم" },
+  { label: "الرخصة", text: `رخصة دبي التجارية رقم ${LICENCE_NO}` },
+];
+
+// The FAQPage JSON-LD is built from this same list.
+const faqs = [
+  {
+    q: "ما هي شركة AGEC؟",
+    a: "AGEC شركة تكييف وتبريد في دبي. نصمّم أنظمة التكييف والتهوية ونركّبها ونصلحها ونصونها للمنازل والمكاتب والمحلات والمباني.",
+  },
+  {
+    q: "كم تكلفة صيانة المكيف في دبي؟",
+    a: `مكيف سبليت واحد ${maintenanceRows.apartment1.from} درهم، ومكيفان ${maintenanceRows.apartment2.from} درهم لزيارة الشقة. وللفلل بثلاث وحدات أو أكثر يبدأ السعر من ${maintenanceRows.oneOff.from} درهم للزيارة، دون الضريبة.`,
+  },
+  {
+    q: "هل تصلحون أنظمة VRF وVRV؟",
+    a: "نعم، نشخّص أعطال هذه الأنظمة ونصلحها ونصونها.",
+  },
+  {
+    q: "هل يمكنكم فحص مكيفات فيلا وإعطائي تقريراً؟",
+    a: "نعم. نفحص كل وحدة ونسجّل الأعطال ونسلّمك تقريراً مكتوباً بالتوصيات.",
+  },
+];
+
 export default function ArabicHome() {
   const wa = whatsappUrl("/ar");
 
   return (
     <>
+      <FaqJsonLd items={faqs} inLanguage="ar" />
       {/* HERO */}
       <section className="relative overflow-hidden bg-[#13212E] text-white">
         <div
@@ -106,6 +141,36 @@ export default function ArabicHome() {
               تصفّح الموقع بالإنجليزية ←
             </Link>
           </p>
+        </div>
+      </section>
+
+      {/* AGEC in brief + FAQs */}
+      <section className="py-16 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
+          <div>
+            <h2 className="font-heading text-3xl font-bold md:text-4xl">AGEC في سطور</h2>
+            <ul className="mt-8 space-y-3">
+              {glance.map((g) => (
+                <li key={g.label} className="leading-relaxed text-text-muted">
+                  <strong className="font-semibold text-text">{g.label}:</strong> {g.text}
+                </li>
+              ))}
+            </ul>
+            <Link href="/ar/ac-service-prices-dubai" className="mt-6 inline-block font-semibold text-primary hover:underline">
+              أسعار صيانة وتصليح المكيفات في دبي ←
+            </Link>
+          </div>
+          <div>
+            <h2 className="font-heading text-3xl font-bold md:text-4xl">أسئلة شائعة</h2>
+            <div className="mt-8 space-y-6">
+              {faqs.map((f) => (
+                <div key={f.q}>
+                  <h3 className="font-heading text-lg font-semibold">{f.q}</h3>
+                  <p className="mt-2 leading-relaxed text-text-muted">{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

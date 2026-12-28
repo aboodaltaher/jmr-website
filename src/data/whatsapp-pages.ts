@@ -47,6 +47,7 @@ export const WA_PAGES_AR: Record<string, WaPage> = {
   "/ar/ac-installation-dubai": { name: "تركيب المكيفات" },
   "/ar/ac-maintenance-dubai": { name: "صيانة المكيفات" },
   "/ar/ac-repair-dubai": { name: "إصلاح المكيفات" },
+  "/ar/ac-service-prices-dubai": { name: "أسعار صيانة وتصليح المكيفات" },
   "/ar/ac-amc-dubai": { name: "عقود الصيانة السنوية" },
   "/ar/ac-duct-cleaning-dubai": { name: "تنظيف مجاري التكييف" },
   "/ar/smart-thermostat-installation-dubai": { name: "تركيب الثرموستات الذكي" },

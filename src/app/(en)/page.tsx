@@ -29,7 +29,9 @@ import {
   Building2,
 } from "lucide-react";
 import { PHONE, PHONE_DISPLAY } from "@/lib/contact";
-import { PROJECTS_DELIVERED, GOOGLE_RATING, GOOGLE_REVIEW_COUNT, EMAIL } from "@/lib/company";
+import { PROJECTS_DELIVERED, GOOGLE_RATING, GOOGLE_REVIEW_COUNT, EMAIL, FOUNDER, LARGEST_PROJECT_TR, LICENCE_LABEL } from "@/lib/company";
+import { maintenanceRows } from "@/data/prices";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { BrandStrip } from "@/components/BrandStrip";
 import { HomeLinkBlocks } from "@/components/HomeLinkBlocks";
 import { GOOGLE_REVIEWS, MAPS_URL, REVIEW_URL, reviewStats } from "@/lib/reviews";
@@ -158,11 +160,52 @@ const reasons = [
   },
 ];
 
+const glance = [
+  { label: "What we do", text: "design, installation, repair and maintenance of air conditioning and ventilation" },
+  { label: "Where", text: "based in Al Quoz, Dubai, and serving all seven emirates" },
+  { label: "Started", text: "2022" },
+  { label: "Led by", text: `${FOUNDER}, founder and lead HVAC engineer, with more than 10 years of UAE experience` },
+  { label: "Projects", text: `${PROJECTS_DELIVERED} completed, the largest at ${LARGEST_PROJECT_TR} tons of cooling` },
+  { label: "Google rating", text: `${GOOGLE_RATING} from ${GOOGLE_REVIEW_COUNT} reviews` },
+  { label: "Brands we work on", text: "Daikin, Trane, O General, Midea and LG" },
+  { label: "Hours", text: "open 24 hours, every day" },
+  { label: "Licence", text: LICENCE_LABEL },
+];
+
+// The FAQPage JSON-LD is built from this same list.
+const faqs = [
+  {
+    q: "What does AGEC do?",
+    a: "AGEC is an HVAC contractor in Dubai. We design, install, repair and maintain air conditioning and ventilation for homes, offices, shops and buildings.",
+  },
+  {
+    q: "How much does AC maintenance cost in Dubai?",
+    a: `With AGEC, one split unit is AED ${maintenanceRows.apartment1.from} and two are AED ${maintenanceRows.apartment2.from} for an apartment visit. A villa with 3 or more units starts from AED ${maintenanceRows.oneOff.from} per visit. Prices exclude VAT.`,
+  },
+  {
+    q: "Do you repair VRF and VRV systems?",
+    a: "Yes. We diagnose, repair and maintain VRF and VRV systems, including Daikin, Trane, Midea and LG.",
+  },
+  {
+    q: "Can you inspect a villa’s AC and give me a report?",
+    a: "Yes. We survey each unit, record the faults and give you a written report with recommendations. We send you a written quote for the survey first.",
+  },
+  {
+    q: "Do you work for contractors and consultants?",
+    a: "Yes. We take on the HVAC package for projects, including design, ducting, installation, testing and air balancing.",
+  },
+  {
+    q: "How fast do you reply?",
+    a: "We answer calls and WhatsApp within an hour, day or night, and send written quotes within 24 hours.",
+  },
+];
+
 export default async function Home() {
   const { rating: GOOGLE_RATING, count: GOOGLE_REVIEW_COUNT } =
     reviewStats;
   return (
     <>
+      <FaqJsonLd items={faqs} />
       <EmergencyStrip />
       {/* Hero */}
       <section className="relative flex min-h-[80vh] items-center">
@@ -564,6 +607,33 @@ export default async function Home() {
             >
               Leave a review
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* AGEC at a glance + FAQs */}
+      <section id="at-a-glance" className="bg-bg-soft py-16 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
+          <div>
+            <h2 className="font-heading text-3xl font-bold md:text-4xl">AGEC at a glance</h2>
+            <ul className="mt-8 space-y-3">
+              {glance.map((g) => (
+                <li key={g.label} className="leading-relaxed text-text-muted">
+                  <strong className="font-semibold text-text">{g.label}:</strong> {g.text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-heading text-3xl font-bold md:text-4xl">Frequently asked questions</h2>
+            <div className="mt-8 space-y-6">
+              {faqs.map((f) => (
+                <div key={f.q}>
+                  <h3 className="font-heading text-lg font-semibold">{f.q}</h3>
+                  <p className="mt-2 leading-relaxed text-text-muted">{f.a}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -661,3 +661,13 @@ The Arabic opening paragraphs were not changed.
   - H2 «ما الخدمة التي تحتاجها؟» — "Which service do you need?": 5 rows pairing similar pages (installation homes vs projects; VRF installation vs maintenance; one-off service vs AMC; chiller vs building AMC; design vs installation).
   - FAQ (3): «هل تعملون في المنازل وكذلك في المشاريع التجارية؟» — "Do you work on homes as well as commercial projects?"; «هل يمكن لـ AGEC تصميم النظام نفسه وتركيبه وصيانته؟» — "Can AGEC design, install and maintain the same system?"; «ما الإمارات التي تغطّونها؟» — "Which emirates do you cover?"
 - **`src/app/(ar)/ar/smart-thermostat-installation-dubai/page.tsx`** — new FAQ «هل يعتمد التوافق على ماركة المكيّف؟» — "Does compatibility depend on the AC brand?" (control system, not the logo; the same brand list already shown on the English page).
+
+## Search texts (`seo/geo-texts-dec-2026`, 29 Dec 2026)
+
+**Status: PENDING REVIEW.** Published on the owner's approval; a native speaker has not read it yet. «تصليح» is the word used in Arabic searches, so it leads the repair title and H1. Prices come from `src/data/prices.ts`; no new claims.
+
+- **`/ar/ac-repair-dubai`**: title, description, H1, first paragraph and 4 new FAQs (price, night visits, what to do while waiting, areas).
+- **`/ar/ac-duct-cleaning-dubai`**: title, description, first paragraph and the answer to «كم تستغرق الفيلا؟» (about 1 hour per machine).
+- **`/ar/ac-maintenance-dubai`**: title, first paragraph and the electricity-bill answer (the 20–30% figure had no source and was removed).
+- **`/ar/ac-service-prices-dubai`** (new page): price list and «كيف تقارن بين عرضَي سعر». English twin: `/blog/ac-service-prices-dubai`.
+- **`/ar`**: «AGEC في سطور» and 4 FAQs.

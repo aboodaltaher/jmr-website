@@ -5,15 +5,16 @@ import { buildMetadata } from "@/lib/metadata";
 import { BreadcrumbBand } from "@/components/Breadcrumbs";
 import { Phone, MessageCircle, Check } from "lucide-react";
 import { PHONE, PHONE_DISPLAY, whatsappUrl } from "@/lib/contact";
+import { repairRows } from "@/data/prices";
 import { AR_CALLOUT_FAQ_ANSWER, AR_PARTS_FAQ_ANSWER, AR_COMPRESSOR_FAQ_ANSWER } from "@/data/prices-ar";
 
 const SITE_URL = "https://agec.ae";
 const ROUTE = "/ar/ac-repair-dubai";
 
 export const metadata = buildMetadata({
-  title: "إصلاح مكيفات في دبي | فنيّو تكييف | AGEC",
+  title: `تصليح مكيفات دبي | كشف ${repairRows.callout.from} درهم، 24 ساعة | AGEC`,
   description:
-    "المكيف لا يبرّد أو يسرّب أو يفصل الكهرباء؟ مهندسو AGEC يحدّدون السبب الجذري، ويعطونك السعر كتابةً قبل البدء. اتصل أو راسلنا على واتساب.",
+    `تصليح مكيفات في دبي على مدار الساعة. الكشف ${repairRows.callout.from} درهم دون الضريبة، ويُخصم من فاتورة الإصلاح عند الموافقة. سعر مكتوب قبل بدء العمل.`,
   path: ROUTE,
   locale: "ar_AE",
   languages: {
@@ -41,6 +42,22 @@ const steps = [
 ];
 
 const faqs: { q: string; a: string }[] = [
+  {
+    q: "كم سعر تصليح المكيف في دبي؟",
+    a: `يعتمد السعر على العطل، لذلك لا نعطي سعراً تقديرياً عبر الهاتف. الكشف ${repairRows.callout.from} درهم دون الضريبة، وبعده تحصل على سعر الإصلاح الدقيق كتابةً.`,
+  },
+  {
+    q: "هل تصلحون المكيفات ليلاً؟",
+    a: "نعم، نعمل 24 ساعة كل يوم ونرد خلال ساعة. لا توجد رسوم إضافية للطوارئ أو الزيارات الليلية.",
+  },
+  {
+    q: "ماذا أفعل حتى يصل الفني؟",
+    a: "أطفئ المكيف من القاطع إذا كان الماء يقطر قرب الكهرباء، أو إذا شممت رائحة احتراق أو سمعت صوت احتكاك. ولا تُعد تشغيل القاطع إذا فصل أكثر من مرة.",
+  },
+  {
+    q: "ما المناطق التي تخدمونها؟",
+    a: "نخدم الإمارات السبع، ومقرّنا في القوز بدبي. أرسل لنا المنطقة والمشكلة على واتساب وسنؤكد أقرب موعد.",
+  },
   {
     q: "المكيف يعمل لكنه لا يبرّد، لماذا؟",
     a: "غالباً بسبب مبادل حراري متّسخ، أو تصريف مسدود، أو نقص غاز ناتج عن تسرّب — وليس مجرد «نقص فريون». نقيس النظام لتحديد السبب الحقيقي قبل أن نسعّر.",
@@ -118,11 +135,12 @@ export default function ArabicAcRepair() {
         <div className="relative mx-auto max-w-7xl px-6 py-16 md:py-24">
           <p className={eyebrow}>دبي والإمارات · استجابة خلال ساعة</p>
           <h1 className="mt-4 max-w-3xl font-heading text-4xl font-bold leading-[1.2] md:text-6xl">
-            إصلاح مكيفات في دبي: تشخيص هندسي وسعر قبل البدء
+            تصليح مكيفات في دبي: نشخّص العطل ونعطيك السعر قبل البدء
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/70">
-            ضعف التبريد غالباً سببه مبادل متّسخ أو تصريف مسدود أو تسرّب، وليس مجرد
-            نقص غاز. نجد السبب، ونعطيك السعر كتابةً، ثم نصلحه ونرسل تقريراً بما قِسناه.
+            تكلفة الكشف على المكيف في دبي مع AGEC هي {repairRows.callout.from} درهم دون ضريبة القيمة المضافة،
+            ونخصمها من الفاتورة إذا وافقت على الإصلاح. يفحص المهندس المكيف ويحدّد السبب، ثم يعطيك السعر كتابةً قبل بدء
+            أي عمل. نصلح مكيفات السبليت والدكت وأنظمة VRF في الفلل والشقق والمكاتب.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 rounded-md bg-primary px-7 py-4 font-semibold text-white hover:bg-primary-dark transition-colors">
@@ -186,6 +204,9 @@ export default function ArabicAcRepair() {
             يعتمد السعر على طبيعة العطل، لذلك نشخّص أولاً ثم نعطيك سعر الإصلاح كتابةً
             قبل أي عمل — توافق على التكلفة قبل أن نبدأ، دون أي التزام.
           </p>
+          <Link href="/ar/ac-service-prices-dubai" className="mt-4 inline-block font-semibold text-primary hover:underline">
+            أسعار صيانة وتصليح المكيفات في دبي ←
+          </Link>
         </div>
       </section>
 

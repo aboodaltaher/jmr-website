@@ -27,12 +27,12 @@ import { isPublished } from "@/data/new-pages";
 //  - /quote/thank-you → noindex utility page; /review → 302 to Google reviews
 //  - dynamic blog/project pages → appended from data in sitemap.ts
 export const staticRoutes: RouteEntry[] = [
-  { path: "/", updatedAt: "2026-11-19" },
+  { path: "/", updatedAt: "2026-12-29" },
   { path: "/about", updatedAt: "2026-11-15" },
   { path: "/services", updatedAt: "2026-11-14" },
   // Landing pages
   { path: "/ac-installation-dubai", updatedAt: "2026-11-15" },
-  { path: "/ac-maintenance-dubai", updatedAt: "2026-11-18" },
+  { path: "/ac-maintenance-dubai", updatedAt: "2026-12-29" },
   { path: "/ac-repair-dubai", updatedAt: "2026-11-15" },
   { path: "/ac-amc-dubai", updatedAt: "2026-11-18" },
   { path: "/ac-duct-cleaning-dubai", updatedAt: "2026-11-15" },
@@ -58,7 +58,7 @@ export const staticRoutes: RouteEntry[] = [
   { path: "/hvac-contractor-abu-dhabi", updatedAt: "2026-11-18" },
   // Index & conversion pages
   { path: "/projects", updatedAt: "2026-11-19" },
-  { path: "/blog", updatedAt: "2026-11-02" },
+  { path: "/blog", updatedAt: "2026-12-29" },
   { path: "/quote", updatedAt: "2026-11-05" },
   { path: "/contact", updatedAt: "2026-11-13" },
   // Legal
@@ -71,11 +71,12 @@ export const staticRoutes: RouteEntry[] = [
 // page's own content changes. A page missing from this list (for example an Arabic page that is
 // still gated) falls back to its English twin's date in sitemap.ts.
 export const arabicRoutes: RouteEntry[] = [
-  { path: "/ar", updatedAt: "2026-11-14" },
+  { path: "/ar", updatedAt: "2026-12-29" },
   { path: "/ar/ac-installation-dubai", updatedAt: "2026-11-15" },
-  { path: "/ar/ac-maintenance-dubai", updatedAt: "2026-11-15" },
-  { path: "/ar/ac-repair-dubai", updatedAt: "2026-11-14" },
-  { path: "/ar/ac-duct-cleaning-dubai", updatedAt: "2026-11-15" },
+  { path: "/ar/ac-maintenance-dubai", updatedAt: "2026-12-29" },
+  { path: "/ar/ac-repair-dubai", updatedAt: "2026-12-29" },
+  { path: "/ar/ac-duct-cleaning-dubai", updatedAt: "2026-12-29" },
+  { path: "/ar/ac-service-prices-dubai", updatedAt: "2026-12-29" },
   { path: "/ar/ac-amc-dubai", updatedAt: "2026-11-15" },
   { path: "/ar/services", updatedAt: "2026-11-14" },
   { path: "/ar/about", updatedAt: "2026-11-15" },

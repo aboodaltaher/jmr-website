@@ -14,6 +14,7 @@ import { AuthorByline } from "@/components/AuthorByline";
 import { AuthorBox } from "@/components/AuthorBox";
 import { FOUNDER, PHONE, PHONE_DISPLAY } from "@/lib/company";
 import { whatsappUrl } from "@/lib/contact";
+import { LOCALE_PAIRS } from "@/lib/nav";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { prices, repairRows, ONE_OFF_SUMMARY, VRF_AMC_LINE, formatPrice, money } from "@/data/prices";
 
@@ -82,6 +83,8 @@ const serviceCtaBySlug: Record<string, ServiceCta> = {
   "why-does-my-ac-smell-bad-dubai": DUCT_CTA,
   "ac-running-but-not-cooling-dubai": REPAIR_CTA,
   "how-often-service-villa-ac-dubai": MAINTENANCE_CTA,
+  "ac-service-prices-dubai": MAINTENANCE_CTA,
+  "dubai-ac-survey-findings": REPAIR_CTA,
   "why-ac-bill-so-high-dubai": MAINTENANCE_CTA,
   "does-nest-work-with-vrf-dubai": THERMOSTAT_CTA,
   "google-nest-vs-ecobee-uae": THERMOSTAT_CTA,
@@ -182,10 +185,15 @@ export async function generateMetadata({
   if (!post) return {};
 
   const url = `${SITE_URL}/blog/${slug}`;
+  // hreflang only for a post that has an Arabic page (LOCALE_PAIRS), same shape as buildMetadata().
+  const pair = LOCALE_PAIRS.find((p) => p.en === `/blog/${slug}`);
   return {
     title: post.titleTag || `${post.title} | AGEC`,
     description: post.description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(pair ? { languages: { "en-AE": url, "ar-AE": `${SITE_URL}${pair.ar}`, "x-default": url } } : {}),
+    },
     ...(post.draft ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: post.titleTag || `${post.title} | AGEC`,
